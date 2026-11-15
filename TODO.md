@@ -6,7 +6,7 @@
   function named `context` fails to compile, because the macro rewrites it. Scope or rename the macro so user code
   keeps the name.
 - **The Expectation family has no virtual destructor.** It is held by value, so nothing deletes one through a base
-  pointer, but GCC's `-Wnon-virtual-dtor` / `-Wdelete-non-virtual-dtor` warn. A protected or virtual destructor on the
+  pointer, but GCC's `-Wnon-virtual-dtor` warns. A protected or virtual destructor on the
   base would silence it.
 - **`std::regex` instantiates the address-printing fallback.** `MatcherBase<A, std::regex>::description()` makes the
   compiler build `Pretty::to_word<std::regex>`, which falls back to `#<std::regex:0x…>`. The regex matchers override
