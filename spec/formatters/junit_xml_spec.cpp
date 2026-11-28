@@ -94,6 +94,18 @@ describe junit_xml_spec("Formatters::JUnitXML", $ {
       expect(xml.contains("<skipped")).to_be_false();
     });
 
+    it("writes a pending example that passed as a <failure> saying why", _ {
+      std::string xml = junit_for([](Description& root, std::source_location loc) {
+        auto* fixed = root.make_child<ItD>(loc, "fixed", [](ItD&) {});
+        fixed->mark_pending("bug");
+        fixed->add_result(Result::success(loc));
+      });
+      expect(xml.contains("<failure")).to_be_true();
+      expect(xml.contains("Expected pending &apos;bug&apos; to fail. No error was raised.") ||
+             xml.contains("Expected pending 'bug' to fail. No error was raised."))
+          .to_be_true();
+    });
+
     it("counts skipped and pending examples in skipped= on testsuite and testsuites", _ {
       std::string xml = junit_for([](Description& root, std::source_location loc) {
         root.make_child<ItD>(loc, "parked", [](ItD&) {})->mark_skipped("r");

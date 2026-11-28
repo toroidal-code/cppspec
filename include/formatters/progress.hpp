@@ -86,9 +86,7 @@ inline void Progress::prep_failure(const ItBase& it) {
   // Only the expectations that failed or raised an error are listed, each led by its file and line; a passing or
   // skipped one adds no line.
   std::list<std::string> raw_failure_messages;
-  std::ranges::transform(
-      it.get_results() | std::views::filter([](const Result& r) { return r.is_failure() || r.is_error(); }),
-      std::back_inserter(raw_failure_messages), &BaseFormatter::located_message);
+  std::ranges::transform(failed_results(it), std::back_inserter(raw_failure_messages), &BaseFormatter::located_message);
 
   std::ostringstream string_builder;                               // oss is used as the local string builder
   string_builder << set_color(RED);                                // if we're doing color, make it red

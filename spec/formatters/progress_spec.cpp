@@ -95,6 +95,19 @@ describe progress_spec("Formatters::Progress", $ {
         .to_equal(std::format("*{0}\n  1) group known\n     # bug\n     # {1}:{2}\n     {1}:{2}: boom\n\n",
                               pending_header, location.file_name(), location.line()));
   });
+
+  it("says why a pending example that passed failed", _ {
+    auto location = std::source_location::current();
+    Description group(location, std::string("group"));
+    auto* example = group.make_child<ItD>(location, "fixed", [](ItD&) {});
+    example->mark_pending("bug");
+    example->add_result(Result::success(location));
+
+    expect(format_progress(*example))
+        .to_equal(std::format("F\nTest number 1 failed:group\n  fixed\n{}:{}: Expected pending 'bug' to fail. No error "
+                              "was raised.\n",
+                              location.file_name(), location.line()));
+  });
 });
 
 CPPSPEC_MAIN(progress_spec);

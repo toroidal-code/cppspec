@@ -61,6 +61,17 @@ describe verbose_spec("Formatters::Verbose", $ {
 
     expect(format_verbose(example)).to_equal(std::string("known (PENDING: bug)\n"));
   });
+
+  it("says why a pending example that passed failed", _ {
+    auto location = std::source_location::current();
+    ItD example(location, "fixed", [](ItD&) {});
+    example.mark_pending("bug");
+    example.add_result(Result::success(location));
+
+    expect(format_verbose(example))
+        .to_equal(std::format("fixed\n{}:{}: Expected pending 'bug' to fail. No error was raised.\n",
+                              location.file_name(), location.line()));
+  });
 });
 
 CPPSPEC_MAIN(verbose_spec);

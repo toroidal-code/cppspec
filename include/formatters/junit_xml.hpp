@@ -273,10 +273,7 @@ class JUnitXML : public BaseFormatter {
     if (it_result.is_pending() || it_result.skipped()) {
       test_case.results.emplace_back(it_result.get_message(), "", "", JUnitNodes::Result::Status::Skipped);
     } else {
-      for (const Result& result : it.get_results()) {
-        if (!result.is_failure() && !result.is_error()) {
-          continue;
-        }
+      for (const Result& result : failed_results(it)) {
         test_case.results.emplace_back(
             result.get_location_string() + ": Match failure.", result.get_type(), result.get_message(),
             result.is_error() ? JUnitNodes::Result::Status::Error : JUnitNodes::Result::Status::Failure);

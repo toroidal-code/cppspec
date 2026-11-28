@@ -44,7 +44,7 @@ inline void Verbose::format(const ItBase& it) {
 
   // Print any failures if we've got them. A pending example's failures were expected, so they aren't listed.
   if (!result.is_pending()) {
-    for (const Result& r : it.get_results()) {
+    for (const Result& r : failed_results(it)) {
       if (r.is_failure()) {
         out_stream << set_color(RED);
         out_stream << located_message(r) << std::endl;

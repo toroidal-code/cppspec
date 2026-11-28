@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <format>
 #include <iostream>
+#include <list>
 #include <string>
 
 #include "description.hpp"
@@ -110,6 +111,25 @@ class BaseFormatter {
    *
    * @return `file:line: message`
    */
+  /**
+   * @brief The results that made an `it` fail or error.
+   *
+   * Usually its failed or errored expectations. A pending `it` that passed fails without any failed expectation, so
+   * its own result, which says why, stands in for them.
+   */
+  [[nodiscard]] static std::list<Result> failed_results(const ItBase& it) {
+    std::list<Result> failed;
+    for (const Result& r : it.get_results()) {
+      if (r.is_failure() || r.is_error()) {
+        failed.push_back(r);
+      }
+    }
+    if (failed.empty() && it.get_result().is_failure()) {
+      failed.push_back(it.get_result());
+    }
+    return failed;
+  }
+
   /**
    * @brief The descriptions from the root group down to an `it`, joined by spaces.
    */
