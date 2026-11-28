@@ -273,6 +273,29 @@ describe pending_spec("pending and skipped specs", $ {
       expect(has_status(nth_it(inner, 1), Result::Status::Skipped)).to_be_true();
     });
   });
+
+  context("counting", _ {
+    it("counts pending and skipped leaves", _ {
+      Description inner("inner", $ {
+        xit("a", _ {});
+        it("todo");
+        it("known bug", _ {
+          pending("bug");
+          expect(1).to_equal(2);
+        });
+        it("passes", _ { expect(1).to_equal(1); });
+        xcontext("parked", _ {
+          it("b", _ {});
+          it("c", _ {});
+        });
+      });
+      inner.timed_run();
+      expect(inner.num_pending()).to_equal(2UL);
+      expect(inner.num_skipped()).to_equal(3UL);
+      expect(inner.num_failures()).to_equal(0UL);
+      expect(inner.num_tests()).to_equal(6UL);
+    });
+  });
 });
 
 CPPSPEC_MAIN(pending_spec);

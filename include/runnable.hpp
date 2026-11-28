@@ -130,14 +130,27 @@ class Runnable {
   }
 
   [[nodiscard]] size_t num_failures() const noexcept {
-    if (get_children().empty()) {
-      return this->get_result().is_failure() ? 1 : 0;  // This is a leaf node
-    }
+    return count_leaves([](const Result& r) { return r.is_failure(); });
+  }
 
-    // This is not a leaf node, so we need to count the children
+  [[nodiscard]] size_t num_pending() const noexcept {
+    return count_leaves([](const Result& r) { return r.is_pending(); });
+  }
+
+  [[nodiscard]] size_t num_skipped() const noexcept {
+    return count_leaves([](const Result& r) { return r.skipped(); });
+  }
+
+ private:
+  // Count the leaves (the `it`s) below this node whose result matches.
+  template <typename Pred>
+  [[nodiscard]] size_t count_leaves(Pred pred) const noexcept {
+    if (get_children().empty()) {
+      return pred(this->get_result()) ? 1 : 0;
+    }
     size_t count = 0;
     for (const auto& child : get_children()) {
-      count += child->num_failures();  // +1 for the child itself
+      count += child->count_leaves(pred);
     }
     return count;
   }
