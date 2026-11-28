@@ -102,11 +102,21 @@ inline void TAP::format(const ItBase& it) {
 
   std::string description = Util::join(descriptions, " ");
 
-  buffer << status_color(it.get_result().status());
-  buffer << (it.get_result().is_success() ? "ok" : "not ok");
+  Result result = it.get_result();
+  // A skipped test is `ok` with a SKIP directive; a pending one is `not ok` with a TODO directive, which TAP
+  // consumers don't count as a failure. Neither gets a YAML block.
+  buffer << status_color(result.status());
+  buffer << ((result.is_success() || result.skipped()) ? "ok" : "not ok");
   buffer << reset_color();
-  buffer << " " << get_and_increment_test_counter() << " - " << description << std::endl;
-  buffer << result_to_yaml(it.get_result());
+  buffer << " " << get_and_increment_test_counter() << " - " << description;
+  if (result.skipped()) {
+    buffer << " # SKIP " << result.get_message() << std::endl;
+  } else if (result.is_pending()) {
+    buffer << " # TODO " << result.get_message() << std::endl;
+  } else {
+    buffer << std::endl;
+    buffer << result_to_yaml(result);
+  }
 }
 
 static TAP tap;
