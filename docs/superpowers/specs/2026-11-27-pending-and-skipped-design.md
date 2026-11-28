@@ -105,7 +105,7 @@ Chosen by Kate: approach 1, for parking unfinished specs RSpec-style plus skippi
 #define xit self.xit
 #define xspecify xit
 #define xcontext self.xcontext
-#define pending self.pending
+#define pending self.mark_pending  // member isn't named `pending`, so `obj.pending(...)` can't be rewritten
 ```
 
 `xdescribe` / `xdescribe_a` / `xdescribe_an` are type aliases beside `describe`, not macros. `pending` is a
