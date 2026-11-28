@@ -12,7 +12,7 @@ namespace CppSpec {
 
 class Result {
  public:
-  enum class Status { Success, Failure, Error, Skipped };
+  enum class Status { Success, Failure, Error, Skipped, Pending };
 
   Result() = default;
 
@@ -23,14 +23,14 @@ class Result {
   [[nodiscard]] bool is_failure() const noexcept { return status_ == Status::Failure; }
   [[nodiscard]] bool skipped() const noexcept { return status_ == Status::Skipped; }
   [[nodiscard]] bool is_error() const noexcept { return status_ == Status::Error; }
+  [[nodiscard]] bool is_pending() const noexcept { return status_ == Status::Pending; }
 
+  // Precedence: Failure > Error > Success > Pending > Skipped.
   static Result reduce(const Result& lhs, const Result& rhs) noexcept {
-    if (lhs.is_failure()) return lhs;
-    if (rhs.is_failure()) return rhs;
-    if (lhs.is_error()) return lhs;
-    if (rhs.is_error()) return rhs;
-    if (lhs.is_success()) return lhs;
-    if (rhs.is_success()) return rhs;
+    for (Status status : {Status::Failure, Status::Error, Status::Success, Status::Pending}) {
+      if (lhs.status() == status) return lhs;
+      if (rhs.status() == status) return rhs;
+    }
     return lhs;
   }
 
@@ -70,6 +70,11 @@ class Result {
     return {Status::Skipped, location, std::move(skipped_message)};
   }
 
+  // There is deliberately no bare `pending(location)`: the `pending` macro would rewrite it in any spec file.
+  static Result pending_with(std::source_location location, std::string pending_message) noexcept {
+    return {Status::Pending, location, std::move(pending_message)};
+  }
+
   /*-------------- Friend functions ----------------*/
 
   // Stream operator
@@ -87,6 +92,9 @@ class Result {
         break;
       case Status::Skipped:
         ss << "Skipped";
+        break;
+      case Status::Pending:
+        ss << "Pending";
         break;
     }
 

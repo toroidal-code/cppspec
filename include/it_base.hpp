@@ -2,6 +2,7 @@
 #pragma once
 
 #include <algorithm>
+#include <format>
 #include <functional>
 #include <numeric>
 #include <source_location>
@@ -30,9 +31,16 @@ class ExpectationFunc;
  * `it` classes, and thus is used to resolve the dependency cycle.
  */
 class ItBase : public Runnable {
+ public:
+  /** @brief How an `it` was set aside, if at all: by `xit` or a skipped group, by having no block, or by `pending`. */
+  enum class Mark { None, Skipped, Unimplemented, Pending };
+
+ private:
   /** @brief The documentation string for this `it` */
   std::string description;
   std::list<Result> results;  // The results of the `it` statement
+  Mark mark_ = Mark::None;
+  std::string mark_reason_;
 
  public:
   ItBase() = delete;  // Don't allow a default constructor
@@ -128,18 +136,69 @@ class ItBase : public Runnable {
   template <typename T>
   ExpectationValue<T> expect(Let<T>& let, std::source_location location = std::source_location::current());
 
+  /**
+   * @brief Mark this `it` as skipped: it is recorded but its block never runs.
+   *
+   * An `it` without a description would take its name from its first expectation, which never runs, so it is named
+   * after its location instead.
+   */
+  void mark_skipped(std::string reason) {
+    mark_ = Mark::Skipped;
+    mark_reason_ = std::move(reason);
+    if (needs_description()) {
+      description = std::format("example at {}:{}", get_location().file_name(), get_location().line());
+    }
+  }
+
+  /** @brief Mark this `it` as a placeholder with no block yet. */
+  void mark_unimplemented() {
+    mark_ = Mark::Unimplemented;
+    mark_reason_ = "Not yet implemented";
+  }
+
+  /**
+   * @brief Mark this `it` as expected to fail. Its body still runs; a failure is reported as pending, and a body that
+   * passes fails the `it`.
+   */
+  void mark_pending(std::string reason = "No reason given") {
+    mark_ = Mark::Pending;
+    mark_reason_ = std::move(reason);
+  }
+
+  [[nodiscard]] Mark mark() const noexcept { return mark_; }
+  [[nodiscard]] const std::string& mark_reason() const noexcept { return mark_reason_; }
+
   void add_result(const Result& result) { results.push_back(result); }
   std::list<Result>& get_results() noexcept { return results; }
   [[nodiscard]] const std::list<Result>& get_results() const noexcept { return results; }
   void clear_results() noexcept { results.clear(); }
 
   [[nodiscard]] Result get_result() const override {
-    auto default_result = Result::success(this->get_location());
-    if (results.empty()) {
-      return default_result;
+    switch (mark_) {
+      case Mark::Skipped:
+        return Result::skipped_with(get_location(), mark_reason_);
+      case Mark::Unimplemented:
+        return Result::pending_with(get_location(), mark_reason_);
+      case Mark::Pending: {
+        bool failed = std::ranges::any_of(results, [](const Result& r) { return r.is_failure() || r.is_error(); });
+        return failed ? Result::pending_with(get_location(), mark_reason_)
+                      : Result::failure_with(get_location(),
+                                             std::format("Expected pending '{}' to fail. No error was raised.",
+                                                         mark_reason_));
+      }
+      case Mark::None:
+        break;
     }
 
-    return std::accumulate(results.begin(), results.end(), default_result, &Result::reduce);
+    if (results.empty()) {
+      return Result::success(get_location());
+    }
+    // Not seeded with Success, so an `it` whose only expectations were ignored reports Skipped.
+    Result reduced = std::accumulate(std::next(results.begin()), results.end(), results.front(), &Result::reduce);
+    if (reduced.skipped()) {
+      return Result::skipped_with(get_location(), "Every expectation was ignored");
+    }
+    return reduced;
   }
 };
 
