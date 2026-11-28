@@ -18,11 +18,15 @@
 
 #define it self.it
 #define specify it
+#define xit self.xit
+#define xspecify xit
+#define pending self.mark_pending
 
 // Apparently MSVC++ doesn't conform to C++14 14.2/4. Annoying.
 #define context self.context
 #define expect self.expect
 #define explain context  // Piggybacks off of the `context` macro
+#define xcontext self.xcontext
 
 #define is_expected self.is_expected
 #define subject self.subject
