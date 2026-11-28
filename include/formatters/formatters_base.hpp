@@ -92,6 +92,7 @@ class BaseFormatter {
       case Result::Status::Error:
         return MAGENTA;
       case Result::Status::Skipped:
+      case Result::Status::Pending:
         return YELLOW;
     }
     return "";  // Default to no color

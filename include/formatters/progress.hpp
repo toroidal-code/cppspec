@@ -38,6 +38,8 @@ class Progress : public BaseFormatter {
         return 'E';
       case Result::Status::Skipped:
         return 'S';
+      case Result::Status::Pending:
+        return '*';
     }
     return '.';  // Default to success if status is unknown
   }
