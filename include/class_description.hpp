@@ -88,6 +88,14 @@ class ClassDescription : public Description {
               std::function<void(ItCD<T>&)> block,
               std::source_location location = std::source_location::current());
   ItCD<T>& it(std::function<void(ItCD<T>&)> block, std::source_location location = std::source_location::current());
+  // An `it` with no block yet: recorded as pending, "Not yet implemented".
+  ItCD<T>& it(const char* name, std::source_location location = std::source_location::current());
+
+  ItCD<T>& xit(const char* name,
+               std::function<void(ItCD<T>&)> block,
+               std::source_location location = std::source_location::current());
+  ItCD<T>& xit(std::function<void(ItCD<T>&)> block, std::source_location location = std::source_location::current());
+  ItCD<T>& xit(const char* name, std::source_location location = std::source_location::current());
 
   template <class U = std::nullptr_t, class B>
   ClassDescription<T>& context(const char* description,
@@ -115,6 +123,44 @@ class ClassDescription : public Description {
   ClassDescription<U>& context(U&& subject, B block, std::source_location location = std::source_location::current()) {
     return this->context("", std::forward<U>(subject), block, location);
   }
+
+  // Each xcontext mirrors the context overload of the same shape, creating that group already skipped.
+  template <class U = std::nullptr_t, class B>
+  ClassDescription<T>& xcontext(const char* description,
+                                B block,
+                                std::source_location location = std::source_location::current()) {
+    this->skip_next_child_ = "Temporarily skipped with xcontext";
+    return this->context(description, block, location);
+  }
+
+  template <class U, class B>
+  ClassDescription<U>& xcontext(const char* description,
+                                U& subject,
+                                B block,
+                                std::source_location location = std::source_location::current()) {
+    this->skip_next_child_ = "Temporarily skipped with xcontext";
+    return this->context(description, subject, block, location);
+  }
+
+  template <class U, class B>
+  ClassDescription<U>& xcontext(U& subject, B block, std::source_location location = std::source_location::current()) {
+    return this->xcontext("", subject, block, location);
+  }
+
+  template <class U, class B>
+  ClassDescription<U>& xcontext(const char* description,
+                                U&& subject,
+                                B block,
+                                std::source_location location = std::source_location::current()) {
+    this->skip_next_child_ = "Temporarily skipped with xcontext";
+    return this->context(description, std::forward<U>(subject), block, location);
+  }
+
+  template <class U, class B>
+  ClassDescription<U>& xcontext(U&& subject, B block, std::source_location location = std::source_location::current()) {
+    return this->xcontext("", std::forward<U>(subject), block, location);
+  }
+
   void run() override;
 
   [[nodiscard]] std::string get_subject_type() const noexcept override { return type; }
@@ -235,6 +281,10 @@ ClassContext<T>& Description::context(std::initializer_list<U> init_list,
  */
 template <class T>
 ItCD<T>& ClassDescription<T>::it(const char* name, std::function<void(ItCD<T>&)> block, std::source_location location) {
+  if (this->is_skipped()) {
+    return this->record_skipped(this->template make_child<ItCD<T>>(location, this->subject, name, block),
+                                this->skip_reason());
+  }
   exec_before_eaches();
   auto* it = this->make_child<ItCD<T>>(location, this->subject, name, block);
   it->timed_run();
@@ -265,6 +315,10 @@ ItCD<T>& ClassDescription<T>::it(const char* name, std::function<void(ItCD<T>&)>
  */
 template <class T>
 ItCD<T>& ClassDescription<T>::it(std::function<void(ItCD<T>&)> block, std::source_location location) {
+  if (this->is_skipped()) {
+    return this->record_skipped(this->template make_child<ItCD<T>>(location, this->subject, block),
+                                this->skip_reason());
+  }
   exec_before_eaches();
   auto* it = this->make_child<ItCD<T>>(location, this->subject, block);
   it->timed_run();
@@ -273,7 +327,39 @@ ItCD<T>& ClassDescription<T>::it(std::function<void(ItCD<T>&)> block, std::sourc
 }
 
 template <class T>
+ItCD<T>& ClassDescription<T>::it(const char* name, std::source_location location) {
+  auto* it = this->template make_child<ItCD<T>>(location, this->subject, name, [](ItCD<T>&) {});
+  if (this->is_skipped()) {
+    return this->record_skipped(it, this->skip_reason());
+  }
+  it->mark_unimplemented();
+  return *it;
+}
+
+template <class T>
+ItCD<T>& ClassDescription<T>::xit(const char* name,
+                                  std::function<void(ItCD<T>&)> block,
+                                  std::source_location location) {
+  return this->record_skipped(this->template make_child<ItCD<T>>(location, this->subject, name, block),
+                              "Temporarily skipped with xit");
+}
+
+template <class T>
+ItCD<T>& ClassDescription<T>::xit(std::function<void(ItCD<T>&)> block, std::source_location location) {
+  return this->record_skipped(this->template make_child<ItCD<T>>(location, this->subject, block),
+                              "Temporarily skipped with xit");
+}
+
+template <class T>
+ItCD<T>& ClassDescription<T>::xit(const char* name, std::source_location location) {
+  return this->record_skipped(
+      this->template make_child<ItCD<T>>(location, this->subject, name, [](ItCD<T>&) {}),
+      "Temporarily skipped with xit");
+}
+
+template <class T>
 void ClassDescription<T>::run() {
+  this->inherit_skip();
   this->block(*this);
   for (const auto& a : after_alls) {
     a();
@@ -286,5 +372,18 @@ void ItCD<T>::run() {
   auto* cd = this->get_parent_as<ClassDescription<T>>();
   cd->reset_lets();
 }
+
+/**
+ * @brief A top-level group with a subject whose every `it` is recorded as skipped (`xdescribe_a`).
+ */
+template <class T>
+class SkippedClassDescription : public ClassDescription<T> {
+ public:
+  using ClassDescription<T>::ClassDescription;
+  void run() override {
+    this->mark_skipped("Temporarily skipped with xdescribe");
+    ClassDescription<T>::run();
+  }
+};
 
 }  // namespace CppSpec

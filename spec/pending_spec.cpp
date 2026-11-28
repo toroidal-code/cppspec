@@ -191,6 +191,88 @@ describe pending_spec("pending and skipped specs", $ {
       expect(runner.add_spec(inner).run().is_failure()).to_be_true();
     });
   });
+
+  context("in describe_a", _ {
+    it("does not run xit and names an undescribed one by location", _ {
+      reset_counters();
+      describe_a<std::string> inner("inner", std::string("abc"), $ {
+        xit(_ { ++ran; is_expected().to_equal(std::string("abc")); });
+        xit("described", _ { ++ran; });
+      });
+      inner.timed_run();
+      auto loc = nth_it(inner, 0).get_location();
+      expect(ran).to_equal(0);
+      expect(nth_it(inner, 0).get_description())
+          .to_equal(std::format("example at {}:{}", loc.file_name(), loc.line()));
+      expect(has_status(nth_it(inner, 0), Result::Status::Skipped)).to_be_true();
+      expect(has_status(nth_it(inner, 1), Result::Status::Skipped)).to_be_true();
+    });
+
+    it("lists its(_ { is_expected... }) inside an xcontext as skipped", _ {
+      reset_counters();
+      describe_a<std::string> inner("inner", std::string("abc"), $ {
+        xcontext("parked", _ {
+          it(_ { ++ran; is_expected().to_equal(std::string("abc")); });
+        });
+        xcontext("with a subject", std::string("xyz"), _ {
+          it(_ { ++ran; is_expected().to_equal(std::string("xyz")); });
+        });
+      });
+      inner.timed_run();
+      expect(ran).to_equal(0);
+      for (std::size_t i = 0; i < 2; ++i) {
+        const ItBase& example = nth_it(nth_child(inner, i), 0);
+        expect(has_status(example, Result::Status::Skipped)).to_be_true();
+        expect(example.get_result().get_message()).to_equal(std::string("Temporarily skipped with xcontext"));
+      }
+    });
+
+    it("lists the its of a subject xcontext under describe as skipped", _ {
+      reset_counters();
+      Description inner("inner", $ {
+        xcontext(std::string("xyz"), _ { it(_ { ++ran; }); });
+      });
+      inner.timed_run();
+      expect(ran).to_equal(0);
+      expect(has_status(nth_it(nth_child(inner, 0), 0), Result::Status::Skipped)).to_be_true();
+    });
+
+    it("block-less it in describe_a is not yet implemented", _ {
+      describe_a<std::string> inner("inner", std::string("abc"), $ { it("todo"); });
+      inner.timed_run();
+      expect(has_status(nth_it(inner, 0), Result::Status::Pending)).to_be_true();
+    });
+  });
+
+  context("xdescribe", _ {
+    it("lists every it in an xdescribe as skipped by xdescribe, and runs no before_all", _ {
+      reset_counters();
+      xdescribe inner("inner", $ {
+        before_all([] { ++hooks; });
+        it("a", _ { ++ran; });
+        context("nested", _ { it("b", _ { ++ran; }); });
+      });
+      inner.timed_run();
+      expect(ran).to_equal(0);
+      expect(hooks).to_equal(0);
+      for (const ItBase* example : {&nth_it(inner, 0), &nth_it(nth_child(inner, 1), 0)}) {
+        expect(has_status(*example, Result::Status::Skipped)).to_be_true();
+        expect(example->get_result().get_message()).to_equal(std::string("Temporarily skipped with xdescribe"));
+      }
+    });
+
+    it("lists every it in an xdescribe_a as skipped", _ {
+      reset_counters();
+      xdescribe_a<std::string> inner("inner", std::string("abc"), $ {
+        it(_ { ++ran; is_expected().to_equal(std::string("abc")); });
+        it("described", _ { ++ran; });
+      });
+      inner.timed_run();
+      expect(ran).to_equal(0);
+      expect(has_status(nth_it(inner, 0), Result::Status::Skipped)).to_be_true();
+      expect(has_status(nth_it(inner, 1), Result::Status::Skipped)).to_be_true();
+    });
+  });
 });
 
 CPPSPEC_MAIN(pending_spec);

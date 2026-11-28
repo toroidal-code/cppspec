@@ -112,10 +112,34 @@ class Description : public Runnable {
                                std::function<void(ClassDescription<T>&)> block,
                                std::source_location location = std::source_location::current());
 
+  // Each xcontext mirrors the context overload of the same shape, creating that group already skipped.
   template <class T = std::nullptr_t>
   Description& xcontext(const char* description,
                         Block body,
                         std::source_location location = std::source_location::current());
+
+  template <Util::not_c_string T, class B>
+  ClassDescription<T>& xcontext(T& subject, B block, std::source_location location = std::source_location::current());
+
+  template <class T, class B>
+  ClassDescription<T>& xcontext(const char* description,
+                                T& subject,
+                                B block,
+                                std::source_location location = std::source_location::current());
+
+  template <Util::not_c_string T, class B>
+  ClassDescription<T>& xcontext(T&& subject, B block, std::source_location location = std::source_location::current());
+
+  template <class T, class B>
+  ClassDescription<T>& xcontext(const char* description,
+                                T&& subject,
+                                B block,
+                                std::source_location location = std::source_location::current());
+
+  template <class T, typename U>
+  ClassDescription<T>& xcontext(std::initializer_list<U> init_list,
+                                std::function<void(ClassDescription<T>&)> block,
+                                std::source_location location = std::source_location::current());
 
   /********* Skipping *********/
 
@@ -153,6 +177,18 @@ class Description : public Runnable {
 };
 
 using Context = Description;
+
+/**
+ * @brief A top-level group whose every `it` is recorded as skipped (`xdescribe`).
+ */
+class SkippedDescription : public Description {
+ public:
+  using Description::Description;
+  void run() override {
+    mark_skipped("Temporarily skipped with xdescribe");
+    Description::run();
+  }
+};
 
 /*>>>>>>>>>>>>>>>>>>>> Description <<<<<<<<<<<<<<<<<<<<<<<<<*/
 
@@ -218,6 +254,41 @@ template <class T>
 inline Context& Description::xcontext(const char* description, Block body, std::source_location location) {
   skip_next_child_ = "Temporarily skipped with xcontext";
   return this->context(description, std::move(body), location);
+}
+
+template <Util::not_c_string T, class B>
+ClassDescription<T>& Description::xcontext(T& subject, B block, std::source_location location) {
+  skip_next_child_ = "Temporarily skipped with xcontext";
+  return this->context(subject, block, location);
+}
+
+template <class T, class B>
+ClassDescription<T>& Description::xcontext(const char* description, T& subject, B block, std::source_location location) {
+  skip_next_child_ = "Temporarily skipped with xcontext";
+  return this->context(description, subject, block, location);
+}
+
+template <Util::not_c_string T, class B>
+ClassDescription<T>& Description::xcontext(T&& subject, B block, std::source_location location) {
+  skip_next_child_ = "Temporarily skipped with xcontext";
+  return this->context(std::forward<T>(subject), block, location);
+}
+
+template <class T, class B>
+ClassDescription<T>& Description::xcontext(const char* description,
+                                           T&& subject,
+                                           B block,
+                                           std::source_location location) {
+  skip_next_child_ = "Temporarily skipped with xcontext";
+  return this->context(description, std::forward<T>(subject), block, location);
+}
+
+template <class T, typename U>
+ClassDescription<T>& Description::xcontext(std::initializer_list<U> init_list,
+                                           std::function<void(ClassDescription<T>&)> block,
+                                           std::source_location location) {
+  skip_next_child_ = "Temporarily skipped with xcontext";
+  return this->context<T>(init_list, block, location);
 }
 
 inline void Description::inherit_skip() {

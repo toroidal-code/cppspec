@@ -68,3 +68,11 @@ using describe_a = CppSpec::ClassDescription<T>;
 
 template <class T>
 using describe_an = CppSpec::ClassDescription<T>;
+
+using xdescribe = CppSpec::SkippedDescription;
+
+template <class T>
+using xdescribe_a = CppSpec::SkippedClassDescription<T>;
+
+template <class T>
+using xdescribe_an = CppSpec::SkippedClassDescription<T>;
