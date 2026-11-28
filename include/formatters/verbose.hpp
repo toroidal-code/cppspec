@@ -31,18 +31,25 @@ inline void Verbose::format(const Description& description) {
 }
 
 inline void Verbose::format(const ItBase& it) {
-  out_stream << status_color(it.get_result().status());
-  out_stream << it.padding() << it.get_description() << std::endl;
+  Result result = it.get_result();
+  out_stream << status_color(result.status());
+  out_stream << it.padding() << it.get_description();
+  if (result.is_pending()) {
+    out_stream << " (PENDING: " << result.get_message() << ")";
+  } else if (result.skipped()) {
+    out_stream << " (SKIPPED: " << result.get_message() << ")";
+  }
+  out_stream << std::endl;
   out_stream << reset_color();
 
-  // Print any failures if we've got them
-  // 'it' having a bad status necessarily
-  // implies that there are failure messages
-  for (const Result& result : it.get_results()) {
-    if (result.is_failure()) {
-      out_stream << set_color(RED);
-      out_stream << located_message(result) << std::endl;
-      out_stream << reset_color();
+  // Print any failures if we've got them. A pending example's failures were expected, so they aren't listed.
+  if (!result.is_pending()) {
+    for (const Result& r : it.get_results()) {
+      if (r.is_failure()) {
+        out_stream << set_color(RED);
+        out_stream << located_message(r) << std::endl;
+        out_stream << reset_color();
+      }
     }
   }
 
