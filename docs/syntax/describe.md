@@ -120,3 +120,27 @@ Each spec file needs an entry point:
 CPPSPEC_MAIN(my_spec);                       // single suite
 CPPSPEC_MAIN(spec_a, spec_b, spec_c);        // multiple suites
 ```
+
+# Skipping a whole group
+
+`xdescribe`, `xdescribe_a<T>` (and `xdescribe_an<T>`) and `xcontext` take the same arguments as
+`describe`, `describe_a` and `context`. Every `it` inside them, including those in nested
+`context`s, is listed as skipped without running:
+
+```cpp
+xdescribe parser_spec("Parser", $ {
+  it("parses numbers", _ { /* not run */ });
+});
+
+describe stack_spec("Stack", $ {
+  xcontext("when full", _ {
+    it("rejects a push", _ { /* not run */ });
+  });
+});
+```
+
+Inside a skipped group, `before_all`, `before_each`, `after_each` and `after_all` don't run, and
+`let` values are never evaluated. The group's own body does run, so that its examples can be
+listed. Code written directly in it, outside hooks and `it` blocks, runs as well, so keep setup in
+hooks.
+

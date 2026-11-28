@@ -74,3 +74,51 @@ describe stack_spec("Stack", $ {
   });
 });
 ```
+
+## Pending and skipped examples
+
+Park a spec you haven't finished, or switch one off, without deleting it. Pending and skipped
+examples still appear in every formatter's output with their reason, and they don't fail the run.
+
+### xit
+
+`xit` (and its alias `xspecify`) records an example without running it. Its block and the
+`before_each`/`after_each` hooks around it never run:
+
+```cpp
+xit("parses dates", _ {
+  expect(parse("2026-11-27")).to_equal(date);
+});
+// Output: parses dates (SKIPPED: Temporarily skipped with xit)
+```
+
+### it without a block
+
+An `it` with only a description is a placeholder for a spec you haven't written yet:
+
+```cpp
+it("handles leap years");
+// Output: handles leap years (PENDING: Not yet implemented)
+```
+
+### pending
+
+Call `pending("reason")` inside an `it` body to mark a known failure. The body still runs; its
+failures are reported as pending rather than failing the run:
+
+```cpp
+it("rounds half to even", _ {
+  pending("rounding bug #12");
+  expect(round(2.5)).to_equal(2.0);
+});
+```
+
+If every expectation passes, the example **fails** with
+`Expected pending 'rounding bug #12' to fail. No error was raised.`, so you notice when the bug
+is fixed and can remove the `pending` call.
+
+!!! note
+
+    An `it` whose only expectations use `.ignore()` is reported as skipped, with the reason
+    "Every expectation was ignored".
+

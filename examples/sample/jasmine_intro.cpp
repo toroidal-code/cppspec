@@ -239,10 +239,25 @@ describe a_spec_nesting("A spec", $ {
   });
 });
 
-// xdescribes are unnecessary, as test are simply not run or
-// added to the Runner object.
+// Specs can be parked without deleting them. They are listed, with their reason, but never fail the run.
+describe parked_specs("Parked specs", $ {
+  xit("can be skipped with xit", _ {
+    expect(true).to_be_false();
+  });
 
-// TODO: pending specs
+  it("can be declared without a body, as pending");
+
+  it("can be marked pending inside the body, and must still fail", _ {
+    pending("this is a known failure");
+    expect(true).to_be_false();
+  });
+
+  xcontext("a whole context can be skipped", _ {
+    it("and nothing in it runs", _ {
+      expect(true).to_be_false();
+    });
+  });
+});
 
 auto to_include_matcher = describe("to contain", $ {
   let(foo, ([]() -> std::vector<int> { return {1,2,3,4}; }));
@@ -265,5 +280,6 @@ int main(int argc, char** argv) {
              .add_spec(a_spec_before_each)
              .add_spec(a_spec_nesting)
              .add_spec(to_include_matcher)
+             .add_spec(parked_specs)
              .exec().is_success() ? EXIT_SUCCESS : EXIT_FAILURE;
 }
