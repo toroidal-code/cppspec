@@ -110,6 +110,18 @@ class BaseFormatter {
    *
    * @return `file:line: message`
    */
+  /**
+   * @brief The descriptions from the root group down to an `it`, joined by spaces.
+   */
+  [[nodiscard]] static std::string full_description(const ItBase& it) {
+    std::string path = it.get_description();
+    for (const auto* parent = dynamic_cast<const Description*>(it.get_parent()); parent != nullptr;
+         parent = dynamic_cast<const Description*>(parent->get_parent())) {
+      path = parent->get_description() + " " + path;
+    }
+    return path;
+  }
+
   [[nodiscard]] static std::string located_message(const Result& result) {
     return std::format("{}:{}: {}", result.get_location().file_name(), result.get_location().line(),
                        result.get_message());

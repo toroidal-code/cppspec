@@ -11,6 +11,9 @@ using namespace CppSpec;
 namespace {
 // Formats one example of a one-level group with the progress formatter and returns everything it prints: the status
 // character, then the failure list.
+constexpr const char* pending_header =
+    "\n\nPending: (Failures listed here are expected and do not affect your suite's status)\n";
+
 std::string format_progress(const ItBase& example) {
   std::ostringstream out;
   Formatters::Progress formatter(out);
@@ -56,6 +59,41 @@ describe progress_spec("Formatters::Progress", $ {
     example->add_result(Result::success(location));
 
     expect(format_progress(*example)).to_equal(std::string(".\n"));
+  });
+
+  it("lists a not-yet-implemented example under Pending", _ {
+    auto location = std::source_location::current();
+    Description group(location, std::string("group"));
+    auto* example = group.make_child<ItD>(location, "todo", [](ItD&) {});
+    example->mark_unimplemented();
+
+    expect(format_progress(*example))
+        .to_equal(std::format("*{}\n  1) group todo\n     # Not yet implemented\n     # {}:{}\n\n", pending_header,
+                              location.file_name(), location.line()));
+  });
+
+  it("lists a skipped example under Pending with an S", _ {
+    auto location = std::source_location::current();
+    Description group(location, std::string("group"));
+    auto* example = group.make_child<ItD>(location, "parked", [](ItD&) {});
+    example->mark_skipped("r");
+
+    expect(format_progress(*example))
+        .to_equal(std::format("S{}\n  1) group parked\n     # r\n     # {}:{}\n\n", pending_header,
+                              location.file_name(), location.line()));
+  });
+
+  it("lists a pending example's expected failure under it", _ {
+    auto location = std::source_location::current();
+    Description group(location, std::string("group"));
+    auto* example = group.make_child<ItD>(location, "known", [](ItD&) {});
+    example->mark_pending("bug");
+    example->add_result(Result::success(location));
+    example->add_result(Result::failure_with(location, "boom"));
+
+    expect(format_progress(*example))
+        .to_equal(std::format("*{0}\n  1) group known\n     # bug\n     # {1}:{2}\n     {1}:{2}: boom\n\n",
+                              pending_header, location.file_name(), location.line()));
   });
 });
 

@@ -14,6 +14,7 @@ namespace CppSpec::Formatters {
 // The TAP format makes things a little tricky
 class Progress : public BaseFormatter {
   std::list<std::string> baked_failure_messages;
+  std::list<std::string> baked_pending_messages;  // one entry per pending or skipped example
 
   std::string prep_failure_helper(const ItBase& it);
 
@@ -27,6 +28,7 @@ class Progress : public BaseFormatter {
 
   void format_failure_messages();
   void prep_failure(const ItBase& it);
+  void prep_pending(const ItBase& it);
 
   static char status_char(Result::Status status) {
     switch (status) {
@@ -102,6 +104,21 @@ inline void Progress::prep_failure(const ItBase& it) {
   baked_failure_messages.push_back(string_builder.str());
 }
 
+inline void Progress::prep_pending(const ItBase& it) {
+  Result result = it.get_result();
+  std::ostringstream entry;
+  entry << "\n  " << baked_pending_messages.size() + 1 << ") " << full_description(it) << "\n";
+  entry << "     # " << result.get_message() << "\n";
+  entry << "     # " << it.get_location().file_name() << ":" << it.get_location().line() << "\n";
+  // A pending example whose body ran lists the failures it was expected to have.
+  for (const Result& r : it.get_results()) {
+    if (r.is_failure() || r.is_error()) {
+      entry << "     " << located_message(r) << "\n";
+    }
+  }
+  baked_pending_messages.push_back(entry.str());
+}
+
 inline void Progress::format(const ItBase& it) {
   out_stream << status_color(it.get_result().status());
   out_stream << status_char(it.get_result().status());
@@ -110,11 +127,23 @@ inline void Progress::format(const ItBase& it) {
 
   if (it.get_result().status() == Result::Status::Failure) {
     prep_failure(it);
+  } else if (it.get_result().is_pending() || it.get_result().skipped()) {
+    prep_pending(it);
   }
   get_and_increment_test_counter();
 }
 
 inline void Progress::format_failure_messages() {
+  if (!baked_pending_messages.empty()) {
+    out_stream << set_color(YELLOW);
+    out_stream << "\n\nPending: (Failures listed here are expected and do not affect your suite's status)\n";
+    for (const std::string& message : baked_pending_messages) {
+      out_stream << message;
+    }
+    out_stream << reset_color();
+    baked_pending_messages.clear();
+  }
+
   if (baked_failure_messages.empty()) {
     out_stream << std::endl;  // If we don't have any failures, just print a blank line.
     return;
