@@ -72,9 +72,10 @@ describe it_result_spec("ItBase::get_result", $ {
 
   it("is skipped when its only expectations were ignored", _ {
     ItD example(loc, "x", [](ItD&) {});
-    example.add_result(Result::skipped(loc));
+    example.add_result(Result::skipped_with(loc, "expected 1\n     got 2"));
     example.add_result(Result::skipped(loc));
     expect(has_status(example, Result::Status::Skipped)).to_be_true();
+    expect(example.get_result().get_message()).to_equal(std::string("Every expectation was ignored"));
   });
 
   it("passes when an ignored expectation sits beside a passing one", _ {

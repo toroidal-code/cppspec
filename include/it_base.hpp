@@ -194,7 +194,11 @@ class ItBase : public Runnable {
       return Result::success(get_location());
     }
     // Not seeded with Success, so an `it` whose only expectations were ignored reports Skipped.
-    return std::accumulate(std::next(results.begin()), results.end(), results.front(), &Result::reduce);
+    Result reduced = std::accumulate(std::next(results.begin()), results.end(), results.front(), &Result::reduce);
+    if (reduced.skipped()) {
+      return Result::skipped_with(get_location(), "Every expectation was ignored");
+    }
+    return reduced;
   }
 };
 
