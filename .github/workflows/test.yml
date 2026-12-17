@@ -9,6 +9,11 @@ on:
     branches:
       - main
 
+env:
+  # The newest LLVM release, and the newest GCC both the Ubuntu and the macOS runner carry.
+  LLVM_VERSION: 23
+  GCC_VERSION: 15
+
 jobs:
   build-and-test:
     runs-on: ${{ matrix.os }}
@@ -16,57 +21,53 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [native, llvm-20, gcc-14]
-        os: [ubuntu-latest, windows-latest, macos-15]
+        compiler: [native, llvm, gcc]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         exclude:
           - os: windows-latest
-            compiler: gcc-14
+            compiler: gcc
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install CMake
         uses: lukka/get-cmake@latest
 
-      - name: Install Clang
+      - name: Install LLVM and Clang (macOS)
         run: |
-          brew install llvm@20
-          brew link --force --overwrite llvm@20
-          LLVM_PREFIX=$(brew --prefix llvm@20)
+          brew install llvm
+          LLVM_PREFIX=$(brew --prefix llvm)
+          "$LLVM_PREFIX/bin/clang++" --version | grep -q "version $LLVM_VERSION\." || { echo "brew's llvm is not $LLVM_VERSION"; exit 1; }
           echo "CC=$LLVM_PREFIX/bin/clang" >> $GITHUB_ENV
           echo "CXX=$LLVM_PREFIX/bin/clang++" >> $GITHUB_ENV
           echo "LDFLAGS=-L$LLVM_PREFIX/lib/c++ -Wl,-rpath,$LLVM_PREFIX/lib/c++" >> $GITHUB_ENV
-        if: ${{ matrix.compiler == 'llvm-20' && matrix.os == 'macos-15' }}
+        if: ${{ matrix.compiler == 'llvm' && startsWith(matrix.os, 'macos') }}
 
       - name: Install LLVM and Clang (Ubuntu)
-        # The runner's own archive first: apt.llvm.org publishes no repository for a release newer than it knows.
         run: |
-          sudo apt-get update
-          if ! sudo apt-get install -y clang-20; then
-            wget https://apt.llvm.org/llvm.sh
-            chmod +x llvm.sh
-            sudo ./llvm.sh 20
-          fi
-          echo "CC=clang-20" >> $GITHUB_ENV
-          echo "CXX=clang++-20" >> $GITHUB_ENV
-        if: ${{ matrix.compiler == 'llvm-20' && matrix.os == 'ubuntu-latest' }}
+          wget https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh $LLVM_VERSION
+          echo "CC=clang-$LLVM_VERSION" >> $GITHUB_ENV
+          echo "CXX=clang++-$LLVM_VERSION" >> $GITHUB_ENV
+        if: ${{ matrix.compiler == 'llvm' && matrix.os == 'ubuntu-latest' }}
 
       - name: Use GCC
         run: |
-          echo "CC=gcc-14" >> $GITHUB_ENV
-          echo "CXX=g++-14" >> $GITHUB_ENV
-        if: ${{ matrix.compiler == 'gcc-14' }}
+          echo "CC=gcc-$GCC_VERSION" >> $GITHUB_ENV
+          echo "CXX=g++-$GCC_VERSION" >> $GITHUB_ENV
+        if: ${{ matrix.compiler == 'gcc' }}
 
       - name: Configure
         run: cmake -B build -DCPPSPEC_BUILD_TESTS=YES
-        if: ${{ matrix.compiler != 'llvm-20' || matrix.os != 'windows-latest' }}
+        if: ${{ matrix.compiler != 'llvm' || matrix.os != 'windows-latest' }}
 
       - name: Configure ClangCL
-        # Let CMake auto-detect the installed Visual Studio generator (VS 2022 -> VS 2026
-        # migration on windows-latest) and only pin the ClangCL toolset.
+        # Visual Studio's own clang-cl, whatever version it bundles: CMake picks the installed Visual Studio generator
+        # and only the ClangCL toolset is pinned.
         run: cmake -B build -DCPPSPEC_BUILD_TESTS=YES -T ClangCL
-        if: ${{ matrix.compiler == 'llvm-20' && matrix.os == 'windows-latest' }}
+        if: ${{ matrix.compiler == 'llvm' && matrix.os == 'windows-latest' }}
 
       - name: Build
         run: cmake --build build --config Release
@@ -75,7 +76,7 @@ jobs:
         run: ctest --test-dir build --build-config Release --output-on-failure
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Test Results (${{ matrix.os }} - ${{ matrix.compiler }})
@@ -95,7 +96,7 @@ jobs:
 
     steps:
       - name: Download Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
 
