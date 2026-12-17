@@ -4,7 +4,9 @@
  */
 #include "util.hpp"
 
+#include <cstddef>
 #include <cstdlib>
+#include <format>
 #include <memory>
 
 #ifdef __GNUG__
@@ -50,5 +52,46 @@ std::string demangle(const char* name) {
   return strip_type_keywords(name);
 }
 #endif
+
+std::string concat(std::initializer_list<std::string_view> parts) {
+  std::size_t size = 0;
+  for (std::string_view part : parts) {
+    size += part.size();
+  }
+  std::string joined;
+  joined.reserve(size);
+  for (std::string_view part : parts) {
+    joined += part;
+  }
+  return joined;
+}
+
+std::string format_bool(bool value) {
+  return std::format("{}", value);
+}
+
+std::string format_char(char value) {
+  return std::format("{}", value);
+}
+
+std::string format_signed(long long value) {
+  return std::format("{}", value);
+}
+
+std::string format_unsigned(unsigned long long value) {
+  return std::format("{}", value);
+}
+
+std::string format_floating(float value) {
+  return std::format("{}", value);
+}
+
+std::string format_floating(double value) {
+  return std::format("{}", value);
+}
+
+std::string format_floating(long double value) {
+  return std::format("{}", value);
+}
 
 }  // namespace CppSpec::Util

@@ -20,7 +20,7 @@ class FailWith : public MatcherBase<A, std::string> {
   FailWith(Expectation<A>& expectation, std::string expected) : MatcherBase<A, std::string>(expectation, expected) {}
 
   std::string verb() override { return "fail with"; }
-  std::string description() override { return std::format(R"(fail with "{}")", this->expected()); }
+  std::string description() override { return Util::concat({"fail with \"", this->expected(), "\""}); }
 
   bool match() override {
     auto message = this->actual().get_message();

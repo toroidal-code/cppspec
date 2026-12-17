@@ -63,7 +63,8 @@ bool BeBetween<A, E>::negated_match() {
 
 template <typename A, typename E>
 std::string BeBetween<A, E>::description() {
-  return std::format("be between {} and {} ({})", min, max, (mode == RangeMode::exclusive ? "exclusive" : "inclusive"));
+  return Util::concat({"be between ", Util::format_value(min), " and ", Util::format_value(max), " (",
+                       mode == RangeMode::exclusive ? "exclusive" : "inclusive", ")"});
 }
 
 }  // namespace CppSpec::Matchers

@@ -135,7 +135,7 @@ class MatcherBase : public MatcherCore, public Pretty {
  */
 template <typename A, typename E>
 std::string MatcherBase<A, E>::failure_message() {
-  return "expected " + Pretty::to_word(actual()) + " to " + description();
+  return Util::concat({"expected ", Pretty::to_word(actual()), " to ", description()});
 }
 
 /**
@@ -145,7 +145,7 @@ std::string MatcherBase<A, E>::failure_message() {
  */
 template <typename A, typename E>
 std::string MatcherBase<A, E>::failure_message_when_negated() {
-  return "expected " + Pretty::to_word(actual()) + " to not " + description();
+  return Util::concat({"expected ", Pretty::to_word(actual()), " to not ", description()});
 }
 
 /**
@@ -156,7 +156,7 @@ std::string MatcherBase<A, E>::failure_message_when_negated() {
 template <typename A, typename E>
 std::string MatcherBase<A, E>::description() {
   // to_sentence() leads with the space that separates it from the verb.
-  return verb() + Pretty::to_sentence(expected_);
+  return Util::concat({verb(), Pretty::to_sentence(expected_)});
 }
 
 }  // namespace Matchers

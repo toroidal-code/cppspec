@@ -41,6 +41,7 @@ add_library(c++spec STATIC
   src/formatters/verbose.cpp
   src/it_base.cpp
   src/matchers/matcher_core.cpp
+  src/matchers/pretty.cpp
   src/result.cpp
   src/runnable.cpp
   src/runner.cpp

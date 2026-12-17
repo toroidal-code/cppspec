@@ -33,12 +33,12 @@ class Satisfy : public MatcherBase<A, bool>  //, BeHelpers<Satisfy<A>>
 
 template <typename A>
 std::string Satisfy<A>::failure_message() {
-  return std::format("expected {} to evaluate to true", Pretty::to_word(MatcherBase<A, bool>::actual()));
+  return Util::concat({"expected ", Pretty::to_word(MatcherBase<A, bool>::actual()), " to evaluate to true"});
 }
 
 template <typename A>
 std::string Satisfy<A>::failure_message_when_negated() {
-  return std::format("expected {} to evaluate to false", Pretty::to_word(MatcherBase<A, bool>::actual()));
+  return Util::concat({"expected ", Pretty::to_word(MatcherBase<A, bool>::actual()), " to evaluate to false"});
 }
 
 template <typename A>

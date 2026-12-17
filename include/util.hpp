@@ -5,7 +5,9 @@
 #pragma once
 #include <algorithm>
 #include <concepts>
+#include <format>
 #include <functional>
+#include <initializer_list>
 #include <optional>
 #include <ranges>
 #include <sstream>
@@ -37,6 +39,59 @@ std::string strip_type_keywords(std::string_view name);
  * @return a human-readable translation of the given symbol
  */
 std::string demangle(const char* mangled);
+
+/**
+ * @brief The parts joined in order, built in the library so a header can word a message without std::format
+ *
+ * @param parts the pieces of text
+ * @return them joined
+ */
+[[nodiscard]] std::string concat(std::initializer_list<std::string_view> parts);
+
+/** @brief A bool as std::format("{}") prints it */
+[[nodiscard]] std::string format_bool(bool value);
+/** @brief A char as std::format("{}") prints it: the character */
+[[nodiscard]] std::string format_char(char value);
+/** @brief A signed integer as std::format("{}") prints it */
+[[nodiscard]] std::string format_signed(long long value);
+/** @brief An unsigned integer as std::format("{}") prints it */
+[[nodiscard]] std::string format_unsigned(unsigned long long value);
+/** @brief A float as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(float value);
+/** @brief A double as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(double value);
+/** @brief A long double as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(long double value);
+
+/**
+ * @brief A value as std::format("{}") prints it
+ *
+ * Booleans, char, the integers and the floating-point types are printed by functions compiled in the library, so a
+ * spec that prints them carries no formatting code of its own; a float stays a float, since widening it would change
+ * its shortest form. Text is copied as it is. Any other type is printed by std::format here.
+ *
+ * @param value the value
+ * @return its text
+ */
+template <typename T>
+[[nodiscard]] std::string format_value(const T& value) {
+  using V = std::remove_cv_t<T>;
+  if constexpr (std::is_same_v<V, bool>) {
+    return format_bool(value);
+  } else if constexpr (std::is_same_v<V, char>) {
+    return format_char(value);
+  } else if constexpr (std::is_integral_v<V> && std::is_signed_v<V>) {
+    return format_signed(value);
+  } else if constexpr (std::is_integral_v<V>) {
+    return format_unsigned(value);
+  } else if constexpr (std::is_floating_point_v<V>) {
+    return format_floating(value);
+  } else if constexpr (std::is_convertible_v<const T&, std::string_view>) {
+    return std::string(std::string_view(value));
+  } else {
+    return std::format("{}", value);
+  }
+}
 
 /**
  * @brief Helper class for static assertions that has a built-in error string.
