@@ -45,10 +45,9 @@ discover_specs(specs_folder)
 This creates a separate CTest executable for every file ending in `_spec.cpp` in the given
 directory (recursive).
 
-Alternatively, clone the repository and add the `include/` directory to your include path:
+A spec target made without `discover_specs` links the `c++spec` library.
 
-```sh
-git clone https://github.com/toroidal-code/cppspec.git
-```
-
-Then `#include "cppspec.hpp"` in your spec files.
+Without CMake, compile the sources under `src/` into a library alongside your specs, put `include/` on the include
+path, and add [argparse](https://github.com/p-ranav/argparse) and
+[cxx-prettyprint](https://github.com/louisdx/cxx-prettyprint) to the include path as well. Then
+`#include "cppspec.hpp"` in your spec files.

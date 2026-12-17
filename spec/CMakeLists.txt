@@ -17,7 +17,8 @@ add_test(NAME progress_spec_prints_nothing_at_exit
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   add_library(header_probe OBJECT probes/header_probe.cpp)
   target_link_libraries(header_probe PRIVATE c++spec)
-  set_target_properties(header_probe PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED YES)
+  # Without a precompiled header, whose file would sit among the objects the check reads.
+  set_target_properties(header_probe PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED YES DISABLE_PRECOMPILE_HEADERS ON)
   add_test(NAME headers_hold_no_framework_code
            COMMAND ${CMAKE_COMMAND} -DNM=${CMAKE_NM} "-DOBJECTS=$<TARGET_OBJECTS:header_probe>"
                    -P ${CMAKE_CURRENT_SOURCE_DIR}/check_symbols.cmake)

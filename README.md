@@ -45,6 +45,8 @@ discover_specs(specs_folder)
 
 This creates a separate CTest executable for every file ending in `_spec.cpp` in the given directory (recursive).
 
+A spec target made without `discover_specs` links the `c++spec` library.
+
 ## Introduction
 
 If you've ever used RSpec or Jasmine, chances are you'll be familiar with C++Spec's syntax. For example, this is a C++Spec version of the first snippet on RSpec's [README](https://github.com/rspec/rspec-core/blob/master/README.md#basic-structure).

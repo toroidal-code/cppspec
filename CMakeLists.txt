@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.27 FATAL_ERROR)
 
 project(c++spec
-  VERSION 1.1.0
+  VERSION 2.0.0
   DESCRIPTION "BDD testing for C++"
   LANGUAGES CXX
 )
@@ -68,7 +68,8 @@ FILE(GLOB_RECURSE c++spec_headers ${CMAKE_CURRENT_LIST_DIR}/include/*.hpp)
 
 option(CPPSPEC_PRECOMPILE_HEADERS "Precompile the C++Spec headers")
 if(CPPSPEC_PRECOMPILE_HEADERS)
-  target_precompile_headers(c++spec PUBLIC
+  # For the specs only: cppspec.hpp's DSL macros would rewrite the library's own sources.
+  target_precompile_headers(c++spec INTERFACE
     ${c++spec_headers}
   )
 endif()
