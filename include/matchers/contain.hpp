@@ -1,11 +1,16 @@
 /** @file */
 #pragma once
 #include <algorithm>
+#include <concepts>
+#include <initializer_list>
 #include <ranges>
 #include <string>
 #include <type_traits>
+#include <vector>
 
 #include "matcher_base.hpp"
+#include "matchers/pretty_matchers.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Matchers {
 

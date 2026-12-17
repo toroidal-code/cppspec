@@ -1,7 +1,12 @@
 /** @file */
 #pragma once
 
+#include <array>
+#include <concepts>
 #include <list>
+#include <memory>
+#include <source_location>
+#include <span>
 #include <utility>
 
 #include "description.hpp"
@@ -41,21 +46,37 @@ class Runner {
     return *this;
   }
 
-  Result run(std::source_location location = std::source_location::current()) {
-    bool success = true;
-    for (Description* spec : specs) {
-      spec->timed_run();
-      success &= !spec->get_result().is_failure();
-    }
-    for (auto& formatter : formatters) {
-      for (Description* spec : specs) {
-        formatter->format(static_cast<Runnable&>(*spec));
-      }
-    }
-    return success ? Result::success(location) : Result::failure(location);
-  }
+  /**
+   * @brief Run every spec, then report them all through every formatter
+   *
+   * @param location where the run was started, for the Result
+   * @return a success when no spec failed, else a failure
+   */
+  Result run(std::source_location location = std::source_location::current());
 
-  Result exec() { return run(); }
+  /** @brief run() from here */
+  Result exec();
 };
+
+/**
+ * @brief The addresses of a file's describe groups, in order, for run()
+ *
+ * @param specs the describe groups
+ * @return their addresses
+ */
+template <std::derived_from<Description>... Specs>
+[[nodiscard]] std::array<Description*, sizeof...(Specs)> spec_list(Specs&... specs) {
+  return {&specs...};
+}
+
+/**
+ * @brief Parse the command line, run the specs and report through the formatters the arguments choose
+ *
+ * @param argc the argument count, as main receives it
+ * @param argv the arguments, as main receives them
+ * @param specs the describe groups to run, in order
+ * @return a success when every spec passed, else a failure
+ */
+Result run(int argc, char** argv, std::span<Description* const> specs);
 
 }  // namespace CppSpec

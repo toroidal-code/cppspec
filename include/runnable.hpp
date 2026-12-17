@@ -1,9 +1,12 @@
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <list>
+#include <memory>
 #include <source_location>
 #include <string>
+#include <utility>
 #include "result.hpp"
 
 namespace CppSpec {
@@ -85,7 +88,10 @@ class Runnable {
 
   /*--------- Primary member functions -------------*/
 
-  // Calculate the padding for printing this object
+  /**
+   * @brief Generate padding (indentation) fore the current object.
+   * @return A string of spaces for use in pretty-printing.
+   */
   [[nodiscard]] std::string padding() const noexcept;
 
   // Get the location of the object
@@ -96,62 +102,17 @@ class Runnable {
 
   virtual void run() = 0;
 
-  virtual void timed_run() {
-    using namespace std::chrono;
-    start_time_ = system_clock::now();
-    auto start = steady_clock::now();
-    run();
-    runtime_ = steady_clock::now() - start;
-  }
+  virtual void timed_run();
 
   [[nodiscard]] std::chrono::duration<double> get_runtime() const { return runtime_; }
 
   [[nodiscard]] std::chrono::time_point<std::chrono::system_clock> get_start_time() const { return start_time_; }
 
-  [[nodiscard]] virtual Result get_result() const {
-    Result result = Result::success(location);
-    for (const auto& child : get_children()) {
-      result = Result::reduce(result, child->get_result());
-    }
-    return result;
-  }
+  [[nodiscard]] virtual Result get_result() const;
 
-  [[nodiscard]] size_t num_tests() const noexcept {
-    if (get_children().empty()) {
-      return 1;  // This is a leaf node
-    }
+  [[nodiscard]] size_t num_tests() const noexcept;
 
-    // This is not a leaf node, so we need to count the children
-    size_t count = 0;
-    for (const auto& child : get_children()) {
-      count += child->num_tests();  // +1 for the child itself
-    }
-    return count;
-  }
-
-  [[nodiscard]] size_t num_failures() const noexcept {
-    if (get_children().empty()) {
-      return this->get_result().is_failure() ? 1 : 0;  // This is a leaf node
-    }
-
-    // This is not a leaf node, so we need to count the children
-    size_t count = 0;
-    for (const auto& child : get_children()) {
-      count += child->num_failures();  // +1 for the child itself
-    }
-    return count;
-  }
+  [[nodiscard]] size_t num_failures() const noexcept;
 };
-
-/*>>>>>>>>>>>>>>>>>>>> Runnable <<<<<<<<<<<<<<<<<<<<<<<<<*/
-
-/**
- * @brief Generate padding (indentation) fore the current object.
- * @return A string of spaces for use in pretty-printing.
- */
-// TODO: Refactor this into Runnable::depth
-inline std::string Runnable::padding() const noexcept {
-  return this->has_parent() ? this->get_parent()->padding() + "  " : "";
-}
 
 }  // namespace CppSpec

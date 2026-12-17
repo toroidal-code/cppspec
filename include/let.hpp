@@ -2,6 +2,7 @@
 #pragma once
 
 #include <functional>
+#include <memory>
 #include <optional>
 
 namespace CppSpec {
@@ -47,9 +48,7 @@ class Let : public LetBase {
  public:
   explicit Let(block_t body) noexcept : LetBase(), body(body) {}
 
-  T* operator->() {
-    return std::addressof(value());
-  }
+  T* operator->() { return std::addressof(value()); }
 
   T& operator*() & { return value(); }
   T& value() &;

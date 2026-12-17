@@ -1,9 +1,16 @@
 /** @file */
 #pragma once
+#include <cstddef>
+#include <functional>
+#include <initializer_list>
 #include <source_location>
 #include <string>
+#include <utility>
 
 #include "description.hpp"
+#include "it.hpp"
+#include "matchers/pretty_matchers.hpp"
+#include "util.hpp"
 
 namespace CppSpec {
 

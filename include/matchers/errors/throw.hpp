@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include "matchers/matcher_base.hpp"
 #include "util.hpp"
 
@@ -29,18 +30,18 @@ bool Throw<A, Ex>::match() {
 
 template <typename A, typename Ex>
 std::string Throw<A, Ex>::description() {
-  return std::format("throw {}", Util::demangle(typeid(Ex).name()));
+  return Util::concat({"throw ", Util::demangle(typeid(Ex).name())});
 }
 
 template <typename A, typename Ex>
 std::string Throw<A, Ex>::failure_message() {
-  return std::format("expected the given function ([] -> {} {{...}}) to {}", Util::demangle(typeid(A).name()),
-                     description());
+  return Util::concat(
+      {"expected the given function ([] -> ", Util::demangle(typeid(A).name()), " {...}) to ", description()});
 }
 
 template <typename A, typename Ex>
 std::string Throw<A, Ex>::failure_message_when_negated() {
-  return std::format("expected the given function ([] -> {} {{...}}) not to {}", Util::demangle(typeid(A).name()),
-                     description());
+  return Util::concat(
+      {"expected the given function ([] -> ", Util::demangle(typeid(A).name()), " {...}) not to ", description()});
 }
 }  // namespace CppSpec::Matchers

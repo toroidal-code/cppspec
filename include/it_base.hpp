@@ -1,11 +1,12 @@
 /** @file */
 #pragma once
 
-#include <algorithm>
 #include <functional>
-#include <numeric>
+#include <initializer_list>
+#include <list>
 #include <source_location>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "let.hpp"
@@ -133,14 +134,7 @@ class ItBase : public Runnable {
   [[nodiscard]] const std::list<Result>& get_results() const noexcept { return results; }
   void clear_results() noexcept { results.clear(); }
 
-  [[nodiscard]] Result get_result() const override {
-    auto default_result = Result::success(this->get_location());
-    if (results.empty()) {
-      return default_result;
-    }
-
-    return std::accumulate(results.begin(), results.end(), default_result, &Result::reduce);
-  }
+  [[nodiscard]] Result get_result() const override;
 };
 
 }  // namespace CppSpec

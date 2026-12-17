@@ -9,9 +9,10 @@
 
 #pragma once
 
-#include <exception>
+#include <concepts>
 #include <string>
 
+#include "matchers/matcher_core.hpp"
 #include "result.hpp"
 
 namespace CppSpec {
@@ -19,6 +20,7 @@ namespace CppSpec {
 /** @brief Handles "positive" expectations (i.e. non-negated) */
 struct PositiveExpectationHandler {
   template <class Matcher>
+    requires std::derived_from<Matcher, Matchers::MatcherCore>
   static Result handle_matcher(Matcher& matcher);
   static std::string verb() { return "should"; }
 };
@@ -26,6 +28,7 @@ struct PositiveExpectationHandler {
 /** @brief Handles "negative" expectations (i.e. negated with '.not_() */
 struct NegativeExpectationHandler {
   template <class Matcher>
+    requires std::derived_from<Matcher, Matchers::MatcherCore>
   static Result handle_matcher(Matcher& matcher);
   static std::string verb() { return "should not"; }
 };
@@ -39,18 +42,9 @@ struct NegativeExpectationHandler {
  * @return the Result of the expectation
  */
 template <class Matcher>
+  requires std::derived_from<Matcher, Matchers::MatcherCore>
 Result PositiveExpectationHandler::handle_matcher(Matcher& matcher) {
-  bool matched = false;
-  try {
-    matched = matcher.match();
-  } catch (std::exception& e) {
-    return Result::error_with(matcher.get_location(), e.what());
-  } catch (...) {
-    return Result::error_with(matcher.get_location(), "Unknown exception thrown during matcher execution.");
-  }
-
-  return !matched ? Result::failure_with(matcher.get_location(), matcher.full_failure_message())
-                  : Result::success(matcher.get_location());
+  return static_cast<Matchers::MatcherCore&>(matcher).run_positive();
 }
 
 /**
@@ -62,17 +56,9 @@ Result PositiveExpectationHandler::handle_matcher(Matcher& matcher) {
  * @return the Result of the expectation
  */
 template <class Matcher>
+  requires std::derived_from<Matcher, Matchers::MatcherCore>
 Result NegativeExpectationHandler::handle_matcher(Matcher& matcher) {
-  bool matched = false;
-  try {
-    matched = matcher.negated_match();
-  } catch (std::exception& e) {
-    return Result::error_with(matcher.get_location(), e.what());
-  } catch (...) {
-    return Result::error_with(matcher.get_location(), "Unhandled exception thrown during matcher execution.");
-  }
-  return !matched ? Result::failure_with(matcher.get_location(), matcher.full_failure_message_when_negated())
-                  : Result::success(matcher.get_location());
+  return static_cast<Matchers::MatcherCore&>(matcher).run_negative();
 }
 
 }  // namespace CppSpec

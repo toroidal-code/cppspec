@@ -1,6 +1,10 @@
 #pragma once
 
+#include <cstdlib>
+#include <string>
+#include <string_view>
 #include "matchers/matcher_base.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Matchers {
 template <typename A, typename E>
@@ -56,7 +60,7 @@ BeWithin<A, E> BeWithinHelper<A, E>::percent_of(E expected) {
 
 template <typename A, typename E>
 bool BeWithin<A, E>::match() {
-  const auto actual   = static_cast<long double>(this->actual());
+  const auto actual = static_cast<long double>(this->actual());
   const auto expected = static_cast<long double>(this->expected());
   // A percentage tolerance is relative to the expected value.
   const auto tolerance = unit == "%" ? std::abs(expected) * static_cast<long double>(this->tolerance) / 100
@@ -66,17 +70,18 @@ bool BeWithin<A, E>::match() {
 
 template <typename A, typename E>
 std::string BeWithin<A, E>::failure_message() {
-  return std::format("expected {} to {}", this->actual(), description());
+  return Util::concat({"expected ", Util::format_value(this->actual()), " to ", description()});
 }
 
 template <typename A, typename E>
 std::string BeWithin<A, E>::failure_message_when_negated() {
-  return std::format("expected {} not to {}", this->actual(), description());
+  return Util::concat({"expected ", Util::format_value(this->actual()), " not to ", description()});
 }
 
 template <typename A, typename E>
 std::string BeWithin<A, E>::description() {
-  return std::format("be within {}{} of {}", this->tolerance, this->unit, this->expected());
+  return Util::concat(
+      {"be within ", Util::format_value(this->tolerance), this->unit, " of ", Util::format_value(this->expected())});
 }
 
 }  // namespace CppSpec::Matchers

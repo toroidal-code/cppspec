@@ -3,19 +3,19 @@
 
 #include <algorithm>
 #include <array>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <deque>
-#include <format>
 #include <forward_list>
 #include <list>
 #include <map>
 #include <memory>
 #include <optional>
 #include <ranges>
-#include <regex>
 #include <set>
 #include <span>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -201,7 +201,7 @@ struct Pretty {
    *
    * @return the string representation, e.g. `0x7ffd5c3e1a2c`
    */
-  static std::string address_of(const void* address) { return std::format("{}", address); }
+  static std::string address_of(const void* address);
 };
 
 /**
@@ -283,30 +283,20 @@ inline std::string Pretty::to_word(const T& item) {
 }
 
 template <>
-inline std::string Pretty::to_word<bool>(const bool& item) {
-  return item ? "true" : "false";
-}
+std::string Pretty::to_word<bool>(const bool& item);
 
 // A byte-sized integer streams as a character; it is printed as the number it holds.
 template <>
-inline std::string Pretty::to_word<unsigned char>(const unsigned char& item) {
-  return std::to_string(item);
-}
+std::string Pretty::to_word<unsigned char>(const unsigned char& item);
 
 template <>
-inline std::string Pretty::to_word<signed char>(const signed char& item) {
-  return std::to_string(item);
-}
+std::string Pretty::to_word<signed char>(const signed char& item);
 
 template <>
-inline std::string Pretty::to_word<std::true_type>(const std::true_type& /* item */) {
-  return "true";
-}
+std::string Pretty::to_word<std::true_type>(const std::true_type& item);
 
 template <>
-inline std::string Pretty::to_word<std::false_type>(const std::false_type& /* item */) {
-  return "false";
-}
+std::string Pretty::to_word<std::false_type>(const std::false_type& item);
 
 /**
  * @brief Formats an object as a string when there is no operator<<
@@ -413,7 +403,8 @@ template <typename T>
   requires std::is_enum_v<T> && (!Util::is_streamable<T>)
 inline std::string Pretty::to_word(const T& item) {
   using Widest = std::conditional_t<std::is_signed_v<std::underlying_type_t<T>>, long long, unsigned long long>;
-  return std::format("{}({})", Util::demangle(typeid(T).name()), static_cast<Widest>(std::to_underlying(item)));
+  return Util::concat(
+      {Util::demangle(typeid(T).name()), "(", Util::format_value(static_cast<Widest>(std::to_underlying(item))), ")"});
 }
 
 /**
@@ -467,46 +458,6 @@ inline std::string Pretty::to_word_type(const T& item) {
   return word;
 }
 
-inline std::string Pretty::name_to_sentence(const std::string& n) const {
-  return split_words(name(n));
-}
-
-inline std::string Pretty::name(const std::string& name) const {
-  if (_name.empty()) {
-    return last(name, ':');
-  }
-  return _name;
-}
-
-inline std::string Pretty::split_words(const std::string& sym) {
-  return std::regex_replace(sym, std::regex("_"), " ");
-}
-
-inline std::string Pretty::underscore(const std::string& word) {
-  std::string str = std::regex_replace(word, std::regex("([A-Z]+)([A-Z][a-z])"), "$1_$2");
-  str = std::regex_replace(str, std::regex("([a-z\\d])([A-Z])"), "$1_$2");
-  str = std::regex_replace(str, std::regex("-"), "_");
-  std::ranges::transform(str, str.begin(), ::tolower);
-  return str;
-}
-
-// The last non-empty piece of s between delimiters, or an empty string when s has none.
-inline std::string Pretty::last(const std::string& s, const char delim) {
-  std::vector<std::string> elems;
-  std::stringstream ss(s);
-  std::string item;
-  while (getline(ss, item, delim)) {
-    if (!item.empty()) {
-      elems.push_back(item);
-    }
-  }
-  return elems.empty() ? std::string() : elems.back();
-}
-
-inline std::string Pretty::improve_hash_formatting(const std::string& inspect_string) {
-  return std::regex_replace(inspect_string, std::regex("(\\S)=>(\\S)"), "$1 => $2");
-}
-
 /**
  * @brief Generate a string of the class and data of an object
  *
@@ -519,12 +470,13 @@ inline std::string Pretty::inspect_object(const O& o) {
   if constexpr (Util::is_c_string<O>) {
     // A C string is named by its type and printed quoted, or as nullptr when it is null.
     constexpr std::string_view constness = std::is_const_v<std::remove_pointer_t<std::decay_t<O>>> ? "const " : "";
-    const std::string type = std::is_array_v<O> ? std::format("{}char [{}]", constness, std::extent_v<O>)
-                                                : std::format("{}char *", constness);
+    const std::string type = std::is_array_v<O>
+                                 ? Util::concat({constness, "char [", Util::format_value(std::extent_v<O>), "]"})
+                                 : Util::concat({constness, "char *"});
     const auto text = string_view_of(o);
-    return text ? std::format("({}) => \"{}\"", type, *text) : std::format("({}) => nullptr", type);
+    return text ? Util::concat({"(", type, ") => \"", *text, "\""}) : Util::concat({"(", type, ") => nullptr"});
   } else {
-    return std::format("({}) => {}", Util::demangle(typeid(o).name()), to_word(o));
+    return Util::concat({"(", Util::demangle(typeid(o).name()), ") => ", to_word(o)});
   }
 }
 
@@ -536,13 +488,9 @@ inline std::string Pretty::inspect_object(const O& o) {
  * @return the generated string
  */
 template <>
-inline std::string Pretty::inspect_object<std::string>(const std::string& o) {
-  return std::format("(std::string) => \"{}\"", o);
-}
+std::string Pretty::inspect_object<std::string>(const std::string& o);
 
 template <>
-inline std::string Pretty::inspect_object<std::string_view>(const std::string_view& o) {
-  return std::format("(std::string_view) => \"{}\"", o);
-}
+std::string Pretty::inspect_object<std::string_view>(const std::string_view& o);
 
 }  // namespace CppSpec

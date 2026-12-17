@@ -1,18 +1,25 @@
 #pragma once
 
+#include <concepts>
 #include <exception>
+#include <functional>
+#include <initializer_list>
 #include <optional>
 #include <regex>
 #include <source_location>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
+#include "it_base.hpp"
 #include "matchers/be_nullptr.hpp"
 #include "matchers/contain.hpp"
 #include "matchers/equal.hpp"
 #include "matchers/errors/fail.hpp"
 #include "matchers/errors/have_value.hpp"
 #include "matchers/errors/throw.hpp"
+#include "matchers/matcher_base.hpp"
 #include "matchers/numeric/be_between.hpp"
 #include "matchers/numeric/be_greater_than.hpp"
 #include "matchers/numeric/be_less_than.hpp"
@@ -21,6 +28,8 @@
 #include "matchers/strings/end_with.hpp"
 #include "matchers/strings/match.hpp"
 #include "matchers/strings/start_with.hpp"
+#include "result.hpp"
+#include "util.hpp"
 
 #ifdef __cpp_lib_expected
 #include "matchers/errors/have_error.hpp"

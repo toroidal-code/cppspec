@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.27 FATAL_ERROR)
 
 project(c++spec
-  VERSION 1.1.0
+  VERSION 2.0.0
   DESCRIPTION "BDD testing for C++"
   LANGUAGES CXX
 )
@@ -30,24 +30,45 @@ add_library(cxx-prettyprint INTERFACE)
 target_sources(cxx-prettyprint INTERFACE ${cxx-prettyprint_SOURCE_DIR}/prettyprint.hpp)
 target_include_directories(cxx-prettyprint INTERFACE ${cxx-prettyprint_SOURCE_DIR})
 
-add_library(c++spec INTERFACE)
-target_include_directories(c++spec INTERFACE
+option(CPPSPEC_SEMIHOSTED "Build for a semihosted target: no std::filesystem or time zones")
+
+add_library(c++spec STATIC
+  src/description.cpp
+  src/formatters/formatters_base.cpp
+  src/formatters/junit_xml.cpp
+  src/formatters/progress.cpp
+  src/formatters/tap.cpp
+  src/formatters/verbose.cpp
+  src/it_base.cpp
+  src/matchers/matcher_core.cpp
+  src/matchers/pretty.cpp
+  src/result.cpp
+  src/runnable.cpp
+  src/runner.cpp
+  src/util.cpp
+)
+target_compile_features(c++spec PUBLIC cxx_std_23)
+target_include_directories(c++spec PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>
   $<INSTALL_INTERFACE:include/cppspec/> # <prefix>/include/cppspec
 )
-target_link_libraries(c++spec INTERFACE
-  cxx-prettyprint
-  argparse
+target_link_libraries(c++spec
+  PUBLIC cxx-prettyprint
+  PRIVATE argparse
 )
+if(CPPSPEC_SEMIHOSTED)
+  target_compile_definitions(c++spec PUBLIC CPPSPEC_SEMIHOSTED)
+endif()
 
 if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-  target_compile_options(c++spec INTERFACE -Wno-missing-template-arg-list-after-template-kw -Wno-dollar-in-identifier-extension)
+  target_compile_options(c++spec PUBLIC -Wno-missing-template-arg-list-after-template-kw -Wno-dollar-in-identifier-extension)
 endif()
 
 FILE(GLOB_RECURSE c++spec_headers ${CMAKE_CURRENT_LIST_DIR}/include/*.hpp)
 
 option(CPPSPEC_PRECOMPILE_HEADERS "Precompile the C++Spec headers")
 if(CPPSPEC_PRECOMPILE_HEADERS)
+  # For the specs only: cppspec.hpp's DSL macros would rewrite the library's own sources.
   target_precompile_headers(c++spec INTERFACE
     ${c++spec_headers}
   )

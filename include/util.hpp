@@ -5,21 +5,17 @@
 #pragma once
 #include <algorithm>
 #include <concepts>
+#include <format>
 #include <functional>
+#include <initializer_list>
 #include <optional>
+#include <ostream>
 #include <ranges>
 #include <sstream>
 #include <string>
 #include <string_view>
 #include <type_traits>
 #include <utility>
-
-#ifdef __GNUG__
-#include <cxxabi.h>
-
-#include <memory>
-
-#endif
 
 namespace CppSpec::Util {
 
@@ -34,27 +30,7 @@ namespace CppSpec::Util {
  *
  * @return the name without the keywords
  */
-inline std::string strip_type_keywords(std::string_view name) {
-  static constexpr std::string_view keywords[] = {"enum ", "class ", "struct ", "union "};
-  const auto continues_identifier = [](char c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
-  };
-  std::string stripped;
-  stripped.reserve(name.size());
-  std::size_t i = 0;
-  while (i < name.size()) {
-    const bool at_word_start = i == 0 || !continues_identifier(name[i - 1]);
-    const auto* keyword = std::ranges::find_if(
-        keywords, [&](std::string_view word) { return at_word_start && name.substr(i).starts_with(word); });
-    if (keyword != std::ranges::end(keywords)) {
-      i += keyword->size();
-    } else {
-      stripped += name[i];
-      ++i;
-    }
-  }
-  return stripped;
-}
+std::string strip_type_keywords(std::string_view name);
 
 /**
  * Demangle a symbol into a human-readable string.
@@ -63,21 +39,61 @@ inline std::string strip_type_keywords(std::string_view name) {
  *
  * @return a human-readable translation of the given symbol
  */
-#ifdef __GNUG__
-inline std::string demangle(const char* mangled) {
-  int status;
-  std::unique_ptr<char[], void (*)(void*)> result{
-      abi::__cxa_demangle(mangled, nullptr, nullptr, &status),
-      std::free,
-  };
-  return (status == 0) ? result.get() : mangled;
+std::string demangle(const char* mangled);
+
+/**
+ * @brief The parts joined in order, built in the library so a header can word a message without std::format
+ *
+ * @param parts the pieces of text
+ * @return them joined
+ */
+[[nodiscard]] std::string concat(std::initializer_list<std::string_view> parts);
+
+/** @brief A bool as std::format("{}") prints it */
+[[nodiscard]] std::string format_bool(bool value);
+/** @brief A char as std::format("{}") prints it: the character */
+[[nodiscard]] std::string format_char(char value);
+/** @brief A signed integer as std::format("{}") prints it */
+[[nodiscard]] std::string format_signed(long long value);
+/** @brief An unsigned integer as std::format("{}") prints it */
+[[nodiscard]] std::string format_unsigned(unsigned long long value);
+/** @brief A float as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(float value);
+/** @brief A double as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(double value);
+/** @brief A long double as std::format("{}") prints it: its shortest round-trip form */
+[[nodiscard]] std::string format_floating(long double value);
+
+/**
+ * @brief A value as std::format("{}") prints it
+ *
+ * Booleans, char, the integers and the floating-point types are printed by functions compiled in the library, so a
+ * spec that prints them carries no formatting code of its own; a float stays a float, since widening it would change
+ * its shortest form. Text is copied as it is. Any other type, an integer wider than long long among them, is printed
+ * by std::format here.
+ *
+ * @param value the value
+ * @return its text
+ */
+template <typename T>
+[[nodiscard]] std::string format_value(const T& value) {
+  using V = std::remove_cv_t<T>;
+  if constexpr (std::is_same_v<V, bool>) {
+    return format_bool(value);
+  } else if constexpr (std::is_same_v<V, char>) {
+    return format_char(value);
+  } else if constexpr (std::is_integral_v<V> && std::is_signed_v<V> && sizeof(V) <= sizeof(long long)) {
+    return format_signed(value);
+  } else if constexpr (std::is_integral_v<V> && sizeof(V) <= sizeof(long long)) {
+    return format_unsigned(value);
+  } else if constexpr (std::is_floating_point_v<V>) {
+    return format_floating(value);
+  } else if constexpr (std::is_convertible_v<const T&, std::string_view>) {
+    return std::string(std::string_view(value));
+  } else {
+    return std::format("{}", value);
+  }
 }
-#else
-// MSVC's type_info::name() is already readable, but names every type with its keyword.
-inline std::string demangle(const char* name) {
-  return strip_type_keywords(name);
-}
-#endif
 
 /**
  * @brief Helper class for static assertions that has a built-in error string.
