@@ -11,5 +11,6 @@ var searchData=
   ['matcherbase_3c_20a_2c_20void_20_2a_20_3e_8',['MatcherBase&lt; A, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
   ['matcherbase_3c_20t_2c_20e_20_3e_9',['MatcherBase&lt; T, E &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
   ['matcherbase_3c_20t_2c_20void_20_2a_20_3e_10',['MatcherBase&lt; T, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matchpartial_11',['MatchPartial',['../classCppSpec_1_1Matchers_1_1MatchPartial.html',1,'CppSpec::Matchers']]]
+  ['matchercore_11',['MatcherCore',['../classCppSpec_1_1Matchers_1_1MatcherCore.html',1,'CppSpec::Matchers']]],
+  ['matchpartial_12',['MatchPartial',['../classCppSpec_1_1Matchers_1_1MatchPartial.html',1,'CppSpec::Matchers']]]
 ];

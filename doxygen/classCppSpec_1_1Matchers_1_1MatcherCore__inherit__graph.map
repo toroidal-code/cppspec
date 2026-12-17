@@ -1,0 +1,70 @@
+<map id="CppSpec::Matchers::MatcherCore" name="CppSpec::Matchers::MatcherCore">
+<area shape="rect" id="Node000001" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,880,159,925"/>
+<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="222,283,384,327"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,864,204,553,293,325,292,331,209,555,99,866"/>
+<area shape="rect" id="Node000012" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="224,566,382,628"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="94,865,137,772,168,718,205,669,227,646,255,626,252,630,231,650,209,672,173,721,142,774,99,867"/>
+<area shape="rect" id="Node000014" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="221,683,384,727"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="103,866,147,808,175,777,205,750,247,726,243,730,208,754,178,781,151,811,108,868"/>
+<area shape="rect" id="Node000017" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="207,764,399,809"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="124,869,163,843,205,819,235,807,231,811,208,823,166,847,128,872"/>
+<area shape="rect" id="Node000020" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="224,833,382,894"/>
+<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="172,884,225,876,221,879,175,888"/>
+<area shape="rect" id="Node000022" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="207,919,398,963"/>
+<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="173,916,209,923,204,926,175,921"/>
+<area shape="rect" id="Node000025" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="223,1045,383,1090"/>
+<area shape="poly" id="edge25_Node000001_Node000025" title=" " alt="" coords="126,932,274,1044,269,1046,125,937"/>
+<area shape="rect" id="Node000029" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="224,1145,382,1206"/>
+<area shape="poly" id="edge29_Node000001_Node000029" title=" " alt="" coords="101,936,147,1016,176,1060,209,1100,257,1144,252,1145,205,1104,172,1063,142,1019,101,941"/>
+<area shape="rect" id="Node000032" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="212,1231,394,1275"/>
+<area shape="poly" id="edge32_Node000001_Node000032" title=" " alt="" coords="88,938,102,1000,124,1074,158,1150,181,1185,208,1216,225,1230,220,1230,205,1220,177,1188,154,1153,119,1076,97,1001,88,943"/>
+<area shape="rect" id="Node000034" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title="the base class for all Matcher classes and objects" alt="" coords="220,1300,386,1361"/>
+<area shape="poly" id="edge34_Node000001_Node000034" title=" " alt="" coords="86,937,97,1011,117,1103,132,1152,152,1200,178,1245,209,1286,222,1299,217,1299,205,1289,173,1248,148,1202,127,1153,112,1104,92,1012,85,943"/>
+<area shape="rect" id="Node000003" href="$classCppSpec_1_1Matchers_1_1BeBetween.html" title="Matches a value between two bounds, inclusive or exclusive, compared by value when both sides are int..." alt="" coords="466,5,619,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,267,334,220,362,165,399,109,445,60,467,48,463,52,449,64,403,112,366,168,338,222,319,269"/>
+<area shape="rect" id="Node000004" href="$classCppSpec_1_1Matchers_1_1BeGreaterThan.html" title="Matches a value above the expected one: actual &gt; expected, compared by value when both are integers (..." alt="" coords="455,75,629,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="323,268,374,198,407,162,445,129,469,118,465,122,449,134,411,165,378,202,328,271"/>
+<area shape="rect" id="Node000005" href="$classCppSpec_1_1Matchers_1_1BeLessThan.html" title="Matches a value below the expected one: actual &lt; expected, compared by value when both are integers (..." alt="" coords="465,144,619,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="340,271,389,234,446,199,474,187,470,191,448,203,392,238,345,274"/>
+<area shape="rect" id="Node000006" href="$classCppSpec_1_1Matchers_1_1BeWithin.html" title=" " alt="" coords="466,213,619,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="395,276,467,256,463,260,399,280"/>
+<area shape="rect" id="Node000007" href="$classCppSpec_1_1Matchers_1_1ContainBase.html" title=" " alt="" coords="454,283,630,327"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="397,303,456,303,451,307,400,307"/>
+<area shape="rect" id="Node000009" href="$classCppSpec_1_1Matchers_1_1EndWith.html" title="The end with matcher." alt="" coords="466,352,619,397"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="396,330,468,351,463,353,398,335"/>
+<area shape="rect" id="Node000010" href="$classCppSpec_1_1Matchers_1_1Equal.html" title="The equal matcher." alt="" coords="466,421,619,466"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="342,335,392,372,448,407,475,420,470,422,446,411,389,376,343,340"/>
+<area shape="rect" id="Node000011" href="$classCppSpec_1_1Matchers_1_1StartWith.html" title="The start with matcher." alt="" coords="466,491,619,535"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="325,338,378,408,411,445,449,476,470,489,465,491,445,481,407,448,374,412,326,343"/>
+<area shape="rect" id="Node000008" href="$classCppSpec_1_1Matchers_1_1Contain.html" title=" " alt="" coords="706,283,860,327"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="645,303,708,304,703,306,647,307"/>
+<area shape="rect" id="Node000013" href="$classCppSpec_1_1Matchers_1_1BeNullptr.html" title=" " alt="" coords="466,560,619,605"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="396,589,467,585,463,589,399,594"/>
+<area shape="rect" id="Node000015" href="$classCppSpec_1_1Matchers_1_1ContainBase.html" title=" " alt="" coords="453,629,631,674"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="398,681,455,670,451,673,401,686"/>
+<area shape="rect" id="Node000016" href="$classCppSpec_1_1Matchers_1_1Contain_3_01A_00_01U_00_01U_01_4.html" title=" " alt="" coords="706,629,860,674"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="646,658,708,659,704,661,648,663"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="646,640,708,642,704,644,648,645"/>
+<area shape="rect" id="Node000018" href="$classCppSpec_1_1Matchers_1_1Fail.html" title=" " alt="" coords="466,699,619,743"/>
+<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="400,757,467,740,463,744,403,762"/>
+<area shape="rect" id="Node000019" href="$classCppSpec_1_1Matchers_1_1Throw.html" title=" " alt="" coords="466,768,619,813"/>
+<area shape="poly" id="edge19_Node000017_Node000019" title=" " alt="" coords="413,786,467,788,463,790,415,791"/>
+<area shape="rect" id="Node000021" href="$classCppSpec_1_1Matchers_1_1FailWith.html" title=" " alt="" coords="466,837,619,882"/>
+<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="397,860,468,860,463,862,399,865"/>
+<area shape="rect" id="Node000023" href="$classCppSpec_1_1Matchers_1_1HaveError.html" title=" " alt="" coords="466,907,619,951"/>
+<area shape="poly" id="edge23_Node000022_Node000023" title=" " alt="" coords="413,933,467,932,462,934,415,938"/>
+<area shape="rect" id="Node000024" href="$classCppSpec_1_1Matchers_1_1HaveValue.html" title=" " alt="" coords="466,976,619,1021"/>
+<area shape="poly" id="edge24_Node000022_Node000024" title=" " alt="" coords="413,965,467,979,462,981,414,970"/>
+<area shape="rect" id="Node000026" href="$classCppSpec_1_1Matchers_1_1Equal.html" title=" " alt="" coords="466,1045,619,1090"/>
+<area shape="poly" id="edge26_Node000025_Node000026" title=" " alt="" coords="398,1065,468,1067,463,1069,399,1070"/>
+<area shape="rect" id="Node000028" href="$classCppSpec_1_1Matchers_1_1HaveErrorEqualTo.html" title=" " alt="" coords="447,1115,637,1159"/>
+<area shape="poly" id="edge28_Node000025_Node000028" title=" " alt="" coords="397,1092,465,1113,460,1115,397,1098"/>
+<area shape="rect" id="Node000027" href="$classCppSpec_1_1Matchers_1_1HaveValueEqualTo.html" title=" " alt="" coords="685,1045,881,1090"/>
+<area shape="poly" id="edge27_Node000026_Node000027" title=" " alt="" coords="633,1065,688,1067,682,1068,634,1070"/>
+<area shape="rect" id="Node000030" href="$classCppSpec_1_1Matchers_1_1Match.html" title="The match matcher: the whole of the actual text matches a regular expression." alt="" coords="466,1184,619,1229"/>
+<area shape="poly" id="edge30_Node000029_Node000030" title=" " alt="" coords="397,1185,468,1196,463,1197,397,1190"/>
+<area shape="rect" id="Node000031" href="$classCppSpec_1_1Matchers_1_1MatchPartial.html" title="The partially match matcher: a regular expression matches somewhere in the actual text." alt="" coords="466,1253,619,1298"/>
+<area shape="poly" id="edge31_Node000029_Node000031" title=" " alt="" coords="388,1211,400,1216,448,1239,479,1253,474,1253,446,1243,398,1221,388,1216"/>
+<area shape="rect" id="Node000033" href="$classCppSpec_1_1Matchers_1_1Satisfy.html" title=" " alt="" coords="466,1323,619,1367"/>
+<area shape="poly" id="edge33_Node000032_Node000033" title=" " alt="" coords="384,1279,400,1285,448,1308,479,1322,474,1322,446,1313,398,1290,383,1284"/>
+</map>

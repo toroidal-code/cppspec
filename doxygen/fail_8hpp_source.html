@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -95,43 +95,53 @@ $(function(){initNavTree('fail_8hpp_source.html','',''); });
 <div class="contents">
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="matcher__base_8hpp.html">matchers/matcher_base.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span>CppSpec::Matchers {</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="matcher__base_8hpp.html">matchers/matcher_base.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="util_8hpp.html">util.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A&gt;</div>
-<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1Fail.html">    8</a></span><span class="keyword">class </span>Fail : <span class="keyword">public</span> MatcherBase&lt;A, void*&gt; {</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>  <span class="keyword">static_assert</span>(is_result_v&lt;A&gt;, <span class="stringliteral">&quot;.fail must() be matched against a Matcher.&quot;</span>);</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>  <span class="keyword">explicit</span> Fail(<a class="code hl_class" href="classCppSpec_1_1Expectation.html">Expectation&lt;A&gt;</a>&amp; expectation) : MatcherBase&lt;A, void*&gt;(expectation, <span class="keyword">nullptr</span>) {}</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  std::string verb()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;fail&quot;</span>; }</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <span class="keywordtype">bool</span> match()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> this-&gt;actual().is_failure(); }</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>};</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span>CppSpec::Matchers {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A&gt;</div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="};">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1Fail.html">   10</a></span><span class="keyword">class </span>Fail : <span class="keyword">public</span> MatcherBase&lt;A, void*&gt; {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  <span class="keyword">static_assert</span>(is_result_v&lt;A&gt;, <span class="stringliteral">&quot;.fail must() be matched against a Matcher.&quot;</span>);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <span class="keyword">explicit</span> Fail(<a class="code hl_class" href="classCppSpec_1_1Expectation.html">Expectation&lt;A&gt;</a>&amp; expectation) : MatcherBase&lt;A, void*&gt;(expectation, <span class="keyword">nullptr</span>) {}</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1Fail.html#a286aeb900bf27b4b62162580cc573099">   14</a></span>  std::string <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1Fail.html#a286aeb900bf27b4b62162580cc573099">verb</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;fail&quot;</span>; }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1Fail.html#ae48d8bebe452bd59f8168e29782d0ecd">   15</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1Fail.html#ae48d8bebe452bd59f8168e29782d0ecd">match</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> this-&gt;actual().is_failure(); }</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>};</div>
 </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A&gt;</div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html">   17</a></span><span class="keyword">class </span>FailWith : <span class="keyword">public</span> MatcherBase&lt;A, std::string&gt; {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keyword">static_assert</span>(is_result_v&lt;A&gt;, <span class="stringliteral">&quot;.fail_with() must be matched against a Result.&quot;</span>);</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  FailWith(<a class="code hl_class" href="classCppSpec_1_1Expectation.html">Expectation&lt;A&gt;</a>&amp; expectation, std::string <a class="code hl_concept" href="conceptCppSpec_1_1Matchers_1_1expected.html">expected</a>) : MatcherBase&lt;A, std::string&gt;(expectation, <a class="code hl_concept" href="conceptCppSpec_1_1Matchers_1_1expected.html">expected</a>) {}</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  std::string verb()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;fail with&quot;</span>; }</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">   23</a></span>  std::string <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">description</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> std::format(R<span class="stringliteral">&quot;(fail with &quot;{}&quot;)&quot;, this-&gt;expected()); }</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="stringliteral"></span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="stringliteral">  </span><span class="keywordtype">bool</span> match()<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">auto</span> message = this-&gt;actual().get_message();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">return</span> this-&gt;actual().is_failure() &amp;&amp; message == this-&gt;expected();</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  }</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>};</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A&gt;</div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html">   19</a></span><span class="keyword">class </span>FailWith : <span class="keyword">public</span> MatcherBase&lt;A, std::string&gt; {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="keyword">static_assert</span>(is_result_v&lt;A&gt;, <span class="stringliteral">&quot;.fail_with() must be matched against a Result.&quot;</span>);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  FailWith(<a class="code hl_class" href="classCppSpec_1_1Expectation.html">Expectation&lt;A&gt;</a>&amp; expectation, std::string <a class="code hl_concept" href="conceptCppSpec_1_1Matchers_1_1expected.html">expected</a>) : MatcherBase&lt;A, std::string&gt;(expectation, <a class="code hl_concept" href="conceptCppSpec_1_1Matchers_1_1expected.html">expected</a>) {}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html#a08baa0311d11850c4e3634fbaad329cf">   24</a></span>  std::string <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1FailWith.html#a08baa0311d11850c4e3634fbaad329cf">verb</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;fail with&quot;</span>; }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">   25</a></span>  std::string <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">description</a>()<span class="keyword"> override </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="util_8hpp.html#a9f0dcae388048532cf45d7f42d09a49a">Util::concat</a>({<span class="stringliteral">&quot;fail with \&quot;&quot;</span>, this-&gt;expected(), <span class="stringliteral">&quot;\&quot;&quot;</span>}); }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classCppSpec_1_1Matchers_1_1FailWith.html#a29da0a9c650c7623964186717943640c">   27</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classCppSpec_1_1Matchers_1_1FailWith.html#a29da0a9c650c7623964186717943640c">match</a>()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">auto</span> message = this-&gt;actual().get_message();</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> this-&gt;actual().is_failure() &amp;&amp; message == this-&gt;expected();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  }</div>
 </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}  <span class="comment">// namespace CppSpec::Matchers</span></div>
-<div class="ttc" id="aclassCppSpec_1_1Expectation_html"><div class="ttname"><a href="classCppSpec_1_1Expectation.html">CppSpec::Expectation</a></div><div class="ttdoc">Wraps the target of an expectation.</div><div class="ttdef"><b>Definition</b> expectation.hpp:48</div></div>
-<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1FailWith_html_a5e51dca4f13b364b6bf934bc08582973"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">CppSpec::Matchers::FailWith::description</a></div><div class="ttdeci">std::string description() override</div><div class="ttdoc">Get the description of the Matcher.</div><div class="ttdef"><b>Definition</b> fail.hpp:23</div></div>
-<div class="ttc" id="aconceptCppSpec_1_1Matchers_1_1expected_html"><div class="ttname"><a href="conceptCppSpec_1_1Matchers_1_1expected.html">CppSpec::Matchers::expected</a></div><div class="ttdef"><b>Definition</b> have_error.hpp:9</div></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>}  <span class="comment">// namespace CppSpec::Matchers</span></div>
+<div class="ttc" id="aclassCppSpec_1_1Expectation_html"><div class="ttname"><a href="classCppSpec_1_1Expectation.html">CppSpec::Expectation</a></div><div class="ttdoc">Wraps the target of an expectation.</div><div class="ttdef"><b>Definition</b> expectation.hpp:57</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1FailWith_html_a08baa0311d11850c4e3634fbaad329cf"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1FailWith.html#a08baa0311d11850c4e3634fbaad329cf">CppSpec::Matchers::FailWith::verb</a></div><div class="ttdeci">std::string verb() override</div><div class="ttdoc">The verb that leads the description.</div><div class="ttdef"><b>Definition</b> fail.hpp:24</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1FailWith_html_a29da0a9c650c7623964186717943640c"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1FailWith.html#a29da0a9c650c7623964186717943640c">CppSpec::Matchers::FailWith::match</a></div><div class="ttdeci">bool match() override</div><div class="ttdoc">Whether the actual value matches.</div><div class="ttdef"><b>Definition</b> fail.hpp:27</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1FailWith_html_a5e51dca4f13b364b6bf934bc08582973"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">CppSpec::Matchers::FailWith::description</a></div><div class="ttdeci">std::string description() override</div><div class="ttdoc">What the matcher checks, as the words after &quot;should&quot;.</div><div class="ttdef"><b>Definition</b> fail.hpp:25</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1Fail_html_a286aeb900bf27b4b62162580cc573099"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1Fail.html#a286aeb900bf27b4b62162580cc573099">CppSpec::Matchers::Fail::verb</a></div><div class="ttdeci">std::string verb() override</div><div class="ttdoc">The verb that leads the description.</div><div class="ttdef"><b>Definition</b> fail.hpp:14</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1Fail_html_ae48d8bebe452bd59f8168e29782d0ecd"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1Fail.html#ae48d8bebe452bd59f8168e29782d0ecd">CppSpec::Matchers::Fail::match</a></div><div class="ttdeci">bool match() override</div><div class="ttdoc">Whether the actual value matches.</div><div class="ttdef"><b>Definition</b> fail.hpp:15</div></div>
+<div class="ttc" id="aconceptCppSpec_1_1Matchers_1_1expected_html"><div class="ttname"><a href="conceptCppSpec_1_1Matchers_1_1expected.html">CppSpec::Matchers::expected</a></div><div class="ttdef"><b>Definition</b> have_error.hpp:11</div></div>
 <div class="ttc" id="amatcher__base_8hpp_html"><div class="ttname"><a href="matcher__base_8hpp.html">matcher_base.hpp</a></div><div class="ttdoc">Contains the base class for all Matchers.</div></div>
+<div class="ttc" id="autil_8hpp_html"><div class="ttname"><a href="util_8hpp.html">util.hpp</a></div><div class="ttdoc">Utility functions and classes.</div></div>
+<div class="ttc" id="autil_8hpp_html_a9f0dcae388048532cf45d7f42d09a49a"><div class="ttname"><a href="util_8hpp.html#a9f0dcae388048532cf45d7f42d09a49a">CppSpec::Util::concat</a></div><div class="ttdeci">std::string concat(std::initializer_list&lt; std::string_view &gt; parts)</div><div class="ttdoc">The parts joined in order, built in the library so a header can word a message without std::format.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

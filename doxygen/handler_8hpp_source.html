@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -97,69 +97,57 @@ $(function(){initNavTree('handler_8hpp_source.html','',''); });
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;exception&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;concepts&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="result_8hpp.html">result.hpp</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span>CppSpec {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
-<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structCppSpec_1_1PositiveExpectationHandler.html">   20</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCppSpec_1_1PositiveExpectationHandler.html">PositiveExpectationHandler</a> {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">static</span> <a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">handle_matcher</a>(Matcher&amp; matcher);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keyword">static</span> std::string verb() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;should&quot;</span>; }</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="matcher__core_8hpp.html">matchers/matcher_core.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="result_8hpp.html">result.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span>CppSpec {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structCppSpec_1_1PositiveExpectationHandler.html">   21</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCppSpec_1_1PositiveExpectationHandler.html">PositiveExpectationHandler</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">requires</span> std::derived_from&lt;Matcher, Matchers::MatcherCore&gt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keyword">static</span> <a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">handle_matcher</a>(Matcher&amp; matcher);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keyword">static</span> std::string verb() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;should&quot;</span>; }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>};</div>
 </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structCppSpec_1_1NegativeExpectationHandler.html">   27</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCppSpec_1_1NegativeExpectationHandler.html">NegativeExpectationHandler</a> {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="keyword">static</span> <a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">handle_matcher</a>(Matcher&amp; matcher);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">static</span> std::string verb() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;should not&quot;</span>; }</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structCppSpec_1_1NegativeExpectationHandler.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structCppSpec_1_1NegativeExpectationHandler.html">NegativeExpectationHandler</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">requires</span> std::derived_from&lt;Matcher, Matchers::MatcherCore&gt;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keyword">static</span> <a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">handle_matcher</a>(Matcher&amp; matcher);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keyword">static</span> std::string verb() { <span class="keywordflow">return</span> <span class="stringliteral">&quot;should not&quot;</span>; }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
 </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
-<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">   42</a></span><a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">PositiveExpectationHandler::handle_matcher</a>(Matcher&amp; matcher) {</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keywordtype">bool</span> matched = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    matched = matcher.match();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  } <span class="keywordflow">catch</span> (std::exception&amp; e) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> Result::error_with(matcher.get_location(), e.what());</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">return</span> Result::error_with(matcher.get_location(), <span class="stringliteral">&quot;Unknown exception thrown during matcher execution.&quot;</span>);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  }</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="keywordflow">return</span> !matched ? Result::failure_with(matcher.get_location(), matcher.full_failure_message())</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                  : Result::success(matcher.get_location());</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keyword">requires</span> std::derived_from&lt;Matcher, Matchers::MatcherCore&gt;</div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">   46</a></span><a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">PositiveExpectationHandler::handle_matcher</a>(Matcher&amp; matcher) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="classCppSpec_1_1Matchers_1_1MatcherCore.html">Matchers::MatcherCore</a>&amp;<span class="keyword">&gt;</span>(matcher).run_positive();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
 </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
-<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">   65</a></span><a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">NegativeExpectationHandler::handle_matcher</a>(Matcher&amp; matcher) {</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keywordtype">bool</span> matched = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    matched = matcher.negated_match();</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  } <span class="keywordflow">catch</span> (std::exception&amp; e) {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">return</span> Result::error_with(matcher.get_location(), e.what());</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  } <span class="keywordflow">catch</span> (...) {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">return</span> Result::error_with(matcher.get_location(), <span class="stringliteral">&quot;Unhandled exception thrown during matcher execution.&quot;</span>);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keywordflow">return</span> !matched ? Result::failure_with(matcher.get_location(), matcher.full_failure_message_when_negated())</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                  : Result::success(matcher.get_location());</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Matcher&gt;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keyword">requires</span> std::derived_from&lt;Matcher, Matchers::MatcherCore&gt;</div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">   60</a></span><a class="code hl_class" href="classCppSpec_1_1Result.html">Result</a> <a class="code hl_function" href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">NegativeExpectationHandler::handle_matcher</a>(Matcher&amp; matcher) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="classCppSpec_1_1Matchers_1_1MatcherCore.html">Matchers::MatcherCore</a>&amp;<span class="keyword">&gt;</span>(matcher).run_negative();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
 </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}  <span class="comment">// namespace CppSpec</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}  <span class="comment">// namespace CppSpec</span></div>
+<div class="ttc" id="aclassCppSpec_1_1Matchers_1_1MatcherCore_html"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1MatcherCore.html">CppSpec::Matchers::MatcherCore</a></div><div class="ttdoc">The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library.</div><div class="ttdef"><b>Definition</b> matcher_core.hpp:26</div></div>
 <div class="ttc" id="aclassCppSpec_1_1Result_html"><div class="ttname"><a href="classCppSpec_1_1Result.html">CppSpec::Result</a></div><div class="ttdef"><b>Definition</b> result.hpp:13</div></div>
+<div class="ttc" id="amatcher__core_8hpp_html"><div class="ttname"><a href="matcher__core_8hpp.html">matcher_core.hpp</a></div><div class="ttdoc">The part of every matcher that does not depend on what it matches: running it, wording its failure,...</div></div>
 <div class="ttc" id="aresult_8hpp_html"><div class="ttname"><a href="result_8hpp.html">result.hpp</a></div></div>
-<div class="ttc" id="astructCppSpec_1_1NegativeExpectationHandler_html"><div class="ttname"><a href="structCppSpec_1_1NegativeExpectationHandler.html">CppSpec::NegativeExpectationHandler</a></div><div class="ttdoc">Handles &quot;negative&quot; expectations (i.e. negated with &#39;.not_().</div><div class="ttdef"><b>Definition</b> handler.hpp:27</div></div>
-<div class="ttc" id="astructCppSpec_1_1NegativeExpectationHandler_html_a035c17193bf2c9c47e0873f860325866"><div class="ttname"><a href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">CppSpec::NegativeExpectationHandler::handle_matcher</a></div><div class="ttdeci">static Result handle_matcher(Matcher &amp;matcher)</div><div class="ttdoc">runs a negative expectation</div><div class="ttdef"><b>Definition</b> handler.hpp:65</div></div>
-<div class="ttc" id="astructCppSpec_1_1PositiveExpectationHandler_html"><div class="ttname"><a href="structCppSpec_1_1PositiveExpectationHandler.html">CppSpec::PositiveExpectationHandler</a></div><div class="ttdoc">Handles &quot;positive&quot; expectations (i.e. non-negated).</div><div class="ttdef"><b>Definition</b> handler.hpp:20</div></div>
-<div class="ttc" id="astructCppSpec_1_1PositiveExpectationHandler_html_a566443a6e4dd649addeff5ca901c67f2"><div class="ttname"><a href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">CppSpec::PositiveExpectationHandler::handle_matcher</a></div><div class="ttdeci">static Result handle_matcher(Matcher &amp;matcher)</div><div class="ttdoc">runs a positive expectation</div><div class="ttdef"><b>Definition</b> handler.hpp:42</div></div>
+<div class="ttc" id="astructCppSpec_1_1NegativeExpectationHandler_html"><div class="ttname"><a href="structCppSpec_1_1NegativeExpectationHandler.html">CppSpec::NegativeExpectationHandler</a></div><div class="ttdoc">Handles &quot;negative&quot; expectations (i.e. negated with &#39;.not_().</div><div class="ttdef"><b>Definition</b> handler.hpp:29</div></div>
+<div class="ttc" id="astructCppSpec_1_1NegativeExpectationHandler_html_a035c17193bf2c9c47e0873f860325866"><div class="ttname"><a href="structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866">CppSpec::NegativeExpectationHandler::handle_matcher</a></div><div class="ttdeci">static Result handle_matcher(Matcher &amp;matcher)</div><div class="ttdoc">runs a negative expectation</div><div class="ttdef"><b>Definition</b> handler.hpp:60</div></div>
+<div class="ttc" id="astructCppSpec_1_1PositiveExpectationHandler_html"><div class="ttname"><a href="structCppSpec_1_1PositiveExpectationHandler.html">CppSpec::PositiveExpectationHandler</a></div><div class="ttdoc">Handles &quot;positive&quot; expectations (i.e. non-negated).</div><div class="ttdef"><b>Definition</b> handler.hpp:21</div></div>
+<div class="ttc" id="astructCppSpec_1_1PositiveExpectationHandler_html_a566443a6e4dd649addeff5ca901c67f2"><div class="ttname"><a href="structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2">CppSpec::PositiveExpectationHandler::handle_matcher</a></div><div class="ttdeci">static Result handle_matcher(Matcher &amp;matcher)</div><div class="ttdoc">runs a positive expectation</div><div class="ttdef"><b>Definition</b> handler.hpp:46</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

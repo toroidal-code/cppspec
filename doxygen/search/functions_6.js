@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['inspect_5fobject_0',['inspect_object',['../structCppSpec_1_1Pretty.html#a7912661907dcfae358d88caf85cf5879',1,'CppSpec::Pretty']]],
-  ['it_1',['it',['../classCppSpec_1_1ClassDescription.html#a587616a01b3aa92d74b84876e926350a',1,'CppSpec::ClassDescription::it(const char *name, std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())'],['../classCppSpec_1_1ClassDescription.html#a93eec01059c49f37b2bfe6efc196367c',1,'CppSpec::ClassDescription::it(std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())']]],
-  ['itbase_2',['ItBase',['../classCppSpec_1_1ItBase.html#af40fba1cf1d43835ae0268b169f244d8',1,'CppSpec::ItBase::ItBase(std::source_location location) noexcept'],['../classCppSpec_1_1ItBase.html#ae13ea9650188ce79ab957594c1c3794b',1,'CppSpec::ItBase::ItBase(std::source_location location, const char *description) noexcept']]],
-  ['itd_3',['ItD',['../classCppSpec_1_1ItD.html#a2c174f0712d4a7d30401bb93ca135f0c',1,'CppSpec::ItD::ItD(std::source_location location, const char *description, Block block)'],['../classCppSpec_1_1ItD.html#acd734f6e8696ff22fdf8cfd2b51425a8',1,'CppSpec::ItD::ItD(std::source_location location, Block block)']]]
+  ['handle_5fmatcher_0',['handle_matcher',['../structCppSpec_1_1PositiveExpectationHandler.html#a566443a6e4dd649addeff5ca901c67f2',1,'CppSpec::PositiveExpectationHandler::handle_matcher()'],['../structCppSpec_1_1NegativeExpectationHandler.html#a035c17193bf2c9c47e0873f860325866',1,'CppSpec::NegativeExpectationHandler::handle_matcher()']]],
+  ['has_5fparent_1',['has_parent',['../classCppSpec_1_1Runnable.html#a577ef926f752c8f41a60f48e0cea88b4',1,'CppSpec::Runnable']]]
 ];

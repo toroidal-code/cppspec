@@ -1,7 +1,9 @@
 <map id="CppSpec::Matchers::MatchPartial&lt; A &gt;" name="CppSpec::Matchers::MatchPartial&lt; A &gt;">
-<area shape="rect" id="Node000001" title="The partially match matcher: a regular expression matches somewhere in the actual text." alt="" coords="7,181,162,221"/>
-<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="5,79,164,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,147,87,181,82,181,82,147"/>
-<area shape="rect" id="Node000003" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="22,5,147,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,44,87,79,82,79,82,44"/>
+<area shape="rect" id="Node000001" title="The partially match matcher: a regular expression matches somewhere in the actual text." alt="" coords="87,208,240,252"/>
+<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="84,98,242,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,174,166,208,161,206,162,177"/>
+<area shape="rect" id="Node000003" href="$classCppSpec_1_1Matchers_1_1MatcherCore.html" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,5,159,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="110,60,141,97,136,98,109,65"/>
+<area shape="rect" id="Node000004" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="182,14,307,42"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="226,52,190,99,186,96,223,55"/>
 </map>

@@ -1,20 +1,27 @@
 <map id="include/expectations/handler.hpp" name="include/expectations/handler.hpp">
-<area shape="rect" id="Node000001" title="Contains the primary handlers for running Matchers." alt="" coords="51,5,209,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,92,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,47,73,85,69,82,108,44"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="50,167,109,192"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,46,106,120,92,155,87,153,101,118,123,45"/>
-<area shape="rect" id="Node000004" href="$result_8hpp.html" title=" " alt="" coords="219,93,305,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="163,43,232,84,229,88,160,48"/>
-<area shape="poly" id="edge8_Node000004_Node000003" title=" " alt="" coords="234,121,123,164,121,159,232,116"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="133,167,204,192"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="249,121,196,160,193,156,245,117"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="229,167,295,192"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="265,119,265,153,259,153,259,119"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="320,167,444,192"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="283,116,352,157,349,162,280,121"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="469,167,543,192"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="302,116,456,161,455,166,300,121"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="568,167,628,192"/>
-<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="306,113,555,164,554,169,305,118"/>
+<area shape="rect" id="Node000001" title="Contains the primary handlers for running Matchers." alt="" coords="114,5,270,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,85,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,53,83,92,80,88,154,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="144,249,202,277"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,48,161,74,150,99,145,135,148,171,164,235,159,234,142,172,140,134,145,97,156,71,172,53"/>
+<area shape="rect" id="Node000004" href="$matcher__core_8hpp.html" title="The part of every matcher that does not depend on what it matches: running it, wording its failure,..." alt="" coords="159,98,363,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,48,243,86,237,86,209,53"/>
+<area shape="rect" id="Node000007" href="$result_8hpp.html" title=" " alt="" coords="380,174,467,201"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="270,43,326,64,352,78,376,96,401,126,417,160,412,159,396,129,372,100,349,83,323,69,271,48"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="245,125,222,149,201,175,187,205,179,236,175,233,182,203,196,172,218,145,241,128"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="235,249,359,277"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="280,124,303,145,321,173,324,189,324,206,314,237,310,234,318,205,319,190,316,175,299,148,279,129"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="210,174,306,201"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="262,124,262,159,257,157,259,128"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="290,124,384,167,379,168,290,129"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="383,202,218,252,217,246,377,201"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="404,201,333,244,331,239,398,203"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="559,249,635,277"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="455,199,555,243,550,243,454,204"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="658,249,733,277"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="468,198,647,248,641,248,467,203"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="383,249,443,277"/>
+<area shape="poly" id="edge12_Node000007_Node000010" title=" " alt="" coords="424,200,419,236,415,232,420,204"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="466,249,536,277"/>
+<area shape="poly" id="edge13_Node000007_Node000011" title=" " alt="" coords="438,199,479,239,474,238,437,204"/>
 </map>

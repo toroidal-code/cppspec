@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -111,10 +111,11 @@ template&lt;typename... Formatters&gt; </td></tr>
 <tr class="memitem:a942e111ce84be3f7e60c16c3624c2c4b" id="r_a942e111ce84be3f7e60c16c3624c2c4b"><td class="memTemplParams" colspan="2"><a id="a942e111ce84be3f7e60c16c3624c2c4b" name="a942e111ce84be3f7e60c16c3624c2c4b"></a>
 template&lt;typename... Specs&gt; </td></tr>
 <tr class="memitem:a942e111ce84be3f7e60c16c3624c2c4b template"><td class="memItemLeft">Runner &amp;&#160;</td><td class="memItemRight"><b>add_specs</b> (Specs &amp;... specs)</td></tr>
-<tr class="memitem:aba12b6218060b6612f583b8e4aa3af58" id="r_aba12b6218060b6612f583b8e4aa3af58"><td class="memItemLeft"><a id="aba12b6218060b6612f583b8e4aa3af58" name="aba12b6218060b6612f583b8e4aa3af58"></a>
-<a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><b>run</b> (std::source_location location=std::source_location::current())</td></tr>
+<tr class="memitem:aba12b6218060b6612f583b8e4aa3af58" id="r_aba12b6218060b6612f583b8e4aa3af58"><td class="memItemLeft"><a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><a class="el" href="#aba12b6218060b6612f583b8e4aa3af58">run</a> (std::source_location location=std::source_location::current())</td></tr>
+<tr class="memdesc:aba12b6218060b6612f583b8e4aa3af58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run every spec, then report them all through every formatter.  <br /></td></tr>
 <tr class="memitem:a88ba285ad928b549ee7cdd3b928b04ec" id="r_a88ba285ad928b549ee7cdd3b928b04ec"><td class="memItemLeft"><a id="a88ba285ad928b549ee7cdd3b928b04ec" name="a88ba285ad928b549ee7cdd3b928b04ec"></a>
 <a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><b>exec</b> ()</td></tr>
+<tr class="memdesc:a88ba285ad928b549ee7cdd3b928b04ec"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#aba12b6218060b6612f583b8e4aa3af58" title="Run every spec, then report them all through every formatter.">run()</a> from here <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A collection of Descriptions that are run in sequence. </p>
@@ -150,6 +151,32 @@ template&lt;typename... Specs&gt; </td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a reference to the modified <a class="el" href="classCppSpec_1_1Runner.html" title="A collection of Descriptions that are run in sequence.">Runner</a> </dd></dl>
+
+</div>
+</div>
+<a id="aba12b6218060b6612f583b8e4aa3af58" name="aba12b6218060b6612f583b8e4aa3af58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba12b6218060b6612f583b8e4aa3af58">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classCppSpec_1_1Result.html">Result</a> CppSpec::Runner::run </td>
+          <td>(</td>
+          <td class="paramtype">std::source_location</td>          <td class="paramname"><span class="paramname"><em>location</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::source_location::current()</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run every spec, then report them all through every formatter. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">location</td><td>where the run was started, for the <a class="el" href="classCppSpec_1_1Result.html">Result</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>a success when no spec failed, else a failure </dd></dl>
 
 </div>
 </div>

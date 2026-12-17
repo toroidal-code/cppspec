@@ -1,17 +1,20 @@
 var searchData=
 [
   ['match_0',['Match',['../classCppSpec_1_1Matchers_1_1Match.html',1,'CppSpec::Matchers']]],
-  ['match_2ehpp_1',['match.hpp',['../match_8hpp.html',1,'']]],
-  ['matcher_5fbase_2ehpp_2',['matcher_base.hpp',['../matcher__base_8hpp.html',1,'']]],
-  ['matcherbase_3',['MatcherBase',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20bool_20_3e_4',['MatcherBase&lt; A, bool &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20e_20_3e_5',['MatcherBase&lt; A, E &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20std_3a_3anullptr_5ft_20_3e_6',['MatcherBase&lt; A, std::nullptr_t &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20std_3a_3aregex_20_3e_7',['MatcherBase&lt; A, std::regex &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20std_3a_3astring_20_3e_8',['MatcherBase&lt; A, std::string &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20u_20_3e_9',['MatcherBase&lt; A, U &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20a_2c_20void_20_2a_20_3e_10',['MatcherBase&lt; A, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20t_2c_20e_20_3e_11',['MatcherBase&lt; T, E &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matcherbase_3c_20t_2c_20void_20_2a_20_3e_12',['MatcherBase&lt; T, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
-  ['matchpartial_13',['MatchPartial',['../classCppSpec_1_1Matchers_1_1MatchPartial.html',1,'CppSpec::Matchers']]]
+  ['match_1',['match',['../classCppSpec_1_1Matchers_1_1BeNullptr.html#a910c153f71cf90ed2d387a8b5e972eed',1,'CppSpec::Matchers::BeNullptr::match()'],['../classCppSpec_1_1Matchers_1_1Contain.html#a52b4272f6e906e012069179dcac84b92',1,'CppSpec::Matchers::Contain::match()'],['../classCppSpec_1_1Matchers_1_1Contain_3_01A_00_01U_00_01U_01_4.html#ac98ff8b6e20c72b15a3b8734ab01a8db',1,'CppSpec::Matchers::Contain&lt; A, U, U &gt;::match()'],['../classCppSpec_1_1Matchers_1_1Equal.html#ad180849984fa3c60372701422d2517ae',1,'CppSpec::Matchers::Equal::match()'],['../classCppSpec_1_1Matchers_1_1Fail.html#ae48d8bebe452bd59f8168e29782d0ecd',1,'CppSpec::Matchers::Fail::match()'],['../classCppSpec_1_1Matchers_1_1FailWith.html#a29da0a9c650c7623964186717943640c',1,'CppSpec::Matchers::FailWith::match()'],['../classCppSpec_1_1Matchers_1_1HaveError.html#adc2360cfb5f7ffd016333927f61c5459',1,'CppSpec::Matchers::HaveError::match()'],['../classCppSpec_1_1Matchers_1_1HaveErrorEqualTo.html#ab888bffeb637e167d078c9dd3b1e28f6',1,'CppSpec::Matchers::HaveErrorEqualTo::match()'],['../classCppSpec_1_1Matchers_1_1HaveValue.html#a2b10bbcc1582963c0f1d31a4e0c43c7c',1,'CppSpec::Matchers::HaveValue::match()'],['../classCppSpec_1_1Matchers_1_1HaveValueEqualTo.html#a12f6db30e7f20a41b7da82b10db3b5f2',1,'CppSpec::Matchers::HaveValueEqualTo::match()'],['../classCppSpec_1_1Matchers_1_1Throw.html#ab126a8b94e9bd070c2d1135cd266ec00',1,'CppSpec::Matchers::Throw::match()'],['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a01ce3ed5346ab95c7df667f627a917f9',1,'CppSpec::Matchers::MatcherCore::match()'],['../classCppSpec_1_1Matchers_1_1BeBetween.html#aaa92275ce3565730bc1ddfe3b6fe38e5',1,'CppSpec::Matchers::BeBetween::match()'],['../classCppSpec_1_1Matchers_1_1BeGreaterThan.html#addceb4d39d451b464ef1c5403dd5e2f4',1,'CppSpec::Matchers::BeGreaterThan::match()'],['../classCppSpec_1_1Matchers_1_1BeLessThan.html#a957ad16d5da93bba18844247c96ace53',1,'CppSpec::Matchers::BeLessThan::match()'],['../classCppSpec_1_1Matchers_1_1BeWithin.html#a8739490f7789cc920a1c1a4588709618',1,'CppSpec::Matchers::BeWithin::match()'],['../classCppSpec_1_1Matchers_1_1Satisfy.html#ab7fb6018ab4bff8b646dc173e939306f',1,'CppSpec::Matchers::Satisfy::match()'],['../classCppSpec_1_1Matchers_1_1EndWith.html#a92ddf9a231c2f35fdca1150df333b5a0',1,'CppSpec::Matchers::EndWith::match()'],['../classCppSpec_1_1Matchers_1_1Match.html#ad55de34ef8aed6e62fd27c18e783ac5b',1,'CppSpec::Matchers::Match::match()'],['../classCppSpec_1_1Matchers_1_1MatchPartial.html#a37f2e0147fe0a208a8c6c198f00125cc',1,'CppSpec::Matchers::MatchPartial::match()'],['../classCppSpec_1_1Matchers_1_1StartWith.html#a4568f313b517c0d0241ca38cfc8323e5',1,'CppSpec::Matchers::StartWith::match()']]],
+  ['match_2ehpp_2',['match.hpp',['../match_8hpp.html',1,'']]],
+  ['matcher_5fbase_2ehpp_3',['matcher_base.hpp',['../matcher__base_8hpp.html',1,'']]],
+  ['matcher_5fcore_2ehpp_4',['matcher_core.hpp',['../matcher__core_8hpp.html',1,'']]],
+  ['matcherbase_5',['MatcherBase',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20bool_20_3e_6',['MatcherBase&lt; A, bool &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20e_20_3e_7',['MatcherBase&lt; A, E &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20std_3a_3anullptr_5ft_20_3e_8',['MatcherBase&lt; A, std::nullptr_t &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20std_3a_3aregex_20_3e_9',['MatcherBase&lt; A, std::regex &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20std_3a_3astring_20_3e_10',['MatcherBase&lt; A, std::string &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20u_20_3e_11',['MatcherBase&lt; A, U &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20a_2c_20void_20_2a_20_3e_12',['MatcherBase&lt; A, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20t_2c_20e_20_3e_13',['MatcherBase&lt; T, E &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matcherbase_3c_20t_2c_20void_20_2a_20_3e_14',['MatcherBase&lt; T, void * &gt;',['../classCppSpec_1_1Matchers_1_1MatcherBase.html',1,'CppSpec::Matchers']]],
+  ['matchercore_15',['MatcherCore',['../classCppSpec_1_1Matchers_1_1MatcherCore.html',1,'CppSpec::Matchers']]],
+  ['matchpartial_16',['MatchPartial',['../classCppSpec_1_1Matchers_1_1MatchPartial.html',1,'CppSpec::Matchers']]]
 ];

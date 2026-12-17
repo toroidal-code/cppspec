@@ -34,6 +34,7 @@ var NAVTREE =
     [ "Authors", "index.html#autotoc_md7", null ],
     [ "License", "index.html#autotoc_md8", null ],
     [ "LICENSE", "md_LICENSE.html", null ],
+    [ "TODO", "md_TODO.html", null ],
     [ "Concepts", "concepts.html", "concepts" ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -53,7 +54,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"index.html#autotoc_md4"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

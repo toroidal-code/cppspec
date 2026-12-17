@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -102,7 +102,7 @@ $(function(){initNavTree('conceptCppSpec_1_1Util_1_1is__c__string.html','',''); 
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptCppSpec_1_1Util_1_1is__c__string.html">is_c_string</a> = std::is_pointer_v&lt;std::decay_t&lt;T&gt;&gt; &amp;&amp;</div>
 <div class="line">                      std::same_as&lt;std::remove_const_t&lt;std::remove_pointer_t&lt;std::decay_t&lt;T&gt;&gt;&gt;, <span class="keywordtype">char</span>&gt;</div>
-<div class="ttc" id="aconceptCppSpec_1_1Util_1_1is__c__string_html"><div class="ttname"><a href="conceptCppSpec_1_1Util_1_1is__c__string.html">CppSpec::Util::is_c_string</a></div><div class="ttdoc">Checks whether T is a C string: a pointer to char, const or not, or a char array, which decays to one...</div><div class="ttdef"><b>Definition</b> util.hpp:152</div></div>
+<div class="ttc" id="aconceptCppSpec_1_1Util_1_1is__c__string_html"><div class="ttname"><a href="conceptCppSpec_1_1Util_1_1is__c__string.html">CppSpec::Util::is_c_string</a></div><div class="ttdoc">Checks whether T is a C string: a pointer to char, const or not, or a char array, which decays to one...</div><div class="ttdef"><b>Definition</b> util.hpp:168</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Checks whether T is a C string: a pointer to char, const or not, or a char array, which decays to one. </p>
 <p>A pointer to volatile char is not a C string: it is printed and compared as a plain pointer.</p>

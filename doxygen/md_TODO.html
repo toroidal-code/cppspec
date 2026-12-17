@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.16.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>C++Spec: Member List</title>
+<title>C++Spec: TODO</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -64,7 +64,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structCppSpec_1_1JUnitOutputFile.html','',''); });
+$(function(){initNavTree('md_TODO.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -89,17 +89,19 @@ $(function(){initNavTree('structCppSpec_1_1JUnitOutputFile.html','',''); });
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">CppSpec::JUnitOutputFile Member List</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">TODO </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>This is the complete list of members for <a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a>, including all inherited members.</p>
-<table class="directory">
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>formatter</b> (defined in <a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a>)</td><td class="entry"><a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="odd"><td class="entry"><b>JUnitOutputFile</b>(const std::string &amp;path) (defined in <a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a>)</td><td class="entry"><a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>stream</b> (defined in <a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a>)</td><td class="entry"><a class="el" href="structCppSpec_1_1JUnitOutputFile.html">CppSpec::JUnitOutputFile</a></td><td class="entry"></td></tr>
-</table></div><!-- contents -->
+<div class="textblock"><p><a class="anchor" id="autotoc_md9"></a></p>
+<ul>
+<li><b>Quote text values when printing.</b> <span class="tt">Pretty::to_word</span> prints a <span class="tt">std::string</span>, <span class="tt">std::string_view</span> or C string without quotes, so <span class="tt">expected "a b"</span> and <span class="tt">expected a b</span> read the same, and an empty string prints as nothing.</li>
+<li><b>The <span class="tt">context</span> macro breaks later headers.</b> Any header included after <span class="tt"><a class="el" href="cppspec_8hpp.html" title="The core header file for Cppspec.">cppspec.hpp</a></span> that declares a member or function named <span class="tt">context</span> fails to compile, because the macro rewrites it. Scope or rename the macro so user code keeps the name.</li>
+<li><b>The Expectation family has no virtual destructor.</b> It is held by value, so nothing deletes one through a base pointer, but GCC's <span class="tt">-Wnon-virtual-dtor</span> warns. A protected or virtual destructor on the base would silence it.</li>
+<li><b><span class="tt">std::regex</span> instantiates the address-printing fallback.</b> <span class="tt">MatcherBase&lt;A, std::regex&gt;::description()</span> makes the compiler build <span class="tt">Pretty::to_word&lt;std::regex&gt;</span>, which falls back to <span class="tt">#&lt;std::regex:0x…&gt;</span>. The regex matchers override the description, so nothing prints wrongly, but a probe for unprintable types flags it. Describe a regex by its pattern, or keep the base description from being instantiated for it. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->

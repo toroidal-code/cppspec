@@ -1,7 +1,7 @@
 <map id="CppSpec::Util::prints_through_pretty&lt; std::optional&lt; T &gt; &gt;" name="CppSpec::Util::prints_through_pretty&lt; std::optional&lt; T &gt; &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="367,93,527,147"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,319,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,97,367,103,366,108,332,102"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="106,158,218,183"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,157,318,143,366,134,367,139,319,148,232,163"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="366,104,525,166"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,318,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,110,368,119,363,119,333,115"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="106,176,217,203"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,176,317,161,363,154,368,153,318,167,233,181"/>
 </map>

@@ -3,9 +3,9 @@ var indexSectionsWithContent =
   0: "abcdefghijlmnoprstuv~",
   1: "bcdefhijlmnprstv",
   2: "bcdefhilmprstuv",
-  3: "adefghijlnprst~",
+  3: "acdefghijlmnprstv~",
   4: "ceins",
-  5: "acdfilrsu",
+  5: "acdfilrstu",
   6: "ceinop"
 };
 

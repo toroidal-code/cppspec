@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -90,7 +90,7 @@ $(function(){initNavTree('classCppSpec_1_1Matchers_1_1MatcherBase.html','','clas
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt; Class Template Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt; Class Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -103,9 +103,11 @@ Inheritance diagram for CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt;
 <div class="dyncontent">
 <div class="center"><img src="classCppSpec_1_1Matchers_1_1MatcherBase__inherit__graph.png" border="0" usemap="#aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_inherit__map" id="aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_inherit__map">
-<area shape="rect" title="the base class for all Matcher classes and objects" alt="" coords="5,79,172,133"/>
-<area shape="rect" href="structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="26,5,151,31"/>
-<area shape="poly" title=" " alt="" coords="91,44,91,79,86,79,86,44"/>
+<area shape="rect" title="the base class for all Matcher classes and objects" alt="" coords="80,98,246,160"/>
+<area shape="rect" href="classCppSpec_1_1Matchers_1_1MatcherCore.html" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,5,159,50"/>
+<area shape="poly" title=" " alt="" coords="110,60,141,97,136,98,108,65"/>
+<area shape="rect" href="structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="182,14,307,42"/>
+<area shape="poly" title=" " alt="" coords="227,52,190,100,186,96,222,55"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -113,11 +115,13 @@ Collaboration diagram for CppSpec::Matchers::MatcherBase&lt; Actual, Expected &g
 <div class="dyncontent">
 <div class="center"><img src="classCppSpec_1_1Matchers_1_1MatcherBase__coll__graph.png" border="0" usemap="#aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_coll__map" id="aCppSpec_1_1Matchers_1_1MatcherBase_3_01Actual_00_01Expected_01_4_coll__map">
-<area shape="rect" title="the base class for all Matcher classes and objects" alt="" coords="69,116,235,171"/>
-<area shape="rect" href="structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="5,13,131,38"/>
-<area shape="poly" title=" " alt="" coords="87,48,135,114,131,117,82,51"/>
-<area shape="rect" href="classCppSpec_1_1Expectation.html" title=" " alt="" coords="155,5,317,45"/>
-<area shape="poly" title=" " alt="" coords="216,58,173,117,169,114,212,55"/>
+<area shape="rect" title="the base class for all Matcher classes and objects" alt="" coords="162,123,328,185"/>
+<area shape="rect" href="classCppSpec_1_1Matchers_1_1MatcherCore.html" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,5,159,50"/>
+<area shape="poly" title=" " alt="" coords="123,57,208,121,203,123,122,62"/>
+<area shape="rect" href="structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="182,14,307,42"/>
+<area shape="poly" title=" " alt="" coords="247,55,247,124,242,122,243,59"/>
+<area shape="rect" href="classCppSpec_1_1Expectation.html" title=" " alt="" coords="332,5,494,50"/>
+<area shape="poly" title=" " alt="" coords="374,59,287,125,284,120,369,60"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -134,36 +138,47 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight"><b>MatcherBase</b> (<a class="el" href="classCppSpec_1_1Expectation.html">Expectation</a>&lt; Actual &gt; &amp;expectation)</td></tr>
 <tr class="memitem:a32296d37a2475f0e7093e4b2578e6d78" id="r_a32296d37a2475f0e7093e4b2578e6d78"><td class="memItemLeft"><a id="a32296d37a2475f0e7093e4b2578e6d78" name="a32296d37a2475f0e7093e4b2578e6d78"></a>
 &#160;</td><td class="memItemRight"><b>MatcherBase</b> (<a class="el" href="classCppSpec_1_1Expectation.html">Expectation</a>&lt; Actual &gt; &amp;expectation, Expected expected)</td></tr>
-<tr class="memitem:aac2ae323ec0a6f753e00dbda3222b087" id="r_aac2ae323ec0a6f753e00dbda3222b087"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#aac2ae323ec0a6f753e00dbda3222b087">failure_message</a> ()</td></tr>
-<tr class="memdesc:aac2ae323ec0a6f753e00dbda3222b087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the matcher's own message for a failed match; the handler puts any custom message above it.  <br /></td></tr>
-<tr class="memitem:a78f11f0e90ffa5f1dc9bc292e4fa77de" id="r_a78f11f0e90ffa5f1dc9bc292e4fa77de"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a78f11f0e90ffa5f1dc9bc292e4fa77de">failure_message_when_negated</a> ()</td></tr>
-<tr class="memdesc:a78f11f0e90ffa5f1dc9bc292e4fa77de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the matcher's own message for a failed negated match; the handler puts any custom message above it.  <br /></td></tr>
-<tr class="memitem:a37687815b711874d613d6c5f6b1603cd" id="r_a37687815b711874d613d6c5f6b1603cd"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a37687815b711874d613d6c5f6b1603cd">description</a> ()</td></tr>
-<tr class="memdesc:a37687815b711874d613d6c5f6b1603cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the description of the Matcher.  <br /></td></tr>
-<tr class="memitem:af192d35b8d99c77b30f352c47781c958" id="r_af192d35b8d99c77b30f352c47781c958"><td class="memItemLeft"><a id="af192d35b8d99c77b30f352c47781c958" name="af192d35b8d99c77b30f352c47781c958"></a>
-virtual std::string&#160;</td><td class="memItemRight"><b>verb</b> ()</td></tr>
+<tr class="memitem:a25981035811c82de03c9476491437cd9" id="r_a25981035811c82de03c9476491437cd9"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a25981035811c82de03c9476491437cd9">failure_message</a> () override</td></tr>
+<tr class="memdesc:a25981035811c82de03c9476491437cd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the matcher's own message for a failed match; the core puts any custom message above it.  <br /></td></tr>
+<tr class="memitem:a0865eddfb5a169461537fe119c273b8c" id="r_a0865eddfb5a169461537fe119c273b8c"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0865eddfb5a169461537fe119c273b8c">failure_message_when_negated</a> () override</td></tr>
+<tr class="memdesc:a0865eddfb5a169461537fe119c273b8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the matcher's own message for a failed negated match; the core puts any custom message above it.  <br /></td></tr>
+<tr class="memitem:a92d7d6d896c051b6d63d7ae45af8fea2" id="r_a92d7d6d896c051b6d63d7ae45af8fea2"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a92d7d6d896c051b6d63d7ae45af8fea2">description</a> () override</td></tr>
+<tr class="memdesc:a92d7d6d896c051b6d63d7ae45af8fea2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the description of the Matcher.  <br /></td></tr>
 <tr class="memitem:a02503a198b9367c373df936348020a62" id="r_a02503a198b9367c373df936348020a62"><td class="memItemLeft"><a id="a02503a198b9367c373df936348020a62" name="a02503a198b9367c373df936348020a62"></a>
 constexpr Actual &amp;&#160;</td><td class="memItemRight"><b>actual</b> ()</td></tr>
 <tr class="memitem:ab19edcac01a67b4ddd0e3a93faa77557" id="r_ab19edcac01a67b4ddd0e3a93faa77557"><td class="memItemLeft"><a id="ab19edcac01a67b4ddd0e3a93faa77557" name="ab19edcac01a67b4ddd0e3a93faa77557"></a>
 Expected &amp;&#160;</td><td class="memItemRight"><b>expected</b> ()</td></tr>
 <tr class="memitem:a1cfabad84168e2e7271f136db7ca9650" id="r_a1cfabad84168e2e7271f136db7ca9650"><td class="memItemLeft"><a id="a1cfabad84168e2e7271f136db7ca9650" name="a1cfabad84168e2e7271f136db7ca9650"></a>
 <a class="el" href="classCppSpec_1_1Expectation.html">Expectation</a>&lt; Actual &gt; &amp;&#160;</td><td class="memItemRight"><b>expectation</b> ()</td></tr>
-<tr class="memitem:ad069c3479755788671ec9620b757753e" id="r_ad069c3479755788671ec9620b757753e"><td class="memItemLeft">virtual MatcherBase &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad069c3479755788671ec9620b757753e">set_message</a> (std::string message)</td></tr>
-<tr class="memdesc:ad069c3479755788671ec9620b757753e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a custom failure message.  <br /></td></tr>
-<tr class="memitem:a3298754b0624b7001651455a22f9bf08" id="r_a3298754b0624b7001651455a22f9bf08"><td class="memItemLeft"><a id="a3298754b0624b7001651455a22f9bf08" name="a3298754b0624b7001651455a22f9bf08"></a>
-std::string&#160;</td><td class="memItemRight"><b>full_failure_message</b> ()</td></tr>
-<tr class="memdesc:a3298754b0624b7001651455a22f9bf08"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failed match reports: the custom message, when one was set, on the line above the matcher's own <a class="el" href="#aac2ae323ec0a6f753e00dbda3222b087" title="Get the matcher&#39;s own message for a failed match; the handler puts any custom message above it.">failure_message()</a>. <br /></td></tr>
-<tr class="memitem:aba1d5ec200c5b95db0eeff8d8cd3d937" id="r_aba1d5ec200c5b95db0eeff8d8cd3d937"><td class="memItemLeft"><a id="aba1d5ec200c5b95db0eeff8d8cd3d937" name="aba1d5ec200c5b95db0eeff8d8cd3d937"></a>
-std::string&#160;</td><td class="memItemRight"><b>full_failure_message_when_negated</b> ()</td></tr>
-<tr class="memdesc:aba1d5ec200c5b95db0eeff8d8cd3d937"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failed negated match reports: the custom message, when one was set, on the line above the matcher's own <a class="el" href="#a78f11f0e90ffa5f1dc9bc292e4fa77de" title="Get the matcher&#39;s own message for a failed negated match; the handler puts any custom message above i...">failure_message_when_negated()</a>. <br /></td></tr>
+<tr class="memitem:a4f1cafe449763561461c88507c2dea88" id="r_a4f1cafe449763561461c88507c2dea88"><td class="memItemLeft">MatcherBase &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4f1cafe449763561461c88507c2dea88">set_message</a> (std::string message) override</td></tr>
+<tr class="memdesc:a4f1cafe449763561461c88507c2dea88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the message put above the matcher's own when it fails.  <br /></td></tr>
 <tr class="memitem:ab02d8ecf292ee311c2fc56676198c064" id="r_ab02d8ecf292ee311c2fc56676198c064"><td class="memItemLeft"><a id="ab02d8ecf292ee311c2fc56676198c064" name="ab02d8ecf292ee311c2fc56676198c064"></a>
 std::source_location&#160;</td><td class="memItemRight"><b>get_location</b> () const</td></tr>
-<tr class="memitem:a5439ce1a1bc97679eed33d3caf72e239" id="r_a5439ce1a1bc97679eed33d3caf72e239"><td class="memItemLeft"><a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5439ce1a1bc97679eed33d3caf72e239">run</a> ()</td></tr>
-<tr class="memdesc:a5439ce1a1bc97679eed33d3caf72e239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the Matcher object.  <br /></td></tr>
-<tr class="memitem:a9c8d613e691eba54bd109f197c4d8fb0" id="r_a9c8d613e691eba54bd109f197c4d8fb0"><td class="memItemLeft"><a id="a9c8d613e691eba54bd109f197c4d8fb0" name="a9c8d613e691eba54bd109f197c4d8fb0"></a>
-virtual bool&#160;</td><td class="memItemRight"><b>match</b> ()=0</td></tr>
-<tr class="memitem:acfa695473b2468f771a98227d021590f" id="r_acfa695473b2468f771a98227d021590f"><td class="memItemLeft"><a id="acfa695473b2468f771a98227d021590f" name="acfa695473b2468f771a98227d021590f"></a>
-virtual bool&#160;</td><td class="memItemRight"><b>negated_match</b> ()</td></tr>
+<tr class="inherit_header pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html">CppSpec::Matchers::MatcherCore</a></td></tr>
+<tr class="memitem:a17ed755a2dce6bb45c62911b46bcde22 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a17ed755a2dce6bb45c62911b46bcde22"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>MatcherCore</b> (const MatcherCore &amp;)=default</td></tr>
+<tr class="memitem:a1495dfe6ad89a64ee6522aa23fcfc3ef inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a1495dfe6ad89a64ee6522aa23fcfc3ef"><td class="memItemLeft">
+MatcherCore &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (const MatcherCore &amp;)=default</td></tr>
+<tr class="memitem:a01ce3ed5346ab95c7df667f627a917f9 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a01ce3ed5346ab95c7df667f627a917f9"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a01ce3ed5346ab95c7df667f627a917f9">match</a> ()=0</td></tr>
+<tr class="memdesc:a01ce3ed5346ab95c7df667f627a917f9 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the actual value matches.  <br /></td></tr>
+<tr class="memitem:a2e69b34c1a5815d1a50a02619cc472f7 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a2e69b34c1a5815d1a50a02619cc472f7"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a2e69b34c1a5815d1a50a02619cc472f7">negated_match</a> ()</td></tr>
+<tr class="memdesc:a2e69b34c1a5815d1a50a02619cc472f7 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the actual value fails to match; the opposite of <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a01ce3ed5346ab95c7df667f627a917f9" title="Whether the actual value matches.">match()</a> unless a matcher says otherwise.  <br /></td></tr>
+<tr class="memitem:adc9f57cb5cee4236163494c4ac032596 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_adc9f57cb5cee4236163494c4ac032596"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#adc9f57cb5cee4236163494c4ac032596">verb</a> ()</td></tr>
+<tr class="memdesc:adc9f57cb5cee4236163494c4ac032596 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">The verb that leads the description.  <br /></td></tr>
+<tr class="memitem:a45e3c6bf23a1a0b18f5edba93c4a16b3 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a45e3c6bf23a1a0b18f5edba93c4a16b3"><td class="memItemLeft">
+std::string&#160;</td><td class="memItemRight"><b>full_failure_message</b> ()</td></tr>
+<tr class="memdesc:a45e3c6bf23a1a0b18f5edba93c4a16b3 inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failed match reports: the custom message, when one was set, on the line above the matcher's own <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#ab7c9144738a4610d06c1279278145e05" title="The matcher&#39;s own message for a failed match; the custom message, when set, goes above it.">failure_message()</a>. <br /></td></tr>
+<tr class="memitem:a281fb1a17558f9dc5ad4f551f77ef7ad inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a281fb1a17558f9dc5ad4f551f77ef7ad"><td class="memItemLeft">
+std::string&#160;</td><td class="memItemRight"><b>full_failure_message_when_negated</b> ()</td></tr>
+<tr class="memdesc:a281fb1a17558f9dc5ad4f551f77ef7ad inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failed negated match reports: the custom message, when one was set, on the line above the matcher's own <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a017c1c8f80d794afcbf42a9275c4a473" title="The matcher&#39;s own message for a failed negated match; the custom message, when set,...">failure_message_when_negated()</a>. <br /></td></tr>
+<tr class="memitem:a067780b635b5b8f82e44d9c33a703eaf inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a067780b635b5b8f82e44d9c33a703eaf"><td class="memItemLeft"><a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a067780b635b5b8f82e44d9c33a703eaf">run</a> ()</td></tr>
+<tr class="memdesc:a067780b635b5b8f82e44d9c33a703eaf inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the matcher in its expectation's polarity, name the result after the matcher's type, mark it skipped when the expectation is ignored, and record it on the expectation's <span class="tt">it</span>.  <br /></td></tr>
+<tr class="memitem:ac9f1bbdc07ce0ecdceae20f2a5ed3e5e inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_ac9f1bbdc07ce0ecdceae20f2a5ed3e5e"><td class="memItemLeft">
+<a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><b>run_positive</b> ()</td></tr>
+<tr class="memdesc:ac9f1bbdc07ce0ecdceae20f2a5ed3e5e inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a01ce3ed5346ab95c7df667f627a917f9" title="Whether the actual value matches.">match()</a>: a success, a failure worded by <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a45e3c6bf23a1a0b18f5edba93c4a16b3" title="What a failed match reports: the custom message, when one was set, on the line above the matcher&#39;s ow...">full_failure_message()</a>, or an error from what it threw. <br /></td></tr>
+<tr class="memitem:a1f4e581d9672e56f30688f39e45c418e inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a1f4e581d9672e56f30688f39e45c418e"><td class="memItemLeft">
+<a class="el" href="classCppSpec_1_1Result.html">Result</a>&#160;</td><td class="memItemRight"><b>run_negative</b> ()</td></tr>
+<tr class="memdesc:a1f4e581d9672e56f30688f39e45c418e inherit pub_methods_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a2e69b34c1a5815d1a50a02619cc472f7" title="Whether the actual value fails to match; the opposite of match() unless a matcher says otherwise.">negated_match()</a>: a success, a failure worded by <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a281fb1a17558f9dc5ad4f551f77ef7ad" title="What a failed negated match reports: the custom message, when one was set, on the line above the matc...">full_failure_message_when_negated()</a>, or an error from what it threw. <br /></td></tr>
 <tr class="inherit_header pub_methods_structCppSpec_1_1Pretty"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structCppSpec_1_1Pretty')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="structCppSpec_1_1Pretty.html">CppSpec::Pretty</a></td></tr>
 <tr class="memitem:a5cd074ae707a7b68bbf6a17bd82a6de7 inherit pub_methods_structCppSpec_1_1Pretty" id="r_a5cd074ae707a7b68bbf6a17bd82a6de7"><td class="memItemLeft">
 std::string&#160;</td><td class="memItemRight"><b>name</b> (const std::string &amp;name) const</td></tr>
@@ -173,10 +188,16 @@ std::string&#160;</td><td class="memItemRight"><b>name_to_sentence</b> (const st
 <tr class="memitem:a7912661907dcfae358d88caf85cf5879 inherit pub_methods_structCppSpec_1_1Pretty template"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="structCppSpec_1_1Pretty.html#a7912661907dcfae358d88caf85cf5879">inspect_object</a> (const O &amp;o)</td></tr>
 <tr class="memdesc:a7912661907dcfae358d88caf85cf5879 inherit pub_methods_structCppSpec_1_1Pretty"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a string of the class and data of an object.  <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
-Static Public Attributes</h2></td></tr>
-<tr class="memitem:a99bc91e4923995c2672caa802f28e2a6" id="r_a99bc91e4923995c2672caa802f28e2a6"><td class="memItemLeft">static constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a99bc91e4923995c2672caa802f28e2a6">empty_failure_message</a></td></tr>
-<tr class="memdesc:a99bc91e4923995c2672caa802f28e2a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failure reports in place of a matcher's own message that is empty.  <br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:a42fcaaa30162334613b47093dd06959e" id="r_a42fcaaa30162334613b47093dd06959e"><td class="memItemLeft">std::source_location&#160;</td><td class="memItemRight"><a class="el" href="#a42fcaaa30162334613b47093dd06959e">expectation_location</a> () const override</td></tr>
+<tr class="memdesc:a42fcaaa30162334613b47093dd06959e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the expectation was written.  <br /></td></tr>
+<tr class="memitem:a09a23c9f31c294c0f1b952caedfe9194" id="r_a09a23c9f31c294c0f1b952caedfe9194"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a09a23c9f31c294c0f1b952caedfe9194">expectation_positive</a> () const override</td></tr>
+<tr class="memdesc:a09a23c9f31c294c0f1b952caedfe9194"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the expectation is positive, not negated with <span class="tt">.not_()</span>.  <br /></td></tr>
+<tr class="memitem:a8c5318b7715bb27d42de128a48a20918" id="r_a8c5318b7715bb27d42de128a48a20918"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8c5318b7715bb27d42de128a48a20918">expectation_ignored</a> () const override</td></tr>
+<tr class="memdesc:a8c5318b7715bb27d42de128a48a20918"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the expectation is ignored, so its result is skipped.  <br /></td></tr>
+<tr class="memitem:a56ae1a6bb06a6b30f65ed49ec3dda609" id="r_a56ae1a6bb06a6b30f65ed49ec3dda609"><td class="memItemLeft"><a class="el" href="classCppSpec_1_1ItBase.html">ItBase</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a56ae1a6bb06a6b30f65ed49ec3dda609">expectation_it</a> () const override</td></tr>
+<tr class="memdesc:a56ae1a6bb06a6b30f65ed49ec3dda609"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">it</span> the expectation belongs to, or nullptr for an expectation made outside one.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -188,13 +209,13 @@ Expected&#160;</td><td class="memItemRight"><b>expected_</b></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pub_static_methods_structCppSpec_1_1Pretty"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_methods_structCppSpec_1_1Pretty')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Static Public Member Functions inherited from <a class="el" href="structCppSpec_1_1Pretty.html">CppSpec::Pretty</a></td></tr>
-<tr class="memitem:a31b0049856e62d83ae4a251e5e7e361a inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a31b0049856e62d83ae4a251e5e7e361a"><td class="memItemLeft">
+<tr class="memitem:a01fb71dc844f2ae45f42a07ad68e0a44 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a01fb71dc844f2ae45f42a07ad68e0a44"><td class="memItemLeft">
 static std::string&#160;</td><td class="memItemRight"><b>split_words</b> (const std::string &amp;sym)</td></tr>
-<tr class="memitem:ae5d5942ea1a5a107e321c07252c3bcb1 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_ae5d5942ea1a5a107e321c07252c3bcb1"><td class="memItemLeft">
+<tr class="memitem:a2ec553349e75cb5f0483d5b2bcc61f2a inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a2ec553349e75cb5f0483d5b2bcc61f2a"><td class="memItemLeft">
 static std::string&#160;</td><td class="memItemRight"><b>underscore</b> (const std::string &amp;camel_cased_word)</td></tr>
-<tr class="memitem:a86d606b39720dc33cb08538a0db9bf79 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a86d606b39720dc33cb08538a0db9bf79"><td class="memItemLeft">
+<tr class="memitem:afd60a6fe0736ae4543b65937d7ee3493 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_afd60a6fe0736ae4543b65937d7ee3493"><td class="memItemLeft">
 static std::string&#160;</td><td class="memItemRight"><b>last</b> (const std::string &amp;s, char delim)</td></tr>
-<tr class="memitem:a74fc9b9c32e076e4ce4c8ac639a56734 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a74fc9b9c32e076e4ce4c8ac639a56734"><td class="memItemLeft">
+<tr class="memitem:a75333e6ba039897071bd16747df7bc29 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a75333e6ba039897071bd16747df7bc29"><td class="memItemLeft">
 static std::string&#160;</td><td class="memItemRight"><b>improve_hash_formatting</b> (const std::string &amp;inspect_string)</td></tr>
 <tr class="memitem:a33579b889af5937608f3b21c15f8d8a6 inherit pub_static_methods_structCppSpec_1_1Pretty" id="r_a33579b889af5937608f3b21c15f8d8a6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a33579b889af5937608f3b21c15f8d8a6 inherit pub_static_methods_structCppSpec_1_1Pretty template"><td class="memItemLeft">static std::string&#160;</td><td class="memItemRight"><a class="el" href="structCppSpec_1_1Pretty.html#a33579b889af5937608f3b21c15f8d8a6">to_word</a> (const T &amp;item)</td></tr>
@@ -244,6 +265,9 @@ template&lt;&gt; </td></tr>
 <tr class="inherit_header pub_attribs_structCppSpec_1_1Pretty"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structCppSpec_1_1Pretty')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structCppSpec_1_1Pretty.html">CppSpec::Pretty</a></td></tr>
 <tr class="memitem:a94e5a7310638d4c7ee3739432b6f21ae inherit pub_attribs_structCppSpec_1_1Pretty" id="r_a94e5a7310638d4c7ee3739432b6f21ae"><td class="memItemLeft">
 std::string&#160;</td><td class="memItemRight"><b>_name</b></td></tr>
+<tr class="inherit_header pub_static_attribs_classCppSpec_1_1Matchers_1_1MatcherCore"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_attribs_classCppSpec_1_1Matchers_1_1MatcherCore')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Static Public Attributes inherited from <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html">CppSpec::Matchers::MatcherCore</a></td></tr>
+<tr class="memitem:a021b671416edcea569271982920fc07c inherit pub_static_attribs_classCppSpec_1_1Matchers_1_1MatcherCore" id="r_a021b671416edcea569271982920fc07c"><td class="memItemLeft">static constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a021b671416edcea569271982920fc07c">empty_failure_message</a></td></tr>
+<tr class="memdesc:a021b671416edcea569271982920fc07c inherit pub_static_attribs_classCppSpec_1_1Matchers_1_1MatcherCore"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a failure reports in place of a matcher's own message that is empty.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename Actual, typename Expected&gt;<br />
@@ -256,8 +280,8 @@ class CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt;</div><p>the base 
   </dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a37687815b711874d613d6c5f6b1603cd" name="a37687815b711874d613d6c5f6b1603cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a37687815b711874d613d6c5f6b1603cd">&#9670;&#160;</a></span>description()</h2>
+<a id="a92d7d6d896c051b6d63d7ae45af8fea2" name="a92d7d6d896c051b6d63d7ae45af8fea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92d7d6d896c051b6d63d7ae45af8fea2">&#9670;&#160;</a></span>description()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -276,7 +300,7 @@ template&lt;typename A, typename E&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -284,12 +308,138 @@ template&lt;typename A, typename E&gt; </div>
 <p>Get the description of the Matcher. </p>
 <dl class="section return"><dt>Returns</dt><dd>the description </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1BeBetween.html#a820941a497d52688b3c393b566cb629a">CppSpec::Matchers::BeBetween&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1BeNullptr.html#a1b9a58fe7a6bfaa126eaaaed1db3ba01">CppSpec::Matchers::BeNullptr&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1BeWithin.html#a09e02649752738d2930ae7d0cb2f4b92">CppSpec::Matchers::BeWithin&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#ac9dca89183183342e88717af373d484c">CppSpec::Matchers::ContainBase&lt; A, E, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#ac9dca89183183342e88717af373d484c">CppSpec::Matchers::ContainBase&lt; A, U, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1FailWith.html#a5e51dca4f13b364b6bf934bc08582973">CppSpec::Matchers::FailWith&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1HaveError.html#aa512a4b62291bf03dd71123c410ab0c2">CppSpec::Matchers::HaveError&lt; T &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1HaveValue.html#a01e1a593a0a7379fd0940f135b6364b2">CppSpec::Matchers::HaveValue&lt; T &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Match.html#aad8404f90e646005685ac0d64ddc7301">CppSpec::Matchers::Match&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#aec57c5140598b1584cef32b413de8038">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#aef53d3272e3a97b8721fdb222e823ec0">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a26ba4fea409a1e421874f615b099b882">CppSpec::Matchers::MatcherCore</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#aec57c5140598b1584cef32b413de8038">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#aef53d3272e3a97b8721fdb222e823ec0">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
 
 </div>
 </div>
-<a id="aac2ae323ec0a6f753e00dbda3222b087" name="aac2ae323ec0a6f753e00dbda3222b087"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac2ae323ec0a6f753e00dbda3222b087">&#9670;&#160;</a></span>failure_message()</h2>
+<a id="a8c5318b7715bb27d42de128a48a20918" name="a8c5318b7715bb27d42de128a48a20918"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c5318b7715bb27d42de128a48a20918">&#9670;&#160;</a></span>expectation_ignored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Actual, typename Expected&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::expectation_ignored </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the expectation is ignored, so its result is skipped. </p>
+
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a55cd37e8f296f35570701def7f6fea45">CppSpec::Matchers::MatcherCore</a>.</p>
+
+</div>
+</div>
+<a id="a56ae1a6bb06a6b30f65ed49ec3dda609" name="a56ae1a6bb06a6b30f65ed49ec3dda609"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56ae1a6bb06a6b30f65ed49ec3dda609">&#9670;&#160;</a></span>expectation_it()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Actual, typename Expected&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classCppSpec_1_1ItBase.html">ItBase</a> * <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::expectation_it </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <span class="tt">it</span> the expectation belongs to, or nullptr for an expectation made outside one. </p>
+
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a92cdcb9d984c8c03376d260fe5f639e8">CppSpec::Matchers::MatcherCore</a>.</p>
+
+</div>
+</div>
+<a id="a42fcaaa30162334613b47093dd06959e" name="a42fcaaa30162334613b47093dd06959e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42fcaaa30162334613b47093dd06959e">&#9670;&#160;</a></span>expectation_location()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Actual, typename Expected&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::source_location <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::expectation_location </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the expectation was written. </p>
+
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#ac677087a89ec561687d6b88604c48d8e">CppSpec::Matchers::MatcherCore</a>.</p>
+
+</div>
+</div>
+<a id="a09a23c9f31c294c0f1b952caedfe9194" name="a09a23c9f31c294c0f1b952caedfe9194"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09a23c9f31c294c0f1b952caedfe9194">&#9670;&#160;</a></span>expectation_positive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Actual, typename Expected&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::expectation_positive </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the expectation is positive, not negated with <span class="tt">.not_()</span>. </p>
+
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a77d24d3d74de1d4438215e98975c4e9d">CppSpec::Matchers::MatcherCore</a>.</p>
+
+</div>
+</div>
+<a id="a25981035811c82de03c9476491437cd9" name="a25981035811c82de03c9476491437cd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25981035811c82de03c9476491437cd9">&#9670;&#160;</a></span>failure_message()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -308,20 +458,22 @@ template&lt;typename A, typename E&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the matcher's own message for a failed match; the handler puts any custom message above it. </p>
+<p>Get the matcher's own message for a failed match; the core puts any custom message above it. </p>
 <dl class="section return"><dt>Returns</dt><dd>the message </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1BeWithin.html#a69aa065eee91ebfc086b856f5d6537f4">CppSpec::Matchers::BeWithin&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#a0cace43b1d2962d89204122e58addc75">CppSpec::Matchers::ContainBase&lt; A, E, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#a0cace43b1d2962d89204122e58addc75">CppSpec::Matchers::ContainBase&lt; A, U, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1EndWith.html#aaa99ebe4309c8b16f9bcd66dc701749e">CppSpec::Matchers::EndWith&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Equal.html#a80ddc4dad17e5115b265c30cee78a9b7">CppSpec::Matchers::Equal&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Equal.html#a80ddc4dad17e5115b265c30cee78a9b7">CppSpec::Matchers::Equal&lt; T, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Match.html#a680627894554dd6e393cdffdd34f99c9">CppSpec::Matchers::Match&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#a225b1052b120baf25d84d68366d5e976">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Satisfy.html#a0d78cd0b417db6d8ceb5434e3f29b299">CppSpec::Matchers::Satisfy&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1StartWith.html#a4b5319ff9e6f478f6fa866cd01d4e5c4">CppSpec::Matchers::StartWith&lt; A, E &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#a8d6b1eec9c58c22385addc8081a55a50">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#ab7c9144738a4610d06c1279278145e05">CppSpec::Matchers::MatcherCore</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#a225b1052b120baf25d84d68366d5e976">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Satisfy.html#a0d78cd0b417db6d8ceb5434e3f29b299">CppSpec::Matchers::Satisfy&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1StartWith.html#a4b5319ff9e6f478f6fa866cd01d4e5c4">CppSpec::Matchers::StartWith&lt; A, E &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#a8d6b1eec9c58c22385addc8081a55a50">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
 
 </div>
 </div>
-<a id="a78f11f0e90ffa5f1dc9bc292e4fa77de" name="a78f11f0e90ffa5f1dc9bc292e4fa77de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78f11f0e90ffa5f1dc9bc292e4fa77de">&#9670;&#160;</a></span>failure_message_when_negated()</h2>
+<a id="a0865eddfb5a169461537fe119c273b8c" name="a0865eddfb5a169461537fe119c273b8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0865eddfb5a169461537fe119c273b8c">&#9670;&#160;</a></span>failure_message_when_negated()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -340,85 +492,22 @@ template&lt;typename A, typename E&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the matcher's own message for a failed negated match; the handler puts any custom message above it. </p>
+<p>Get the matcher's own message for a failed negated match; the core puts any custom message above it. </p>
 <dl class="section return"><dt>Returns</dt><dd>the message </dd></dl>
 
-<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1BeWithin.html#aeff54824c55114a272c61bfac885e639">CppSpec::Matchers::BeWithin&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#a7504cd327944aab333109cb3706b65ee">CppSpec::Matchers::ContainBase&lt; A, E, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1ContainBase.html#a7504cd327944aab333109cb3706b65ee">CppSpec::Matchers::ContainBase&lt; A, U, U &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1EndWith.html#a92c9c1d4174ca225798dfce8aef3c52c">CppSpec::Matchers::EndWith&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Equal.html#a69de3e052e734081fb7f834af8b292e8">CppSpec::Matchers::Equal&lt; A, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Equal.html#a69de3e052e734081fb7f834af8b292e8">CppSpec::Matchers::Equal&lt; T, E &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Match.html#a0abb2096c25463a80fa0993f7983253b">CppSpec::Matchers::Match&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#a2a0af945695d757654c65b060af5f557">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Satisfy.html#a808c1e1b9c38b21935650ba5ad0b1a65">CppSpec::Matchers::Satisfy&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1StartWith.html#a662cd9e1cc07c8f68c6d902d67a0991d">CppSpec::Matchers::StartWith&lt; A, E &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#a967e7cdde3e4cc3db7425f39dfef9125">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
+<p>Implements <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a017c1c8f80d794afcbf42a9275c4a473">CppSpec::Matchers::MatcherCore</a>.</p>
+
+<p>Reimplemented in <a class="el" href="classCppSpec_1_1Matchers_1_1MatchPartial.html#a2a0af945695d757654c65b060af5f557">CppSpec::Matchers::MatchPartial&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1Satisfy.html#a808c1e1b9c38b21935650ba5ad0b1a65">CppSpec::Matchers::Satisfy&lt; A &gt;</a>, <a class="el" href="classCppSpec_1_1Matchers_1_1StartWith.html#a662cd9e1cc07c8f68c6d902d67a0991d">CppSpec::Matchers::StartWith&lt; A, E &gt;</a>, and <a class="el" href="classCppSpec_1_1Matchers_1_1Throw.html#a967e7cdde3e4cc3db7425f39dfef9125">CppSpec::Matchers::Throw&lt; A, Ex &gt;</a>.</p>
 
 </div>
 </div>
-<a id="a5439ce1a1bc97679eed33d3caf72e239" name="a5439ce1a1bc97679eed33d3caf72e239"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5439ce1a1bc97679eed33d3caf72e239">&#9670;&#160;</a></span>run()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename A, typename E&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classCppSpec_1_1Result.html">Result</a> <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; A, E &gt;::run </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Run the Matcher object. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">printer</td><td>the formatter to print using</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>the <a class="el" href="classCppSpec_1_1Result.html">Result</a> of running the Matcher </dd></dl>
-
-</div>
-</div>
-<a id="ad069c3479755788671ec9620b757753e" name="ad069c3479755788671ec9620b757753e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad069c3479755788671ec9620b757753e">&#9670;&#160;</a></span>set_message()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename A, typename E&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">MatcherBase&lt; A, E &gt; &amp; <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; A, E &gt;::set_message </td>
-          <td>(</td>
-          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Set a custom failure message. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">message</td><td>the message to give </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>the modified Matcher </dd></dl>
-
-</div>
-</div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a99bc91e4923995c2672caa802f28e2a6" name="a99bc91e4923995c2672caa802f28e2a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99bc91e4923995c2672caa802f28e2a6">&#9670;&#160;</a></span>empty_failure_message</h2>
+<a id="a4f1cafe449763561461c88507c2dea88" name="a4f1cafe449763561461c88507c2dea88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f1cafe449763561461c88507c2dea88">&#9670;&#160;</a></span>set_message()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,20 +518,29 @@ template&lt;typename Actual, typename Expected&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string_view <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::empty_failure_message</td>
+          <td class="memname">MatcherBase &amp; <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherBase.html">CppSpec::Matchers::MatcherBase</a>&lt; Actual, Expected &gt;::set_message </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>message</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">                                                    =</div>
-<div class="line"><span class="stringliteral">&quot;Failure message is empty. Does your matcher define the appropriate failure_message[_when_negated] method to &quot;</span></div>
-<div class="line"><span class="stringliteral">&quot;return a string?&quot;</span></div>
-</div><!-- fragment -->
-<p>What a failure reports in place of a matcher's own message that is empty. </p>
+
+<p>Set the message put above the matcher's own when it fails. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>the message </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>this matcher </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classCppSpec_1_1Matchers_1_1MatcherCore.html#a9ae3a8f893f7930ae817892687c5778c">CppSpec::Matchers::MatcherCore</a>.</p>
 
 </div>
 </div>

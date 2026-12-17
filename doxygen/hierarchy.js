@@ -28,11 +28,8 @@ var hierarchy =
     [ "std::false_type", null, [
       [ "pretty_print::is_container< std::optional< T > >", "structpretty__print_1_1is__container_3_01std_1_1optional_3_01T_01_4_01_4.html", null ]
     ] ],
-    [ "CppSpec::JUnitOutputFile", "structCppSpec_1_1JUnitOutputFile.html", null ],
     [ "CppSpec::LetBase", "classCppSpec_1_1LetBase.html", null ],
-    [ "CppSpec::NegativeExpectationHandler", "structCppSpec_1_1NegativeExpectationHandler.html", null ],
-    [ "CppSpec::PositiveExpectationHandler", "structCppSpec_1_1PositiveExpectationHandler.html", null ],
-    [ "CppSpec::Pretty", "structCppSpec_1_1Pretty.html", [
+    [ "CppSpec::Matchers::MatcherCore", "classCppSpec_1_1Matchers_1_1MatcherCore.html", [
       [ "CppSpec::Matchers::MatcherBase< A, E >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", [
         [ "CppSpec::Matchers::BeBetween< A, E >", "classCppSpec_1_1Matchers_1_1BeBetween.html", null ],
         [ "CppSpec::Matchers::BeGreaterThan< A, E >", "classCppSpec_1_1Matchers_1_1BeGreaterThan.html", null ],
@@ -78,6 +75,20 @@ var hierarchy =
       [ "CppSpec::Matchers::MatcherBase< A, bool >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", [
         [ "CppSpec::Matchers::Satisfy< A >", "classCppSpec_1_1Matchers_1_1Satisfy.html", null ]
       ] ],
+      [ "CppSpec::Matchers::MatcherBase< Actual, Expected >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ]
+    ] ],
+    [ "CppSpec::NegativeExpectationHandler", "structCppSpec_1_1NegativeExpectationHandler.html", null ],
+    [ "CppSpec::PositiveExpectationHandler", "structCppSpec_1_1PositiveExpectationHandler.html", null ],
+    [ "CppSpec::Pretty", "structCppSpec_1_1Pretty.html", [
+      [ "CppSpec::Matchers::MatcherBase< A, E >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, std::nullptr_t >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, U >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, void * >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, std::string >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< T, void * >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< T, E >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, std::regex >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
+      [ "CppSpec::Matchers::MatcherBase< A, bool >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],
       [ "CppSpec::Matchers::MatcherBase< Actual, Expected >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ]
     ] ],
     [ "CppSpec::Formatters::JUnitNodes::Result", "structCppSpec_1_1Formatters_1_1JUnitNodes_1_1Result.html", null ],

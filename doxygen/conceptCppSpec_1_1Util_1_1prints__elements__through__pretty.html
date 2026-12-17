@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -103,10 +103,10 @@ $(function(){initNavTree('conceptCppSpec_1_1Util_1_1prints__elements__through__p
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptCppSpec_1_1Util_1_1prints__elements__through__pretty.html">prints_elements_through_pretty</a> =</div>
 <div class="line">    (std::is_class_v&lt;T&gt; || std::is_array_v&lt;T&gt;) &amp;&amp; !<a class="code hl_concept" href="conceptCppSpec_1_1Util_1_1is__string__like.html">is_string_like&lt;T&gt;</a> &amp;&amp; !<a class="code hl_variable" href="util_8hpp.html#a008ed563776a4218e627b5b09a426cbe">is_optional_v</a>&lt;std::remove_cv_t&lt;T&gt;&gt; &amp;&amp;</div>
 <div class="line">    <a class="code hl_struct" href="structCppSpec_1_1Util_1_1prints__through__pretty.html">prints_through_pretty</a>&lt;std::remove_cv_t&lt;T&gt;&gt;::value</div>
-<div class="ttc" id="aconceptCppSpec_1_1Util_1_1is__string__like_html"><div class="ttname"><a href="conceptCppSpec_1_1Util_1_1is__string__like.html">CppSpec::Util::is_string_like</a></div><div class="ttdoc">Checks whether T is text that CppSpec::string_view_of() can view: a C string, or a type that converts...</div><div class="ttdef"><b>Definition</b> util.hpp:201</div></div>
+<div class="ttc" id="aconceptCppSpec_1_1Util_1_1is__string__like_html"><div class="ttname"><a href="conceptCppSpec_1_1Util_1_1is__string__like.html">CppSpec::Util::is_string_like</a></div><div class="ttdoc">Checks whether T is text that CppSpec::string_view_of() can view: a C string, or a type that converts...</div><div class="ttdef"><b>Definition</b> util.hpp:217</div></div>
 <div class="ttc" id="aconceptCppSpec_1_1Util_1_1prints__elements__through__pretty_html"><div class="ttname"><a href="conceptCppSpec_1_1Util_1_1prints__elements__through__pretty.html">CppSpec::Util::prints_elements_through_pretty</a></div><div class="ttdoc">Checks whether T is a container, pair or tuple that Pretty prints element by element,...</div><div class="ttdef"><b>Definition</b> pretty_matchers.hpp:126</div></div>
 <div class="ttc" id="astructCppSpec_1_1Util_1_1prints__through__pretty_html"><div class="ttname"><a href="structCppSpec_1_1Util_1_1prints__through__pretty.html">CppSpec::Util::prints_through_pretty</a></div><div class="ttdoc">Whether T prints differently through Pretty than through operator&lt;&lt;, so a container holding it is pri...</div><div class="ttdef"><b>Definition</b> pretty_matchers.hpp:97</div></div>
-<div class="ttc" id="autil_8hpp_html_a008ed563776a4218e627b5b09a426cbe"><div class="ttname"><a href="util_8hpp.html#a008ed563776a4218e627b5b09a426cbe">CppSpec::Util::is_optional_v</a></div><div class="ttdeci">constexpr bool is_optional_v</div><div class="ttdoc">Checks whether T is a std::optional.</div><div class="ttdef"><b>Definition</b> util.hpp:189</div></div>
+<div class="ttc" id="autil_8hpp_html_a008ed563776a4218e627b5b09a426cbe"><div class="ttname"><a href="util_8hpp.html#a008ed563776a4218e627b5b09a426cbe">CppSpec::Util::is_optional_v</a></div><div class="ttdeci">constexpr bool is_optional_v</div><div class="ttdoc">Checks whether T is a std::optional.</div><div class="ttdef"><b>Definition</b> util.hpp:205</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Checks whether T is a container, pair or tuple that Pretty prints element by element, because an element prints differently through Pretty than through operator&lt;&lt;. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>

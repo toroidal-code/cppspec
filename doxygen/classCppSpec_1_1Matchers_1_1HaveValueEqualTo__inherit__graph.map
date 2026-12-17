@@ -1,9 +1,11 @@
 <map id="CppSpec::Matchers::HaveValueEqualTo&lt; T, E &gt;" name="CppSpec::Matchers::HaveValueEqualTo&lt; T, E &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,255,201,295"/>
-<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1Equal.html" title=" " alt="" coords="26,167,181,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,221,106,254,101,254,101,221"/>
-<area shape="rect" id="Node000003" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="23,79,184,119"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,133,106,166,101,166,101,133"/>
-<area shape="rect" id="Node000004" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="41,5,166,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="106,44,106,79,101,79,101,44"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="66,283,261,328"/>
+<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1Equal.html" title=" " alt="" coords="87,191,240,235"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,249,166,284,161,282,162,253"/>
+<area shape="rect" id="Node000003" href="$classCppSpec_1_1Matchers_1_1MatcherBase.html" title=" " alt="" coords="83,98,244,143"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="165,156,166,191,161,190,162,161"/>
+<area shape="rect" id="Node000004" href="$classCppSpec_1_1Matchers_1_1MatcherCore.html" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,5,159,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="111,59,147,97,142,98,111,64"/>
+<area shape="rect" id="Node000005" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="182,14,307,42"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="221,55,185,99,181,96,225,51"/>
 </map>

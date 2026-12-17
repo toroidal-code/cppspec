@@ -14,11 +14,12 @@ var searchData=
   ['is_5fstd_5fcontainer_5flike_11',['is_std_container_like',['../conceptCppSpec_1_1Util_1_1is__std__container__like.html',1,'CppSpec::Util']]],
   ['is_5fstreamable_12',['is_streamable',['../conceptCppSpec_1_1Util_1_1is__streamable.html',1,'CppSpec::Util']]],
   ['is_5fstring_5flike_13',['is_string_like',['../conceptCppSpec_1_1Util_1_1is__string__like.html',1,'CppSpec::Util']]],
-  ['is_5fwide_5fcharacter_14',['is_wide_character',['../conceptCppSpec_1_1Util_1_1is__wide__character.html',1,'CppSpec::Util']]],
-  ['it_15',['it',['../classCppSpec_1_1ClassDescription.html#a587616a01b3aa92d74b84876e926350a',1,'CppSpec::ClassDescription::it(const char *name, std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())'],['../classCppSpec_1_1ClassDescription.html#a93eec01059c49f37b2bfe6efc196367c',1,'CppSpec::ClassDescription::it(std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())']]],
-  ['it_2ehpp_16',['it.hpp',['../it_8hpp.html',1,'']]],
-  ['it_5fbase_2ehpp_17',['it_base.hpp',['../it__base_8hpp.html',1,'']]],
-  ['itbase_18',['ItBase',['../classCppSpec_1_1ItBase.html',1,'CppSpec::ItBase'],['../classCppSpec_1_1ItBase.html#af40fba1cf1d43835ae0268b169f244d8',1,'CppSpec::ItBase::ItBase(std::source_location location) noexcept'],['../classCppSpec_1_1ItBase.html#ae13ea9650188ce79ab957594c1c3794b',1,'CppSpec::ItBase::ItBase(std::source_location location, const char *description) noexcept']]],
-  ['itcd_19',['ItCD',['../classCppSpec_1_1ItCD.html',1,'CppSpec']]],
-  ['itd_20',['ItD',['../classCppSpec_1_1ItD.html',1,'CppSpec::ItD'],['../classCppSpec_1_1ItD.html#a2c174f0712d4a7d30401bb93ca135f0c',1,'CppSpec::ItD::ItD(std::source_location location, const char *description, Block block)'],['../classCppSpec_1_1ItD.html#acd734f6e8696ff22fdf8cfd2b51425a8',1,'CppSpec::ItD::ItD(std::source_location location, Block block)']]]
+  ['is_5fterminal_14',['is_terminal',['../formatters__base_8hpp.html#a4c6656abf10dbcec89acf2020212e702',1,'CppSpec']]],
+  ['is_5fwide_5fcharacter_15',['is_wide_character',['../conceptCppSpec_1_1Util_1_1is__wide__character.html',1,'CppSpec::Util']]],
+  ['it_16',['it',['../classCppSpec_1_1ClassDescription.html#a587616a01b3aa92d74b84876e926350a',1,'CppSpec::ClassDescription::it(const char *name, std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())'],['../classCppSpec_1_1ClassDescription.html#a93eec01059c49f37b2bfe6efc196367c',1,'CppSpec::ClassDescription::it(std::function&lt; void(ItCD&lt; T &gt; &amp;)&gt; block, std::source_location location=std::source_location::current())']]],
+  ['it_2ehpp_17',['it.hpp',['../it_8hpp.html',1,'']]],
+  ['it_5fbase_2ehpp_18',['it_base.hpp',['../it__base_8hpp.html',1,'']]],
+  ['itbase_19',['ItBase',['../classCppSpec_1_1ItBase.html',1,'CppSpec::ItBase'],['../classCppSpec_1_1ItBase.html#af40fba1cf1d43835ae0268b169f244d8',1,'CppSpec::ItBase::ItBase(std::source_location location) noexcept'],['../classCppSpec_1_1ItBase.html#ae13ea9650188ce79ab957594c1c3794b',1,'CppSpec::ItBase::ItBase(std::source_location location, const char *description) noexcept']]],
+  ['itcd_20',['ItCD',['../classCppSpec_1_1ItCD.html',1,'CppSpec']]],
+  ['itd_21',['ItD',['../classCppSpec_1_1ItD.html',1,'CppSpec::ItD'],['../classCppSpec_1_1ItD.html#a2c174f0712d4a7d30401bb93ca135f0c',1,'CppSpec::ItD::ItD(std::source_location location, const char *description, Block block)'],['../classCppSpec_1_1ItD.html#acd734f6e8696ff22fdf8cfd2b51425a8',1,'CppSpec::ItD::ItD(std::source_location location, Block block)']]]
 ];

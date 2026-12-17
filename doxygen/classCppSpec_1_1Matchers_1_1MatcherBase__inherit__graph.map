@@ -1,5 +1,7 @@
 <map id="CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt;" name="CppSpec::Matchers::MatcherBase&lt; Actual, Expected &gt;">
-<area shape="rect" id="Node000001" title="the base class for all Matcher classes and objects" alt="" coords="5,79,172,133"/>
-<area shape="rect" id="Node000002" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="26,5,151,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,44,91,79,86,79,86,44"/>
+<area shape="rect" id="Node000001" title="the base class for all Matcher classes and objects" alt="" coords="80,98,246,160"/>
+<area shape="rect" id="Node000002" href="$classCppSpec_1_1Matchers_1_1MatcherCore.html" title="The base of MatcherBase: runs a matcher through its virtual hooks, compiled once in the library." alt="" coords="5,5,159,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,60,141,97,136,98,108,65"/>
+<area shape="rect" id="Node000003" href="$structCppSpec_1_1Pretty.html" title="A helper base class that assists in pretty&#45;printing various objects." alt="" coords="182,14,307,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,52,190,100,186,96,222,55"/>
 </map>

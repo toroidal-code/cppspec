@@ -1,5 +1,5 @@
 <map id="CppSpec::Util::prints_through_pretty&lt; T &gt;" name="CppSpec::Util::prints_through_pretty&lt; T &gt;">
-<area shape="rect" id="Node000001" title="Whether T prints differently through Pretty than through operator&lt;&lt;, so a container holding it is pri..." alt="" coords="367,49,529,89"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,319,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="332,67,367,67,367,72,332,72"/>
+<area shape="rect" id="Node000001" title="Whether T prints differently through Pretty than through operator&lt;&lt;, so a container holding it is pri..." alt="" coords="366,56,528,101"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,318,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,76,368,78,362,79,334,81"/>
 </map>
