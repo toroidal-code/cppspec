@@ -1,12 +1,17 @@
 /** @file */
 #pragma once
 
+#include <functional>
+#include <initializer_list>
 #include <source_location>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "expectations/expectation.hpp"
+#include "it_base.hpp"
+#include "let.hpp"
+#include "util.hpp"
 
 namespace CppSpec {
 

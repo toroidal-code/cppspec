@@ -1,6 +1,7 @@
 /** @file */
 #pragma once
 
+#include <ostream>
 #include "formatters_base.hpp"
 #include "it_base.hpp"
 #include "term_colors.hpp"

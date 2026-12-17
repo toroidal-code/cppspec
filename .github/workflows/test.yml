@@ -40,10 +40,14 @@ jobs:
         if: ${{ matrix.compiler == 'llvm-20' && matrix.os == 'macos-15' }}
 
       - name: Install LLVM and Clang (Ubuntu)
+        # The runner's own archive first: apt.llvm.org publishes no repository for a release newer than it knows.
         run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 20
+          sudo apt-get update
+          if ! sudo apt-get install -y clang-20; then
+            wget https://apt.llvm.org/llvm.sh
+            chmod +x llvm.sh
+            sudo ./llvm.sh 20
+          fi
           echo "CC=clang-20" >> $GITHUB_ENV
           echo "CXX=clang++-20" >> $GITHUB_ENV
         if: ${{ matrix.compiler == 'llvm-20' && matrix.os == 'ubuntu-latest' }}

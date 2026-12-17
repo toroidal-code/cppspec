@@ -5,6 +5,7 @@
 #include <string>
 
 #include "formatters_base.hpp"
+#include "result.hpp"
 #include "term_colors.hpp"
 
 namespace CppSpec::Formatters {

@@ -1,9 +1,12 @@
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 #include <list>
+#include <memory>
 #include <source_location>
 #include <string>
+#include <utility>
 #include "result.hpp"
 
 namespace CppSpec {

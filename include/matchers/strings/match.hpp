@@ -4,6 +4,7 @@
 #include <string>
 
 #include "matchers/matcher_base.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Matchers {
 

@@ -1,6 +1,7 @@
 /** @file */
 #pragma once
 
+#include <string>
 #include "matchers/matcher_base.hpp"
 #include "util.hpp"
 

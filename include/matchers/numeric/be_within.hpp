@@ -1,6 +1,10 @@
 #pragma once
 
+#include <cstdlib>
+#include <string>
+#include <string_view>
 #include "matchers/matcher_base.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Matchers {
 template <typename A, typename E>

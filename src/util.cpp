@@ -4,10 +4,15 @@
  */
 #include "util.hpp"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdlib>
 #include <format>
+#include <initializer_list>
 #include <memory>
+#include <ranges>
+#include <string>
+#include <string_view>
 
 #ifdef __GNUG__
 #include <cxxabi.h>

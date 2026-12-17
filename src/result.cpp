@@ -5,7 +5,9 @@
 #include "result.hpp"
 
 #include <format>
+#include <ostream>
 #include <sstream>
+#include <string>
 
 namespace CppSpec {
 

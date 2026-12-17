@@ -4,6 +4,9 @@
 #include <list>
 #include <string>
 
+#include "formatters/formatters_base.hpp"
+#include "it_base.hpp"
+#include "result.hpp"
 #include "term_colors.hpp"
 #include "verbose.hpp"
 

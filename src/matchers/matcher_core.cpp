@@ -5,11 +5,13 @@
 #include "matchers/matcher_core.hpp"
 
 #include <exception>
+#include <string>
 #include <typeinfo>
 #include <utility>
 
 #include "expectations/handler.hpp"
 #include "it_base.hpp"
+#include "result.hpp"
 #include "util.hpp"
 
 namespace CppSpec::Matchers {

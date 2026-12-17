@@ -10,10 +10,16 @@
 #include <format>
 #include <forward_list>
 #include <iomanip>
+#include <ios>
 #include <numeric>
+#include <ostream>
 #include <ranges>
 #include <sstream>
 #include <string>
+#include "description.hpp"
+#include "it_base.hpp"
+#include "result.hpp"
+#include "util.hpp"
 
 #ifndef CPPSPEC_SEMIHOSTED
 #include <filesystem>

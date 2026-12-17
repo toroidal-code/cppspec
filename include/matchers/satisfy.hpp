@@ -1,9 +1,12 @@
 /** @file */
 #pragma once
 
+#include <functional>
 #include <string>
 
 #include "matcher_base.hpp"
+#include "matchers/pretty_matchers.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Matchers {
 //

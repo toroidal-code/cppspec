@@ -18,6 +18,7 @@
 #include "it_base.hpp"
 #include "matcher_core.hpp"
 #include "pretty_matchers.hpp"
+#include "util.hpp"
 
 namespace CppSpec {
 

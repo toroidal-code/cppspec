@@ -5,6 +5,7 @@
 #include "runnable.hpp"
 
 #include <chrono>
+#include <cstddef>
 #include <string>
 
 namespace CppSpec {

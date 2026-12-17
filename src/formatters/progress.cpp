@@ -8,11 +8,18 @@
 #include <forward_list>
 #include <iterator>
 #include <list>
+#include <ostream>
 #include <ranges>
 #include <sstream>
 #include <string>
 
+#include "description.hpp"
+#include "formatters/formatters_base.hpp"
+#include "formatters/term_colors.hpp"
 #include "formatters/verbose.hpp"
+#include "it_base.hpp"
+#include "result.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Formatters {
 

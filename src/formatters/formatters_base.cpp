@@ -3,9 +3,14 @@
  * @brief BaseFormatter's members, compiled once
  */
 #include "formatters/formatters_base.hpp"
+#include <cstdio>
 
 #include <cstdio>
 #include <format>
+#include <string>
+#include "formatters/term_colors.hpp"
+#include "result.hpp"
+#include "runnable.hpp"
 
 extern "C" {
 #ifdef _WIN32

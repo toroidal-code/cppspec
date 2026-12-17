@@ -5,6 +5,7 @@
 #include "it_base.hpp"
 
 #include <numeric>
+#include "result.hpp"
 
 namespace CppSpec {
 

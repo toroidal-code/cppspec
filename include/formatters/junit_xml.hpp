@@ -1,8 +1,11 @@
 #pragma once
 #include <chrono>
 #include <cstddef>
+#include <iostream>
 #include <list>
+#include <ostream>
 #include <string>
+#include <utility>
 
 #include "formatters_base.hpp"
 #include "it_base.hpp"

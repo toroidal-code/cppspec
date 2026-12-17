@@ -30,7 +30,8 @@ describe util_spec("Util", $ {
       expect(Util::format_value(2.5L)).to_equal(std::format("{}", 2.5L));
     });
 
-#ifdef __SIZEOF_INT128__
+// MSVC's standard library has no formatter for __int128, even where clang-cl provides the type.
+#if defined(__SIZEOF_INT128__) && !defined(_MSVC_STL_VERSION)
     it("prints an integer wider than long long in full", _ {
       const __int128 wide = static_cast<__int128>(1) << 70;
       expect(Util::format_value(wide)).to_equal(std::format("{}", wide));

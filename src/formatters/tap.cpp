@@ -8,6 +8,11 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include "description.hpp"
+#include "formatters/term_colors.hpp"
+#include "it_base.hpp"
+#include "result.hpp"
+#include "util.hpp"
 
 namespace CppSpec::Formatters {
 

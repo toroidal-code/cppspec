@@ -4,7 +4,9 @@
  */
 #include "description.hpp"
 
+#include <source_location>
 #include <utility>
+#include "it.hpp"
 
 namespace CppSpec {
 

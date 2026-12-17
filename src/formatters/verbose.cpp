@@ -5,6 +5,9 @@
 #include "formatters/verbose.hpp"
 
 #include <ostream>
+#include "description.hpp"
+#include "formatters/term_colors.hpp"
+#include "it_base.hpp"
 
 namespace CppSpec::Formatters {
 

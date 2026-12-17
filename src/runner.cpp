@@ -8,15 +8,21 @@
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <source_location>
+#include <span>
 #include <stdexcept>
 #include <string>
 #include <string_view>
 
 #include "argparse.hpp"
+#include "description.hpp"
+#include "formatters/formatters_base.hpp"
 #include "formatters/junit_xml.hpp"
 #include "formatters/progress.hpp"
 #include "formatters/tap.hpp"
 #include "formatters/verbose.hpp"
+#include "result.hpp"
+#include "runnable.hpp"
 #include "runner.hpp"
 
 namespace CppSpec {

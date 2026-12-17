@@ -4,8 +4,11 @@
  */
 #pragma once
 
+#include <cstddef>
 #include <deque>
 #include <forward_list>
+#include <functional>
+#include <initializer_list>
 #include <list>
 #include <memory>
 #include <source_location>
@@ -13,6 +16,9 @@
 #include <utility>
 
 #include "it.hpp"
+#include "let.hpp"
+#include "runnable.hpp"
+#include "util.hpp"
 
 namespace CppSpec {
 
