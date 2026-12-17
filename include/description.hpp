@@ -120,24 +120,6 @@ using Context = Description;
 
 /*>>>>>>>>>>>>>>>>>>>> Description <<<<<<<<<<<<<<<<<<<<<<<<<*/
 
-/*========= Description::it =========*/
-
-inline ItD& Description::it(const char* description, ItD::Block block, std::source_location location) {
-  exec_before_eaches();
-  auto* it = this->make_child<ItD>(location, description, block);
-  it->timed_run();
-  exec_after_eaches();
-  return *it;
-}
-
-inline ItD& Description::it(ItD::Block block, std::source_location location) {
-  exec_before_eaches();
-  auto* it = this->make_child<ItD>(location, block);
-  it->timed_run();
-  exec_after_eaches();
-  return *it;
-}
-
 /*========= Description::context =========*/
 
 template <class T>
@@ -147,38 +129,6 @@ inline Context& Description::context(const char* description, Block body, std::s
   context->after_eaches = this->after_eaches;
   context->timed_run();
   return *context;
-}
-
-/*========= Description:: each/alls =========*/
-
-inline void Description::before_each(VoidBlock b) {
-  before_eaches.push_back(std::move(b));
-}
-
-inline void Description::before_all(VoidBlock b) {
-  b();
-}
-
-inline void Description::after_each(VoidBlock b) {
-  after_eaches.push_back(b);
-}
-
-inline void Description::after_all(VoidBlock b) {
-  after_alls.push_back(b);
-}
-
-/*----------- private -------------*/
-
-inline void Description::exec_before_eaches() {
-  for (VoidBlock& b : before_eaches) {
-    b();
-  }
-}
-
-inline void Description::exec_after_eaches() {
-  for (VoidBlock& b : after_eaches) {
-    b();
-  }
 }
 
 /*========= Description::let =========*/
@@ -191,36 +141,6 @@ auto& Description::let(F factory) {
   owned_lets_.push_back(std::move(ptr));
   lets.push_front(raw);
   return *raw;
-}
-
-inline void Description::reset_lets() noexcept {
-  // For every let in our list, reset it.
-  for (auto& let : lets) {
-    let->reset();
-  }
-
-  // Recursively reset all the lets in the family tree
-  if (this->has_parent()) {
-    this->get_parent_as<Description>()->reset_lets();
-  }
-}
-
-/*========= Description::run =========*/
-
-inline void Description::run() {
-  block(*this);  // Run the block
-  for (VoidBlock& a : after_alls) {
-    a();  // Run all our after_alls
-  }
-}
-
-/*>>>>>>>>>>>>>>>>>>>> ItD <<<<<<<<<<<<<<<<<<<<<<<<<*/
-
-/*========= ItD::run =========*/
-
-inline void ItD::run() {
-  block(*this);
-  this->get_parent_as<Description>()->reset_lets();
 }
 
 }  // namespace CppSpec

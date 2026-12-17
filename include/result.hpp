@@ -1,12 +1,12 @@
 /** @file */
 #pragma once
 
-#include <version>
-#include <format>
+#include <ostream>
 #include <source_location>
 #include <sstream>
 #include <string>
 #include <utility>
+#include <version>
 
 namespace CppSpec {
 
@@ -25,20 +25,24 @@ class Result {
   [[nodiscard]] bool is_error() const noexcept { return status_ == Status::Error; }
 
   static Result reduce(const Result& lhs, const Result& rhs) noexcept {
-    if (lhs.is_failure()) return lhs;
-    if (rhs.is_failure()) return rhs;
-    if (lhs.is_error()) return lhs;
-    if (rhs.is_error()) return rhs;
-    if (lhs.is_success()) return lhs;
-    if (rhs.is_success()) return rhs;
+    if (lhs.is_failure())
+      return lhs;
+    if (rhs.is_failure())
+      return rhs;
+    if (lhs.is_error())
+      return lhs;
+    if (rhs.is_error())
+      return rhs;
+    if (lhs.is_success())
+      return lhs;
+    if (rhs.is_success())
+      return rhs;
     return lhs;
   }
 
   /*--------- Location helper functions ------------*/
   [[nodiscard]] std::source_location get_location() const noexcept { return location; }
-  [[nodiscard]] std::string get_location_string() const noexcept {
-    return std::format("{}:{}:{}", location.file_name(), location.line(), location.column());
-  }
+  [[nodiscard]] std::string get_location_string() const noexcept;
 
   [[nodiscard]] std::string get_type() const noexcept { return type; }
   void set_type(std::string type) noexcept { this->type = std::move(type); }
@@ -73,29 +77,7 @@ class Result {
   /*-------------- Friend functions ----------------*/
 
   // Stream operator
-  friend std::ostream& operator<<(std::ostream& os, const Result& res) {
-    std::stringstream ss;
-    switch (res.status()) {
-      case Status::Success:
-        ss << "Success";
-        break;
-      case Status::Failure:
-        ss << "Failure";
-        break;
-      case Status::Error:
-        ss << "Error";
-        break;
-      case Status::Skipped:
-        ss << "Skipped";
-        break;
-    }
-
-    if (not res.get_message().empty()) {
-      ss << "(\"" + res.get_message() + "\")";
-    }
-
-    return os << ss.str();
-  }
+  friend std::ostream& operator<<(std::ostream& os, const Result& res);
 
  private:
   Status status_ = Status::Success;

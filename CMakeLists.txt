@@ -33,7 +33,12 @@ target_include_directories(cxx-prettyprint INTERFACE ${cxx-prettyprint_SOURCE_DI
 option(CPPSPEC_SEMIHOSTED "Build for a semihosted target: no std::filesystem or time zones")
 
 add_library(c++spec STATIC
+  src/description.cpp
+  src/it_base.cpp
+  src/result.cpp
+  src/runnable.cpp
   src/runner.cpp
+  src/util.cpp
 )
 target_compile_features(c++spec PUBLIC cxx_std_23)
 target_include_directories(c++spec PUBLIC
