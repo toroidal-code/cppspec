@@ -1,9 +1,7 @@
 /** @file */
 #pragma once
 
-#include <forward_list>
 #include <list>
-#include <ranges>
 #include <string>
 
 #include "term_colors.hpp"

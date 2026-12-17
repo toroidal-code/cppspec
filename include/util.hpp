@@ -68,7 +68,8 @@ std::string demangle(const char* mangled);
  *
  * Booleans, char, the integers and the floating-point types are printed by functions compiled in the library, so a
  * spec that prints them carries no formatting code of its own; a float stays a float, since widening it would change
- * its shortest form. Text is copied as it is. Any other type is printed by std::format here.
+ * its shortest form. Text is copied as it is. Any other type, an integer wider than long long among them, is printed
+ * by std::format here.
  *
  * @param value the value
  * @return its text
@@ -80,9 +81,9 @@ template <typename T>
     return format_bool(value);
   } else if constexpr (std::is_same_v<V, char>) {
     return format_char(value);
-  } else if constexpr (std::is_integral_v<V> && std::is_signed_v<V>) {
+  } else if constexpr (std::is_integral_v<V> && std::is_signed_v<V> && sizeof(V) <= sizeof(long long)) {
     return format_signed(value);
-  } else if constexpr (std::is_integral_v<V>) {
+  } else if constexpr (std::is_integral_v<V> && sizeof(V) <= sizeof(long long)) {
     return format_unsigned(value);
   } else if constexpr (std::is_floating_point_v<V>) {
     return format_floating(value);

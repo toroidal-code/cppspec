@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <iterator>
+#include <random>
 #include <span>
 #include <sstream>
 #include <string>
@@ -55,11 +56,17 @@ describe runner_spec("CppSpec::run", $ {
 
   it("writes JUnit XML to the file --output-junit names", _ {
     describe passing("passing", $ { it("holds", _ { expect(1).to_equal(1); }); });
-    const std::string path = (std::filesystem::temp_directory_path() / "cppspec_runner_spec.xml").string();
-    std::filesystem::remove(path);
+    // A name of its own, so builds running this spec at once never share the file.
+    const std::string path = (std::filesystem::temp_directory_path() /
+                              ("cppspec_runner_spec_" + std::to_string(std::random_device{}()) + ".xml"))
+                                 .string();
     run_with({"--output-junit", path}, spec_list(passing));
-    std::ifstream file(path);
-    const std::string xml{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+    std::string xml;
+    {
+      std::ifstream file(path);
+      xml.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+    }
+    std::filesystem::remove(path);
     expect(xml).to_start_with(std::string(R"(<?xml version="1.0" encoding="UTF-8"?>)"));
   });
 });

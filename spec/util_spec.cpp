@@ -30,6 +30,16 @@ describe util_spec("Util", $ {
       expect(Util::format_value(2.5L)).to_equal(std::format("{}", 2.5L));
     });
 
+#ifdef __SIZEOF_INT128__
+    it("prints an integer wider than long long in full", _ {
+      const __int128 wide = static_cast<__int128>(1) << 70;
+      expect(Util::format_value(wide)).to_equal(std::format("{}", wide));
+      expect(Util::format_value(-wide)).to_equal(std::format("{}", -wide));
+      const unsigned __int128 uwide = static_cast<unsigned __int128>(1) << 100;
+      expect(Util::format_value(uwide)).to_equal(std::format("{}", uwide));
+    });
+#endif
+
     it("copies text as it is", _ {
       expect(Util::format_value(std::string("a {} b"))).to_equal("a {} b");
       expect(Util::format_value("lit")).to_equal("lit");

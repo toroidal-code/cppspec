@@ -1,12 +1,8 @@
 #pragma once
-#include <algorithm>
 #include <chrono>
-#include <numeric>
+#include <cstddef>
+#include <list>
 #include <string>
-
-#ifndef CPPSPEC_SEMIHOSTED
-#include <filesystem>
-#endif
 
 #include "formatters_base.hpp"
 #include "it_base.hpp"

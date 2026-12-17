@@ -1,9 +1,8 @@
 /** @file */
 #pragma once
 
-#include <algorithm>
 #include <functional>
-#include <numeric>
+#include <list>
 #include <source_location>
 #include <string>
 #include <utility>
