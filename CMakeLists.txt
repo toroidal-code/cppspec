@@ -34,6 +34,11 @@ option(CPPSPEC_SEMIHOSTED "Build for a semihosted target: no std::filesystem or 
 
 add_library(c++spec STATIC
   src/description.cpp
+  src/formatters/formatters_base.cpp
+  src/formatters/junit_xml.cpp
+  src/formatters/progress.cpp
+  src/formatters/tap.cpp
+  src/formatters/verbose.cpp
   src/it_base.cpp
   src/result.cpp
   src/runnable.cpp

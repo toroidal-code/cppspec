@@ -1,8 +1,6 @@
 /** @file */
 #pragma once
 
-#include <cstdio>
-#include <format>
 #include <iostream>
 #include <string>
 
@@ -11,25 +9,13 @@
 #include "runnable.hpp"
 #include "term_colors.hpp"
 
-extern "C" {
-#ifdef _WIN32
-#include <io.h>
-#else
-#include <unistd.h>
-#endif
-}
-
 namespace CppSpec {
 class Description;
 class ItBase;
 
-inline bool is_terminal() {
-#ifdef _WIN32
-  return _isatty(_fileno(stdout)) != 0;
-#else
-  return isatty(fileno(stdout)) != 0;
-#endif
-}
+/** @brief Whether standard output is a terminal, so colour codes would be shown rather than written into a file */
+bool is_terminal();
+
 namespace Formatters {
 
 class BaseFormatter {
@@ -47,22 +33,9 @@ class BaseFormatter {
 
   virtual ~BaseFormatter() = default;
 
-  void format(const Runnable& runnable) {
-    if (const auto* description = dynamic_cast<const Description*>(&runnable)) {
-      format(*description);
-    } else if (const auto* it = dynamic_cast<const ItBase*>(&runnable)) {
-      format(*it);
-    }
-    format_children(runnable);
-  }
+  void format(const Runnable& runnable);
 
-  void format_children(const Runnable& runnable) {
-    for (const auto& child : runnable.get_children()) {
-      if (const auto* runnable = dynamic_cast<const Runnable*>(child.get())) {
-        this->format(*runnable);
-      }
-    }
-  }
+  void format_children(const Runnable& runnable);
 
   virtual void format(const Description& /* description */) {}
   virtual void format(const ItBase& /* it */) {}
@@ -73,31 +46,11 @@ class BaseFormatter {
   int get_and_increment_test_counter() { return test_counter++; }
   void reset_test_counter() { test_counter = 1; }
 
-  const char* set_color(const char* color) {
-    if (!color_output) {
-      return "";  // No color output
-    }
-    return color;
-  }
+  const char* set_color(const char* color);
 
-  const char* status_color(Result::Status status) {
-    if (!color_output) {
-      return "";  // No color output
-    }
-    switch (status) {
-      case Result::Status::Success:
-        return GREEN;
-      case Result::Status::Failure:
-        return RED;
-      case Result::Status::Error:
-        return MAGENTA;
-      case Result::Status::Skipped:
-        return YELLOW;
-    }
-    return "";  // Default to no color
-  }
+  const char* status_color(Result::Status status);
 
-  const char* reset_color() { return color_output ? RESET : ""; }
+  const char* reset_color();
 
   /**
    * @brief Prefix a result's message with the file and line of the expectation that reported it.
@@ -109,16 +62,8 @@ class BaseFormatter {
    *
    * @return `file:line: message`
    */
-  [[nodiscard]] static std::string located_message(const Result& result) {
-    return std::format("{}:{}: {}", result.get_location().file_name(), result.get_location().line(),
-                       result.get_message());
-  }
+  [[nodiscard]] static std::string located_message(const Result& result);
 };
-
-inline BaseFormatter& BaseFormatter::set_color_output(bool value) {
-  this->color_output = value;
-  return *this;
-}
 
 }  // namespace Formatters
 }  // namespace CppSpec
