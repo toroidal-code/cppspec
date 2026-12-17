@@ -74,7 +74,9 @@ std::string Pretty::underscore(const std::string& word) {
   std::string str = std::regex_replace(word, std::regex("([A-Z]+)([A-Z][a-z])"), "$1_$2");
   str = std::regex_replace(str, std::regex("([a-z\\d])([A-Z])"), "$1_$2");
   str = std::regex_replace(str, std::regex("-"), "_");
-  std::ranges::transform(str, str.begin(), ::tolower);
+  // A lambda, not ::tolower: where std.compat is imported ::tolower also names <locale>'s template, and an overload set
+  // with a template cannot be passed to a deduced parameter. The cast keeps a negative char in tolower's domain.
+  std::ranges::transform(str, str.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
   return str;
 }
 
