@@ -3,3 +3,7 @@ if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 endif()
 
 discover_specs(${CMAKE_CURRENT_SOURCE_DIR} TRUE)
+
+# An unknown --format is refused by the argument parser, which exits non-zero.
+add_test(NAME runner_spec_rejects_unknown_format COMMAND runner_spec --format z)
+set_tests_properties(runner_spec_rejects_unknown_format PROPERTIES WILL_FAIL TRUE)
