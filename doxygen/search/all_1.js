@@ -10,5 +10,6 @@ var searchData=
   ['belessthan_7',['BeLessThan',['../classCppSpec_1_1Matchers_1_1BeLessThan.html',1,'CppSpec::Matchers']]],
   ['benullptr_8',['BeNullptr',['../classCppSpec_1_1Matchers_1_1BeNullptr.html',1,'CppSpec::Matchers']]],
   ['bewithin_9',['BeWithin',['../classCppSpec_1_1Matchers_1_1BeWithin.html',1,'CppSpec::Matchers']]],
-  ['bewithinhelper_10',['BeWithinHelper',['../classCppSpec_1_1Matchers_1_1BeWithinHelper.html',1,'CppSpec::Matchers']]]
+  ['bewithinhelper_10',['BeWithinHelper',['../classCppSpec_1_1Matchers_1_1BeWithinHelper.html',1,'CppSpec::Matchers']]],
+  ['build_11',['build',['../classCppSpec_1_1Matchers_1_1Deferred.html#a5864b006101559b163caad1abe763182',1,'CppSpec::Matchers::Deferred']]]
 ];

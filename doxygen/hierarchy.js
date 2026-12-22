@@ -19,6 +19,7 @@ var hierarchy =
       [ "CppSpec::Util::prints_through_pretty< std::pair< A, B > >", "structCppSpec_1_1Util_1_1prints__through__pretty_3_01std_1_1pair_3_01A_00_01B_01_4_01_4.html", null ],
       [ "CppSpec::Util::prints_through_pretty< std::tuple< Ts... > >", "structCppSpec_1_1Util_1_1prints__through__pretty_3_01std_1_1tuple_3_01Ts_8_8_8_01_4_01_4.html", null ]
     ] ],
+    [ "CppSpec::Matchers::Deferred&lt; Kind, Args &gt;", "classCppSpec_1_1Matchers_1_1Deferred.html", null ],
     [ "CppSpec::Expectation&lt; A &gt;", "classCppSpec_1_1Expectation.html", [
       [ "CppSpec::ExpectationValue< A >", "classCppSpec_1_1ExpectationValue.html", null ]
     ] ],
@@ -28,6 +29,7 @@ var hierarchy =
     [ "std::false_type", null, [
       [ "pretty_print::is_container< std::optional< T > >", "structpretty__print_1_1is__container_3_01std_1_1optional_3_01T_01_4_01_4.html", null ]
     ] ],
+    [ "CppSpec::Matchers::Fixed&lt; M &gt;", "structCppSpec_1_1Matchers_1_1Fixed.html", null ],
     [ "CppSpec::LetBase", "classCppSpec_1_1LetBase.html", null ],
     [ "CppSpec::Matchers::MatcherCore", "classCppSpec_1_1Matchers_1_1MatcherCore.html", [
       [ "CppSpec::Matchers::MatcherBase< A, E >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", [
@@ -78,6 +80,7 @@ var hierarchy =
       [ "CppSpec::Matchers::MatcherBase< Actual, Expected >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ]
     ] ],
     [ "CppSpec::NegativeExpectationHandler", "structCppSpec_1_1NegativeExpectationHandler.html", null ],
+    [ "CppSpec::Matchers::OverActual&lt; M &gt;", "structCppSpec_1_1Matchers_1_1OverActual.html", null ],
     [ "CppSpec::PositiveExpectationHandler", "structCppSpec_1_1PositiveExpectationHandler.html", null ],
     [ "CppSpec::Pretty", "structCppSpec_1_1Pretty.html", [
       [ "CppSpec::Matchers::MatcherBase< A, E >", "classCppSpec_1_1Matchers_1_1MatcherBase.html", null ],

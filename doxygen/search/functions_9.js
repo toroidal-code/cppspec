@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['less_0',['less',['../util_8hpp.html#a5d52ba06e3ee275dd73f33e86cc94370',1,'CppSpec::Util']]],
-  ['less_5fequal_1',['less_equal',['../util_8hpp.html#ae986fa8194c8493705f974bfb0fe3774',1,'CppSpec::Util']]],
-  ['located_5fmessage_2',['located_message',['../classCppSpec_1_1Formatters_1_1BaseFormatter.html#af0cf42aac5f92f4d369ca5c3ac157e9f',1,'CppSpec::Formatters::BaseFormatter']]]
+  ['join_0',['join',['../util_8hpp.html#afc14bfc8955b6061be766c49f39651cb',1,'CppSpec::Util']]]
 ];

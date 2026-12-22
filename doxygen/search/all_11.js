@@ -7,7 +7,7 @@ var searchData=
   ['testsuite_4',['TestSuite',['../structCppSpec_1_1Formatters_1_1JUnitNodes_1_1TestSuite.html',1,'CppSpec::Formatters::JUnitNodes']]],
   ['testsuites_5',['TestSuites',['../structCppSpec_1_1Formatters_1_1JUnitNodes_1_1TestSuites.html',1,'CppSpec::Formatters::JUnitNodes']]],
   ['throw_6',['Throw',['../classCppSpec_1_1Matchers_1_1Throw.html',1,'CppSpec::Matchers']]],
-  ['to_7',['to',['../classCppSpec_1_1Expectation.html#a13d4297d066d6df2f19bc1bd05f533b6',1,'CppSpec::Expectation']]],
+  ['to_7',['to',['../classCppSpec_1_1Expectation.html#a13d4297d066d6df2f19bc1bd05f533b6',1,'CppSpec::Expectation::to(M matcher, std::string msg=&quot;&quot;)'],['../classCppSpec_1_1Expectation.html#ae13e43e0d89a959191798f7868a6fdb7',1,'CppSpec::Expectation::to(D deferred, std::string msg=&quot;&quot;)']]],
   ['to_5fbe_5fbetween_8',['to_be_between',['../classCppSpec_1_1Expectation.html#ae23225ef213d0ca12e3d286e1a887a38',1,'CppSpec::Expectation']]],
   ['to_5fbe_5ffalse_9',['to_be_false',['../classCppSpec_1_1Expectation.html#a19ab784fd5cc8e0b72ff2146c78d3552',1,'CppSpec::Expectation']]],
   ['to_5fbe_5ffalsy_10',['to_be_falsy',['../classCppSpec_1_1Expectation.html#a2567cea54531bd294b50fff70e0ea680',1,'CppSpec::Expectation']]],

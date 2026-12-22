@@ -1,18 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,228,146,255"/>
-<area shape="rect" id="Node000001" href="$structCppSpec_1_1Util_1_1prints__through__pretty.html" title=" " alt="" coords="194,92,423,170"/>
-<area shape="poly" id="edge55_Node000000_Node000001" title=" " alt="" coords="119,218,225,169,222,173,122,223"/>
-<area shape="rect" id="Node000002" href="$structCppSpec_1_1Util_1_1prints__through__pretty_3_01R_01_4.html" title=" " alt="" coords="471,147,634,192"/>
-<area shape="poly" id="edge57_Node000000_Node000002" title=" " alt="" coords="160,226,472,179,470,184,161,231"/>
-<area shape="rect" id="Node000003" href="$structCppSpec_1_1Util_1_1prints__through__pretty_3_01std_1_1optional_3_01T_01_4_01_4.html" title=" " alt="" coords="229,5,388,67"/>
-<area shape="poly" id="edge58_Node000000_Node000003" title=" " alt="" coords="88,212,129,145,158,109,192,77,230,57,226,61,195,81,162,112,133,148,93,215"/>
-<area shape="rect" id="Node000005" href="$structCppSpec_1_1Util_1_1prints__through__pretty_3_01std_1_1pair_3_01A_00_01B_01_4_01_4.html" title=" " alt="" coords="229,245,388,307"/>
-<area shape="poly" id="edge59_Node000000_Node000005" title=" " alt="" coords="160,252,231,263,226,266,161,257"/>
-<area shape="rect" id="Node000006" href="$structCppSpec_1_1Util_1_1prints__through__pretty_3_01std_1_1tuple_3_01Ts_8_8_8_01_4_01_4.html" title=" " alt="" coords="229,331,388,392"/>
-<area shape="poly" id="edge60_Node000000_Node000006" title=" " alt="" coords="108,262,149,290,195,316,231,334,226,335,192,321,146,294,108,267"/>
-<area shape="rect" id="Node000007" href="$structCppSpec_1_1Util_1_1prints__through__pretty.html" title="Whether T prints differently through Pretty than through operator&lt;&lt;, so a container holding it is pri..." alt="" coords="227,416,390,461"/>
-<area shape="poly" id="edge61_Node000000_Node000007" title=" " alt="" coords="91,267,132,336,161,371,195,402,230,422,224,422,192,406,157,375,128,339,89,272"/>
-<area shape="poly" id="edge56_Node000001_Node000002" title=" " alt="" coords="438,149,473,156,468,157,439,154"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="20,22,131,50"/>
-<area shape="poly" id="edge62_Node000004_Node000003" title=" " alt="" coords="145,34,230,34,226,38,148,39"/>
+<area shape="rect" id="Node000000" href="$classCppSpec_1_1Runnable.html" title="Base class for all objects in the execution tree." alt="" coords="5,32,152,60"/>
+<area shape="rect" id="Node000001" href="$classCppSpec_1_1Description.html" title=" " alt="" coords="200,5,359,33"/>
+<area shape="poly" id="edge50_Node000000_Node000001" title=" " alt="" coords="166,32,202,29,197,31,168,37"/>
+<area shape="rect" id="Node000003" href="$classCppSpec_1_1ItBase.html" title="Base class for it expressions." alt="" coords="216,57,342,85"/>
+<area shape="poly" id="edge52_Node000000_Node000003" title=" " alt="" coords="167,54,219,63,214,64,167,60"/>
+<area shape="rect" id="Node000002" href="$classCppSpec_1_1ClassDescription.html" title="A Description with a defined subject." alt="" coords="407,5,639,33"/>
+<area shape="poly" id="edge51_Node000001_Node000002" title=" " alt="" coords="374,17,409,19,404,20,375,22"/>
+<area shape="rect" id="Node000004" href="$classCppSpec_1_1ItCD.html" title="An it embedded in a ClassDescription." alt="" coords="448,57,599,85"/>
+<area shape="poly" id="edge53_Node000003_Node000004" title=" " alt="" coords="358,69,450,71,444,71,358,74"/>
+<area shape="rect" id="Node000005" href="$classCppSpec_1_1ItD.html" title="An it embedded in a Description." alt="" coords="471,109,575,137"/>
+<area shape="poly" id="edge54_Node000003_Node000005" title=" " alt="" coords="358,85,473,112,468,112,357,90"/>
 </map>

@@ -2,6 +2,7 @@ var concepts =
 [
     [ "CppSpec", null, [
       [ "Matchers", null, [
+        [ "deferred_matcher", "conceptCppSpec_1_1Matchers_1_1deferred__matcher.html", null ],
         [ "expected", "conceptCppSpec_1_1Matchers_1_1expected.html", null ],
         [ "optional", "conceptCppSpec_1_1Matchers_1_1optional.html", null ]
       ] ],

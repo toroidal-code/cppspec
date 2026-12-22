@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.1.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -143,10 +143,10 @@ $(function(){initNavTree('be__within_8hpp_source.html','',''); });
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A, <span class="keyword">typename</span> E&gt;</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>BeWithin&lt;A, E&gt; BeWithinHelper&lt;A, E&gt;::of(E expected) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">auto</span> matcher = BeWithin&lt;A, E&gt;(expectation, tolerance, expected, <span class="stringliteral">&quot;&quot;</span>);  <span class="comment">// No unit specified</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  matcher.set_message(msg);</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  matcher.run();  <span class="comment">// of() completes the expectation, like every other to_* matcher</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keywordflow">return</span> matcher;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">auto</span> <a class="code hl_function" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">matcher</a> = BeWithin&lt;A, E&gt;(expectation, tolerance, expected, <span class="stringliteral">&quot;&quot;</span>);  <span class="comment">// No unit specified</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <a class="code hl_function" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">matcher</a>.set_message(msg);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <a class="code hl_function" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">matcher</a>.run();  <span class="comment">// of() completes the expectation, like every other to_* matcher</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">matcher</a>;</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> A, <span class="keyword">typename</span> E&gt;</div>
@@ -192,7 +192,7 @@ $(function(){initNavTree('be__within_8hpp_source.html','',''); });
 </div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}  <span class="comment">// namespace CppSpec::Matchers</span></div>
-<div class="ttc" id="aclassCppSpec_1_1Expectation_html"><div class="ttname"><a href="classCppSpec_1_1Expectation.html">CppSpec::Expectation</a></div><div class="ttdoc">Wraps the target of an expectation.</div><div class="ttdef"><b>Definition</b> expectation.hpp:57</div></div>
+<div class="ttc" id="aclassCppSpec_1_1Expectation_html"><div class="ttname"><a href="classCppSpec_1_1Expectation.html">CppSpec::Expectation</a></div><div class="ttdoc">Wraps the target of an expectation.</div><div class="ttdef"><b>Definition</b> expectation.hpp:58</div></div>
 <div class="ttc" id="aclassCppSpec_1_1Matchers_1_1BeWithin_html"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1BeWithin.html">CppSpec::Matchers::BeWithin</a></div><div class="ttdef"><b>Definition</b> be_within.hpp:29</div></div>
 <div class="ttc" id="aclassCppSpec_1_1Matchers_1_1BeWithin_html_a09e02649752738d2930ae7d0cb2f4b92"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1BeWithin.html#a09e02649752738d2930ae7d0cb2f4b92">CppSpec::Matchers::BeWithin::description</a></div><div class="ttdeci">std::string description() override</div><div class="ttdoc">What the matcher checks, as the words after &quot;should&quot;.</div><div class="ttdef"><b>Definition</b> be_within.hpp:82</div></div>
 <div class="ttc" id="aclassCppSpec_1_1Matchers_1_1BeWithin_html_a470406e0180fbb8ef9a36ce570b17a74"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1BeWithin.html#a470406e0180fbb8ef9a36ce570b17a74">CppSpec::Matchers::BeWithin::verb</a></div><div class="ttdeci">std::string verb() override</div><div class="ttdoc">The verb that leads the description.</div><div class="ttdef"><b>Definition</b> be_within.hpp:42</div></div>
@@ -200,6 +200,7 @@ $(function(){initNavTree('be__within_8hpp_source.html','',''); });
 <div class="ttc" id="aclassCppSpec_1_1Matchers_1_1BeWithin_html_a8739490f7789cc920a1c1a4588709618"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1BeWithin.html#a8739490f7789cc920a1c1a4588709618">CppSpec::Matchers::BeWithin::match</a></div><div class="ttdeci">bool match() override</div><div class="ttdoc">Whether the actual value matches.</div><div class="ttdef"><b>Definition</b> be_within.hpp:62</div></div>
 <div class="ttc" id="aclassCppSpec_1_1Matchers_1_1BeWithin_html_aeff54824c55114a272c61bfac885e639"><div class="ttname"><a href="classCppSpec_1_1Matchers_1_1BeWithin.html#aeff54824c55114a272c61bfac885e639">CppSpec::Matchers::BeWithin::failure_message_when_negated</a></div><div class="ttdeci">std::string failure_message_when_negated() override</div><div class="ttdoc">The matcher&#39;s own message for a failed negated match; the custom message, when set,...</div><div class="ttdef"><b>Definition</b> be_within.hpp:77</div></div>
 <div class="ttc" id="aconceptCppSpec_1_1Matchers_1_1expected_html"><div class="ttname"><a href="conceptCppSpec_1_1Matchers_1_1expected.html">CppSpec::Matchers::expected</a></div><div class="ttdef"><b>Definition</b> have_error.hpp:11</div></div>
+<div class="ttc" id="adeferred_8hpp_html_aa8aa39c2182532aab95af2fb71365545"><div class="ttname"><a href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">CppSpec::matcher</a></div><div class="ttdeci">Matchers::Deferred&lt; Matchers::Fixed&lt; M &gt;, std::decay_t&lt; Args &gt;... &gt; matcher(Args &amp;&amp;... args)</div><div class="ttdoc">A user&#39;s matcher class M with its arguments, for expect(x).to(...). A project names its matchers as f...</div><div class="ttdef"><b>Definition</b> deferred.hpp:74</div></div>
 <div class="ttc" id="amatcher__base_8hpp_html"><div class="ttname"><a href="matcher__base_8hpp.html">matcher_base.hpp</a></div><div class="ttdoc">Contains the base class for all Matchers.</div></div>
 <div class="ttc" id="autil_8hpp_html"><div class="ttname"><a href="util_8hpp.html">util.hpp</a></div><div class="ttdoc">Utility functions and classes.</div></div>
 <div class="ttc" id="autil_8hpp_html_a410314734c300640943c812ed229d39a"><div class="ttname"><a href="util_8hpp.html#a410314734c300640943c812ed229d39a">CppSpec::Util::format_value</a></div><div class="ttdeci">std::string format_value(const T &amp;value)</div><div class="ttdoc">A value as std::format(&quot;{}&quot;) prints it.</div><div class="ttdef"><b>Definition</b> util.hpp:79</div></div>

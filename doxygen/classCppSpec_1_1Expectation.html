@@ -27,7 +27,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.0.0</span>
+   <div id="projectname">C++Spec<span id="projectnumber">&#160;2.1.0</span>
    </div>
    <div id="projectbrief">BDD testing for C++</div>
   </td>
@@ -131,7 +131,10 @@ virtual Expectation &amp;&#160;</td><td class="memItemRight"><b>not_</b> ()=0</t
 <tr class="memitem:a79acf29872340829afce509f82faa21a" id="r_a79acf29872340829afce509f82faa21a"><td class="memItemLeft"><a id="a79acf29872340829afce509f82faa21a" name="a79acf29872340829afce509f82faa21a"></a>
 virtual Expectation &amp;&#160;</td><td class="memItemRight"><b>ignore</b> ()=0</td></tr>
 <tr class="memitem:a13d4297d066d6df2f19bc1bd05f533b6" id="r_a13d4297d066d6df2f19bc1bd05f533b6"><td class="memTemplParams" colspan="2">template&lt;class M&gt; </td></tr>
-<tr class="memitem:a13d4297d066d6df2f19bc1bd05f533b6 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13d4297d066d6df2f19bc1bd05f533b6">to</a> (M matcher, std::string msg=&quot;&quot;)</td></tr>
+<tr class="memitem:a13d4297d066d6df2f19bc1bd05f533b6 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13d4297d066d6df2f19bc1bd05f533b6">to</a> (M <a class="el" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545">matcher</a>, std::string msg=&quot;&quot;)</td></tr>
+<tr class="memitem:ae13e43e0d89a959191798f7868a6fdb7" id="r_ae13e43e0d89a959191798f7868a6fdb7"><td class="memTemplParams" colspan="2">template&lt;Matchers::deferred_matcher D&gt; </td></tr>
+<tr class="memitem:ae13e43e0d89a959191798f7868a6fdb7 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae13e43e0d89a959191798f7868a6fdb7">to</a> (D deferred, std::string msg=&quot;&quot;)</td></tr>
+<tr class="memdesc:ae13e43e0d89a959191798f7868a6fdb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match with a user's matcher and its arguments, as <span class="tt"><a class="el" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545" title="A user&#39;s matcher class M with its arguments, for expect(x).to(...). A project names its matchers as f...">matcher</a>&lt;M&gt;(args...)</span> gives them: <span class="tt">expect(4).to(be_even())</span>, <span class="tt">expect(x).not_().<a class="el" href="#a13d4297d066d6df2f19bc1bd05f533b6">to</a>(sort_before("b"))</span>.  <br /></td></tr>
 <tr class="memitem:a19ab784fd5cc8e0b72ff2146c78d3552" id="r_a19ab784fd5cc8e0b72ff2146c78d3552"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a19ab784fd5cc8e0b72ff2146c78d3552">to_be_false</a> (std::string msg=&quot;&quot;)</td></tr>
 <tr class="memdesc:a19ab784fd5cc8e0b72ff2146c78d3552"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match using the Matchers::Be matcher, testing for falsy-ness.  <br /></td></tr>
 <tr class="memitem:a2567cea54531bd294b50fff70e0ea680" id="r_a2567cea54531bd294b50fff70e0ea680"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2567cea54531bd294b50fff70e0ea680">to_be_falsy</a> (std::string msg=&quot;&quot;)</td></tr>
@@ -285,8 +288,43 @@ template&lt;class A&gt; </div>
 
 </div>
 </div>
+<a id="ae13e43e0d89a959191798f7868a6fdb7" name="ae13e43e0d89a959191798f7868a6fdb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae13e43e0d89a959191798f7868a6fdb7">&#9670;&#160;</a></span>to() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename A&gt; </div>
+<div class="memtemplate">
+template&lt;Matchers::deferred_matcher D&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classCppSpec_1_1Expectation.html">CppSpec::Expectation</a>&lt; A &gt;::to </td>
+          <td>(</td>
+          <td class="paramtype">D</td>          <td class="paramname"><span class="paramname"><em>deferred</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>msg</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Match with a user's matcher and its arguments, as <span class="tt"><a class="el" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545" title="A user&#39;s matcher class M with its arguments, for expect(x).to(...). A project names its matchers as f...">matcher</a>&lt;M&gt;(args...)</span> gives them: <span class="tt">expect(4).to(be_even())</span>, <span class="tt">expect(x).not_().<a class="el" href="#a13d4297d066d6df2f19bc1bd05f533b6">to</a>(sort_before("b"))</span>. </p>
+<p>Build the user's matcher against this expectation and run it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deferred</td><td>the matcher and its arguments, from <span class="tt"><a class="el" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545" title="A user&#39;s matcher class M with its arguments, for expect(x).to(...). A project names its matchers as f...">matcher</a>&lt;M&gt;(args...)</span> </td></tr>
+    <tr><td class="paramname">msg</td><td>Optional message to give on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a13d4297d066d6df2f19bc1bd05f533b6" name="a13d4297d066d6df2f19bc1bd05f533b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a13d4297d066d6df2f19bc1bd05f533b6">&#9670;&#160;</a></span>to()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a13d4297d066d6df2f19bc1bd05f533b6">&#9670;&#160;</a></span>to() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -309,7 +347,7 @@ template&lt;class M&gt; </div>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">matcher</td><td></td></tr>
+    <tr><td class="paramname"><a class="el" href="deferred_8hpp.html#aa8aa39c2182532aab95af2fb71365545" title="A user&#39;s matcher class M with its arguments, for expect(x).to(...). A project names its matchers as f...">matcher</a></td><td></td></tr>
     <tr><td class="paramname">msg</td><td></td></tr>
   </table>
   </dd>

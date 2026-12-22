@@ -3,6 +3,7 @@ var classCppSpec_1_1Expectation =
     [ "Expectation", "classCppSpec_1_1Expectation.html#a09af06bbc66ed2e4e9f1f1c3bfcf1110", null ],
     [ "get_target", "classCppSpec_1_1Expectation.html#a50dba18deadb9038f46cd14f0d7c45fa", null ],
     [ "positive", "classCppSpec_1_1Expectation.html#a11077d298319d69222e03b23a63e21bc", null ],
+    [ "to", "classCppSpec_1_1Expectation.html#ae13e43e0d89a959191798f7868a6fdb7", null ],
     [ "to", "classCppSpec_1_1Expectation.html#a13d4297d066d6df2f19bc1bd05f533b6", null ],
     [ "to_be_between", "classCppSpec_1_1Expectation.html#ae23225ef213d0ca12e3d286e1a887a38", null ],
     [ "to_be_false", "classCppSpec_1_1Expectation.html#a19ab784fd5cc8e0b72ff2146c78d3552", null ],

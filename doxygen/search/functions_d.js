@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['regex_5fof_0',['regex_of',['../match_8hpp.html#a2d544997d6e91d0a39c314b663c9b937',1,'CppSpec::Matchers']]],
-  ['run_1',['run',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a067780b635b5b8f82e44d9c33a703eaf',1,'CppSpec::Matchers::MatcherCore::run()'],['../classCppSpec_1_1Runner.html#aba12b6218060b6612f583b8e4aa3af58',1,'CppSpec::Runner::run()'],['../runner_8hpp.html#a349513a7e0e9912cd8177a74f955bb83',1,'CppSpec::run()']]],
-  ['run_5fnegative_2',['run_negative',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a1f4e581d9672e56f30688f39e45c418e',1,'CppSpec::Matchers::MatcherCore']]],
-  ['run_5fpositive_3',['run_positive',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#ac9f1bbdc07ce0ecdceae20f2a5ed3e5e',1,'CppSpec::Matchers::MatcherCore']]]
+  ['padding_0',['padding',['../classCppSpec_1_1Runnable.html#a31c0f37f68ef934bbd94b6413d777695',1,'CppSpec::Runnable']]],
+  ['pattern_5fname_5fof_1',['pattern_name_of',['../match_8hpp.html#abed80da19b16b28790189a7706b7c242',1,'CppSpec::Matchers']]],
+  ['positive_2',['positive',['../classCppSpec_1_1Expectation.html#a11077d298319d69222e03b23a63e21bc',1,'CppSpec::Expectation']]],
+  ['pretty_3a_3ainspect_5fobject_3c_20std_3a_3astring_20_3e_3',['inspect_object&lt; std::string &gt;',['../pretty__matchers_8hpp.html#ac13cd4a6559c3d8d6b355cc507e746be',1,'CppSpec']]]
 ];

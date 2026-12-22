@@ -1,8 +1,7 @@
 var searchData=
 [
-  ['set_5fdescription_0',['set_description',['../classCppSpec_1_1ItBase.html#a86baa06fa64cecf4d2abbc33488ab5a6',1,'CppSpec::ItBase']]],
-  ['set_5fmessage_1',['set_message',['../classCppSpec_1_1Matchers_1_1MatcherBase.html#a4f1cafe449763561461c88507c2dea88',1,'CppSpec::Matchers::MatcherBase::set_message()'],['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a9ae3a8f893f7930ae817892687c5778c',1,'CppSpec::Matchers::MatcherCore::set_message()']]],
-  ['spec_5flist_2',['spec_list',['../runner_8hpp.html#acc714048e98a67483fbd5ddce54c2639',1,'CppSpec']]],
-  ['string_5fview_5fof_3',['string_view_of',['../util_8hpp.html#a510e01827457b8c7ee1de1b7bec33742',1,'CppSpec']]],
-  ['strip_5ftype_5fkeywords_4',['strip_type_keywords',['../util_8hpp.html#a7bca837d3f0df5fde8bf164ae7e29598',1,'CppSpec::Util']]]
+  ['regex_5fof_0',['regex_of',['../match_8hpp.html#a2d544997d6e91d0a39c314b663c9b937',1,'CppSpec::Matchers']]],
+  ['run_1',['run',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a067780b635b5b8f82e44d9c33a703eaf',1,'CppSpec::Matchers::MatcherCore::run()'],['../classCppSpec_1_1Runner.html#aba12b6218060b6612f583b8e4aa3af58',1,'CppSpec::Runner::run()'],['../runner_8hpp.html#a349513a7e0e9912cd8177a74f955bb83',1,'CppSpec::run()']]],
+  ['run_5fnegative_2',['run_negative',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#a1f4e581d9672e56f30688f39e45c418e',1,'CppSpec::Matchers::MatcherCore']]],
+  ['run_5fpositive_3',['run_positive',['../classCppSpec_1_1Matchers_1_1MatcherCore.html#ac9f1bbdc07ce0ecdceae20f2a5ed3e5e',1,'CppSpec::Matchers::MatcherCore']]]
 ];
