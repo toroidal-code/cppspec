@@ -9,12 +9,72 @@ struct CustomMatcher : public Matchers::MatcherBase<int, int> {
   bool match() override { return expected() == actual(); }
 };
 
+// A matcher with no expected value.
+struct IsEven : public Matchers::MatcherBase<int, int> {
+  explicit IsEven(Expectation<int>& expectation) : Matchers::MatcherBase<int, int>(expectation, 0) {}
+  std::string verb() override { return "be even"; }
+  std::string description() override { return "be even"; }
+  bool match() override { return actual() % 2 == 0; }
+};
+
+// A matcher template over the actual type, with two arguments.
+template <typename A>
+struct Between : public Matchers::MatcherBase<A, A> {
+  A high;
+  Between(Expectation<A>& expectation, A low, A high) : Matchers::MatcherBase<A, A>(expectation, low), high(high) {}
+  std::string verb() override { return "be between"; }
+  std::string description() override {
+    return "be between " + std::to_string(this->expected()) + " and " + std::to_string(high);
+  }
+  bool match() override { return this->expected() <= this->actual() && this->actual() <= high; }
+};
+
+// The matchers by name, as a project writes them.
+auto equal_int(int expected) {
+  return matcher<CustomMatcher>(expected);
+}
+auto be_even() {
+  return matcher<IsEven>();
+}
+template <typename T>
+auto be_between(T low, T high) {
+  return matcher<Between>(low, high);
+}
+
 // clang-format off
 describe expectation_spec("Expectation", $ {
   context(".to", _ {
     it("accepts a custom MatcherBase subclass", _ {
       auto e = expect(2);
       e.to(CustomMatcher(e, 2));
+    });
+  });
+
+  context(".to(matcher<M>(args...))", _ {
+    it("builds a user's matcher against the expectation", _ {
+      expect(2).to(equal_int(2));
+      expect(4).to(be_even());
+      expect(2).to(matcher<CustomMatcher>(2));
+    });
+
+    it("negates through not_()", _ {
+      expect(3).not_().to(be_even());
+      expect(2).not_().to(equal_int(3));
+    });
+
+    it("builds a matcher template for the actual type", _ {
+      expect(5).to(be_between(1, 9));
+      expect(2.5).to(be_between(2.0, 3.0));
+      expect(10).not_().to(be_between(1, 9));
+    });
+
+    it("holds its arguments until the expectation runs the matcher", _ {
+      auto deferred = be_between(1, 9);
+      expect(4).to(std::move(deferred));
+    });
+
+    it("passes a custom message through", _ {
+      expect(4).to(be_even(), "four is even");
     });
   });
 

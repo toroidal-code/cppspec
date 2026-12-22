@@ -200,6 +200,53 @@ expect(42).to_satisfy([](int n) { return n % 2 == 0; });
 
 ---
 
+## Custom matchers
+
+A matcher of your own derives from `Matchers::MatcherBase<Actual, Expected>` and overrides `match()`, and
+`description()` (the words after "expected … to") when the default "verb expected" does not read well. Its
+constructor takes the expectation first, then whatever it matches against. Give it a name with `matcher<M>(args...)`
+and pass it to `to`:
+
+```cpp
+struct IsEven : CppSpec::Matchers::MatcherBase<int, int> {
+  explicit IsEven(CppSpec::Expectation<int>& expectation) : MatcherBase(expectation, 0) {}
+  std::string description() override { return "be even"; }
+  bool match() override { return actual() % 2 == 0; }
+};
+
+auto be_even() { return CppSpec::matcher<IsEven>(); }
+
+expect(4).to(be_even());
+expect(3).not_().to(be_even());
+expect(3).to(be_even(), "the count must be even");  // "the count must be even" above "expected 3 to be even"
+```
+
+A matcher template over the actual type serves every type `expect` is given: `matcher<M>` with a template builds
+`M<A>` for the actual type `A`.
+
+```cpp
+template <typename A>
+struct Between : CppSpec::Matchers::MatcherBase<A, A> {
+  A high;
+  Between(CppSpec::Expectation<A>& expectation, A low, A high) : CppSpec::Matchers::MatcherBase<A, A>(expectation, low), high(high) {}
+  bool match() override { return this->expected() <= this->actual() && this->actual() <= high; }
+};
+
+template <typename T>
+auto be_between(T low, T high) { return CppSpec::matcher<Between>(low, high); }
+
+expect(5).to(be_between(1, 9));
+expect(2.5).to(be_between(2.0, 3.0));
+```
+
+`matcher<M>(args...)` holds copies of its arguments until `to` builds the matcher, so a naming function may take its
+arguments by value or by reference alike. A call to `to` with a template argument (`expect(x).to<IsEven>()`) would
+need `.template` inside an `it` block, whose `self` is generic; `to(be_even())` does not.
+
+An already-built matcher still works: `auto e = expect(4); e.to(IsEven(e));`.
+
+---
+
 ## Exceptions
 
 `to_throw` requires the expected value to be a **non-void callable** (use
