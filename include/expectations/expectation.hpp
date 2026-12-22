@@ -15,6 +15,7 @@
 #include "it_base.hpp"
 #include "matchers/be_nullptr.hpp"
 #include "matchers/contain.hpp"
+#include "matchers/deferred.hpp"
 #include "matchers/equal.hpp"
 #include "matchers/errors/fail.hpp"
 #include "matchers/errors/have_value.hpp"
@@ -97,6 +98,13 @@ class Expectation {
   template <class M>
   void to(M matcher, std::string msg = "");
 
+  /**
+   * @brief Match with a user's matcher and its arguments, as `matcher<M>(args...)` gives them:
+   *        `expect(4).to(be_even())`, `expect(x).not_().to(sort_before("b"))`.
+   */
+  template <Matchers::deferred_matcher D>
+  void to(D deferred, std::string msg = "");
+
   /*-------- to be... ----------*/
 
   void to_be_false(std::string msg = "");
@@ -176,6 +184,21 @@ void Expectation<A>::to(M matcher, std::string msg) {
   // auto base_matcher = static_cast<Matchers::BaseMatcher<A,typename
   // M::expected_t>>(matcher);
   matcher.set_message(std::move(msg)).run();
+}
+
+/**
+ * @brief Build the user's matcher against this expectation and run it.
+ *
+ * @param deferred the matcher and its arguments, from `matcher<M>(args...)`
+ * @param msg Optional message to give on failure.
+ */
+template <typename A>
+template <Matchers::deferred_matcher D>
+void Expectation<A>::to(D deferred, std::string msg) {
+  auto built = std::move(deferred).build(*this);
+  static_assert(std::is_base_of_v<Matchers::MatcherBase<A, typename decltype(built)::expected_t>, decltype(built)>,
+                "Matcher is not a subclass of MatcherBase.");
+  built.set_message(std::move(msg)).run();
 }
 
 /**

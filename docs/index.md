@@ -56,6 +56,11 @@ For a semihosted target (one with no `std::filesystem` or time zones), configure
 `-DCPPSPEC_SEMIHOSTED=ON`. The library is built with `CPPSPEC_SEMIHOSTED` defined and passes the definition on to every
 target that links it; defining the macro on a spec target alone has no effect on the compiled library.
 
+## New in 2.1
+
+- `expect(x).to(be_even())`: a custom matcher is named with `CppSpec::matcher<M>(args...)` and passed to `to`, in one
+  expression and under `not_()` alike. See [Matchers](syntax/matchers.md#custom-matchers).
+
 ## Upgrading to 2.0
 
 C++Spec 2.0 is a compiled library rather than header-only, so a spec file compiles only its own code:
